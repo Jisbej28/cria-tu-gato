@@ -227,3 +227,61 @@ textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .visitor.pounce .v-bob{animation:pounce .5s ease-out}
 .visitor .v-eyesO{transform-box:fill-box;transform-origin:center}
 .visitor[data-neck=collar] .w-collar,.visitor[data-neck=panuelo] .w-panuelo,.visitor[data-neck=mono] .w-mono,.visitor[data-head=gorro] .w-gorro,.visitor[data-head=corona] .w-corona,.visitor[data-eyes=lentes] .w-lentes{display:inline}
+
+/* ===== v4: cuadros que celebran, velocidad del tiempo, arena ===== */
+button.clock{border:0;background:transparent;color:var(--ink);padding:4px 6px;border-radius:12px;cursor:pointer}
+button.clock:hover{background:var(--bg)}
+.clock.fast small{color:var(--acc)}
+.clock.fast #clk{color:var(--acc)}
+.frame{cursor:pointer}
+.frame.tap{animation:frameGlow .9s ease-out}
+@keyframes frameGlow{0%{filter:brightness(1)}20%{filter:brightness(1.5) drop-shadow(0 0 6px #fff6b0)}100%{filter:brightness(1)}}
+.gol{animation:gol 1.8s ease-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes gol{0%{opacity:0;transform:scale(.3)}15%{opacity:1;transform:scale(1.25)}30%{transform:scale(1)}75%{opacity:1;transform:translateY(-14px)}100%{opacity:0;transform:translateY(-26px)}}
+/* arena */
+#enemy{transition:transform 1.1s ease-out}
+#enemy .en{display:none}
+#enemy[data-k=rata] .en-rata,#enemy[data-k=pato] .en-pato,#enemy[data-k=aspiradora] .en-aspiradora,#enemy[data-k=perro] .en-perro,#enemy[data-k=fantasma] .en-fantasma{display:inline}
+#enemy .eb{animation:enIdle 1.6s ease-in-out infinite}
+#enemy[data-k=fantasma] .eb{animation:enFloat 2.2s ease-in-out infinite;opacity:.92}
+#enemy.hit .eb{animation:enHit .42s ease-out}
+#enemy.lunge .eb{animation:enLunge .42s ease-in-out}
+#enemy.ko .eb{animation:enKo 1.1s ease-in forwards}
+@keyframes enIdle{50%{transform:translateY(-2px) scaleY(1.02)}}
+@keyframes enFloat{50%{transform:translateY(-8px)}}
+@keyframes enHit{0%,100%{transform:none;filter:none}20%{transform:translateX(8px);filter:brightness(2.2)}45%{transform:translateX(-5px)}70%{transform:translateX(3px);filter:brightness(1.6)}}
+@keyframes enLunge{50%{transform:translateX(-70px) translateY(-6px)}}
+@keyframes enKo{0%{transform:none;opacity:1}30%{transform:translateY(-14px) rotate(-12deg)}100%{transform:translate(40px,30px) rotate(70deg);opacity:0}}
+#cat.hurt #bob{animation:hurt .45s ease-out}
+#cat.hurt{filter:drop-shadow(0 0 4px #ff3b3b)}
+@keyframes hurt{0%,100%{transform:none;opacity:1}25%{transform:translateX(-10px);opacity:.4}50%{opacity:1}75%{transform:translateX(-4px);opacity:.5}}
+#cat.glow{filter:drop-shadow(0 0 6px #ff5a5a) brightness(1.15)}
+#cat.meteor #bob{animation:meteor 1.05s ease-in-out}
+@keyframes meteor{0%{transform:none}35%{transform:translate(20px,-180px) rotate(-20deg) scale(.8)}55%{transform:translate(150px,-160px) rotate(200deg) scale(.8)}75%{transform:translate(150px,-10px) rotate(360deg)}100%{transform:none}}
+#stage.shake #scene{animation:shake .4s linear}
+@keyframes shake{20%{transform:translate(-5px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,2px)}80%{transform:translate(3px,-1px)}}
+.proj{transition:transform .55s ease-in}
+.claw{animation:claw .6s ease-out forwards}
+@keyframes claw{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+.beam{animation:beam .5s ease-out forwards}
+@keyframes beam{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+.ring{animation:ring 1s ease-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes ring{0%{transform:scale(.4);opacity:1}100%{transform:scale(6) translateX(4px);opacity:0}}
+#stage.fight{background:#2b2350}
+#battleBox{display:none;padding:4px 16px 12px}
+#battleBox.on{display:block}
+#battleBox .hp{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;font-weight:800;font-size:14px;margin-bottom:6px}
+#battleBox .hp .bar{grid-column:1/-1;height:10px;margin:0}
+#battleBox .hp small{color:var(--mute);font-weight:700;grid-row:1;grid-column:2}
+#battleBox .hp.en .bar i{background:#c0392b}
+#battleBox .hp.me .bar i{background:#3aa35b}
+#bLog{margin:6px 0 8px;font-weight:700;min-height:2.6em;color:var(--mute)}
+#bPowers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.pw{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:9px 10px;text-align:left;cursor:pointer;font:inherit}
+.pw b{display:block;font-size:15px}
+.pw small{display:block;color:var(--mute);font-size:12px;font-weight:600}
+.pw:not(:disabled):hover{border-color:var(--acc)}
+.pw:disabled{opacity:.45;cursor:default}
+#bFlee{width:100%}
+.list li.arena .gl{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){#cat.meteor #bob,#stage.shake #scene,#enemy .eb{animation:none}}

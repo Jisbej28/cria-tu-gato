@@ -13,8 +13,11 @@ Mascota virtual para el celular. Adopta hasta 4 gatos, ponles nombre, elige su p
 - **Tienda:**
   - Cosas: snacks, galletas, juguetes, cama, rascador, fuente, comedero.
   - Ropa: collar con cascabel, pañuelo, corbatín, gorro, corona, lentes.
-  - Fútbol: camisetas y cuadros de 12 clubes chilenos. Puedes colgar hasta 4 cuadros.
+  - Fútbol: camisetas y cuadros de 12 clubes chilenos. Puedes colgar hasta 4 cuadros. Si tocas un cuadro de club, suena la barra y se grita gol.
+  - Retratos: un cuadro con la cara de cada uno de tus gatos. Si lo tocas, maúlla.
 - **Juegos:** pluma, pelota, puntero láser, ratón de juguete, hierba gatera y snack en la mano.
+- **Arena de superpoderes:** batallas por turnos contra criaturas originales (rata robot, pato pirata, aspiradora gruñona, perro del vecino y gato fantasma). Los poderes son zarpazo, bola de pelos, rayo láser de ojos, ronroneo sanador, maullido sónico y súper salto meteoro. Tu gato gana experiencia, sube de nivel (hasta el 10) y aprende poderes nuevos. Hay premio en monedas hasta 5 veces al día.
+- **Velocidad del tiempo:** toca el reloj para pasar de x1 a x10 y a x60. En Ajustes puedes volver a la hora real.
 - **Amigos:**
   - Cada gato tiene un código o enlace para compartir.
   - Tu amigo lo agrega, lo invita a su casa, le da galletas y juegan juntos con la pelota. Así sube la amistad.
