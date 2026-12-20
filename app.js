@@ -60,6 +60,15 @@ const ILL={
   estomago:{n:'Dolor de estómago',hp:2,md:2,s:'Come poco y está decaído.'},
   pulgas:{n:'Pulgas',hp:.6,md:3,s:'Se rasca sin parar.'}
 };
+/* Versiones publicadas (cada una es un release en GitHub). La primera es la más nueva. */
+const RELEASES=[
+ {v:'5.0',d:'2026-12-20',t:'Novedades a la vista',n:['Banner de novedades con el historial de versiones.','Las noticias del día se renuevan solas a las 8:00 (hora de Chile).']},
+ {v:'4.0',d:'2026-12-20',t:'Sonidos reales, penales y noticias',n:['Maullidos, ronroneo, hinchada y patadas grabados de verdad (CC0).','10 rivales con niveles al azar, jefes, premios y álbum.','Tanda de penales contra un arquero rival.','Los links de amigos se guardan solos.','Copia de seguridad de tu partida.','Tu gato lee 10 noticias de economía y tecnología cada día.']},
+ {v:'3.0',d:'2026-12-20',t:'Superpoderes y goles',n:['Arena de superpoderes por turnos.','Los cuadros de clubes gritan gol.','Retratos de tus gatos en la pared.','Velocidad del tiempo x1, x10 y x60.']},
+ {v:'2.0',d:'2026-12-20',t:'Más gatos y más vida',n:['Hasta 4 gatos.','Se escapan si no los cuidas, se enferman y van al veterinario.','Monedas, tienda, ropa y fútbol chileno.','Más juegos, amigos por código y mejores sonidos.']},
+ {v:'1.0',d:'2026-12-20',t:'Cría tu gato',n:['Adopta, nombra y cuida a tu gato: comida, agua, cariño y sueño de noche.']}
+];
+const APP_VERSION=RELEASES[0].v;
 const SPEEDS=[1,10,60];
 const MAXBATTLE=5,BATTLE_COINS=15;
 /* Arena: combate por turnos con criaturas originales. */
@@ -141,7 +150,7 @@ function newCat(name,coat,id){
 }
 function newGame(){
   return {v:2,pid:newId(),coins:DAILY,lastDaily:'',own:{},snacks:0,cookies:0,frames:[],portraits:[],friends:[],redeemed:[],
-    cats:[],active:0,nextId:1,sleepFrom:22,sleepTo:7,sound:true,speed:1,offset:0,bDay:'',bWins:0,dex:{},fDay:'',fWins:0,fBest:0,nDay:'',nSeen:'',log:[],saved:Date.now()};
+    cats:[],active:0,nextId:1,sleepFrom:22,sleepTo:7,sound:true,speed:1,offset:0,bDay:'',bWins:0,dex:{},fDay:'',fWins:0,fBest:0,nDay:'',nSeen:'',relSeen:APP_VERSION,log:[],saved:Date.now()};
 }
 function fixCat(c,id){
   if(!c||typeof c!=='object'||Array.isArray(c)) return null;
@@ -178,7 +187,7 @@ function fixGame(g){
   if(g.v!==2){                         // partida antigua de un solo gato
     const c=fixCat(g,1); if(!c) return null;
     c.wear=emptyWear();
-    n.cats=[c];n.active=1;n.nextId=2;n.coins=0;n.lastDaily='';
+    n.cats=[c];n.active=1;n.nextId=2;n.coins=0;n.lastDaily='';n.relSeen='';
     return n;
   }
   if(isId(g.pid)) n.pid=g.pid;
@@ -190,6 +199,7 @@ function fixGame(g){
   n.bDay=typeof g.bDay==='string'&&/^\d{4}-\d\d-\d\d$/.test(g.bDay)?g.bDay:'';
   n.bWins=Math.floor(num(g.bWins,0,0,MAXBATTLE));
   n.fDay=typeof g.fDay==='string'&&/^\d{4}-\d\d-\d\d$/.test(g.fDay)?g.fDay:'';
+  n.relSeen=RELEASES.some(r=>r.v===g.relSeen)?g.relSeen:'';
   for(const k of['nDay','nSeen']) n[k]=typeof g[k]==='string'&&/^\d{4}-\d\d-\d\d$/.test(g[k])?g[k]:'';
   n.fWins=Math.floor(num(g.fWins,0,0,MAXFUT)); n.fBest=Math.floor(num(g.fBest,0,0,FUT_SHOTS));
   if(g.dex&&typeof g.dex==='object'&&!Array.isArray(g.dex)) for(const e of ENEMIES) if(has(g.dex,e.id)){const v=Math.floor(num(g.dex[e.id],0,0,9999));if(v)n.dex[e.id]=v}
@@ -1514,6 +1524,28 @@ function openNews(){
   }
 }
 
+/* ================= novedades (releases) ================= */
+const REL_URL='https://github.com/Jisbej28/cria-tu-gato/releases';
+function renderRelBanner(){
+  const r=RELEASES[0],isNew=!!G&&G.relSeen!==r.v;
+  $('relV').textContent='v'+r.v;$('relT').textContent=(isNew?'Nueva versión: ':'')+r.t+' · ver novedades';
+  $('relNew').classList.toggle('on',isNew);$('relBanner').classList.toggle('fresh',isNew);
+}
+function openReleases(){
+  const ul=$('relList');ul.textContent='';
+  const seen=G?G.relSeen:APP_VERSION;
+  for(const r of RELEASES){
+    const li=document.createElement('li'),h=document.createElement('div'),v=document.createElement('b'),t=document.createElement('span'),d=document.createElement('small'),notes=document.createElement('ul');
+    h.className='rh';v.textContent='v'+r.v;t.textContent=r.t;d.textContent=fmtDay(r.d)+' '+r.d.slice(0,4);
+    h.append(v,t,d);
+    if(seen?parseFloat(r.v)>parseFloat(seen):r===RELEASES[0]){const e=document.createElement('em');e.textContent='Nuevo';h.appendChild(e)}
+    for(const n of r.n){const x=document.createElement('li');x.textContent=n;notes.appendChild(x)}
+    li.append(h,notes);ul.appendChild(li);
+  }
+  openSheet('mRel');
+  if(G&&G.relSeen!==APP_VERSION){G.relSeen=APP_VERSION;save();renderRelBanner()}
+}
+
 /* ================= bucle ================= */
 let last=performance.now(),saveT=0;
 function tick(){
@@ -1978,10 +2010,12 @@ $('bkYes').onclick=()=>{
   if(!bkPending) return;
   G=bkPending;bkPending=null;G.saved=Date.now();
   $('bkC').classList.remove('on');$('bkIn').value='';closeAll();
-  chipSig='';frameSig='';showActive();save();render(true);
+  chipSig='';frameSig='';showActive();save();render(true);renderRelBanner();
   note('Partida restaurada desde una copia de seguridad');msg('¡Listo! Tu partida se restauró.');
 };
 $('aNews').onclick=openNews;
+$('relBanner').onclick=openReleases;
+$('relAll').href=REL_URL;
 for(const k of['all','eco','tec']) $('nt-'+k).onclick=()=>{newsTab=k;renderNews()};
 $('fShoot').onclick=futShoot;
 $('fQuit').onclick=()=>{if(fut&&!fut.busy)endFutbol(true)};
@@ -2019,7 +2053,7 @@ function start(){
   if(!G||!G.cats.length) openAdopt();
   readHash();
   if(G&&C&&!C.gone){const pend=getPending();if(pend) setTimeout(()=>autoUse(pend),700)}
-  loadNewsCache();renderNewsDot();setTimeout(()=>fetchNews(false),1500);
+  loadNewsCache();renderNewsDot();renderRelBanner();setTimeout(()=>fetchNews(false),1500);
   setInterval(()=>{if(!document.hidden)fetchNews(false)},15*60*1000);
   setInterval(tick,1000);
   setTimeout(blink,2000);setTimeout(earTwitch,5000);

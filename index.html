@@ -23,6 +23,7 @@
   <button class="coins" id="coins" aria-label="Monedas, abrir tienda"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 0 1 0 3.5h-3a1.8 1.8 0 0 0 0 3.5h4"/></svg><span id="coinN">0</span></button>
   <button class="icon" id="gear" aria-label="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
+<button type="button" class="rel" id="relBanner" aria-label="Ver novedades de Gatoworld"><span class="relv" id="relV">v5.0</span><span class="relt" id="relT">Novedades</span><b id="relNew">Nuevo</b><span class="rela" aria-hidden="true">›</span></button>
 <nav class="chips scroll" id="chips" aria-label="Tus gatos"></nav>
 
 <div id="stage">
@@ -381,6 +382,15 @@
  </div>
 </div>
 
+<div class="modal" id="mRel" role="dialog" aria-modal="true" aria-labelledby="rlH">
+ <div class="sheet">
+  <h2 id="rlH">Novedades</h2>
+  <p>Cada versión de Gatoworld es un release. Aquí está lo que trae cada una.</p>
+  <ul class="rels" id="relList"></ul>
+  <p class="note"><a id="relAll" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Ver todos los releases en GitHub</a></p>
+  <button class="primary" data-close>Cerrar</button>
+ </div>
+</div>
 <div class="modal" id="mNews" role="dialog" aria-modal="true" aria-labelledby="nwH">
  <div class="sheet">
   <h2 id="nwH">Noticias del día</h2>
