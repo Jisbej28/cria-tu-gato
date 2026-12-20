@@ -1,0 +1,13 @@
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Nunca subir secretos ni configuraciones locales
+.env
+.env.*
+*.pem
+*.key
+.netlify/
