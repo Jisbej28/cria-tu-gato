@@ -16,13 +16,20 @@ Mascota virtual para el celular. Adopta hasta 4 gatos, ponles nombre, elige su p
   - Fútbol: camisetas y cuadros de 12 clubes chilenos. Puedes colgar hasta 4 cuadros. Si tocas un cuadro de club, suena la barra y se grita gol.
   - Retratos: un cuadro con la cara de cada uno de tus gatos. Si lo tocas, maúlla.
 - **Juegos:** pluma, pelota, puntero láser, ratón de juguete, hierba gatera y snack en la mano.
-- **Arena de superpoderes:** batallas por turnos contra criaturas originales (rata robot, pato pirata, aspiradora gruñona, perro del vecino y gato fantasma). Los poderes son zarpazo, bola de pelos, rayo láser de ojos, ronroneo sanador, maullido sónico y súper salto meteoro. Tu gato gana experiencia, sube de nivel (hasta el 10) y aprende poderes nuevos. Hay premio en monedas hasta 5 veces al día.
+- **Arena de superpoderes:** batallas por turnos contra 10 criaturas originales: ovillo gigante, pepino sorpresa, rata robot, pato pirata, cuervo ladrón, aspiradora gruñona, secador furioso, mapache bandido, perro del vecino y gato fantasma.
+  - Cada rival sale con un nivel al azar cerca del tuyo, y a veces aparece un **jefe** más fuerte.
+  - Premios: experiencia, monedas (hasta 5 veces al día), y a veces snacks, galletas, ropa o juguetes. Los jefes siempre sueltan algo.
+  - Álbum: el primer triunfo contra cada rival da +20 monedas.
+  - Poderes: zarpazo, bola de pelos, rayo láser de ojos, ronroneo sanador, maullido sónico y súper salto meteoro. Se aprenden al subir de nivel (hasta el 10).
+- **Tanda de penales:** 5 tiros contra un arquero rival. Una mira se mueve por el arco y tú eliges cuándo patear. Con 3 goles o más ganas la tanda. Hay premio en monedas hasta 3 veces al día y se guarda tu récord.
+- **Noticias del día:** el gato lee el diario. Cada día hay 10 noticias de economía y tecnología del mundo, con su imagen. Se actualizan a las 8:00 (hora de Chile). Al tocar una se abre el sitio del medio. La primera lectura del día da +10 de experiencia.
 - **Velocidad del tiempo:** toca el reloj para pasar de x1 a x10 y a x60. En Ajustes puedes volver a la hora real.
 - **Amigos:**
   - Cada gato tiene un código o enlace para compartir.
-  - Tu amigo lo agrega, lo invita a su casa, le da galletas y juegan juntos con la pelota. Así sube la amistad.
-  - También puedes enviarle un código de regalo con una galleta.
-- **Sonidos:** generados en el navegador. Hay maullidos con formantes, ronroneo con respiración, cascabel, croquetas, agua, estornudos y más.
+  - Si abres el enlace de un amigo, queda guardado solo. Si aún no tienes gato, se agrega cuando adoptes.
+  - Puedes invitarlo a tu casa, darle galletas y jugar juntos. Así sube la amistad. También puedes copiar de nuevo su enlace o enviarle una galleta de regalo.
+- **Copia de seguridad:** en Ajustes puedes copiar tu partida como un código y restaurarla en otro teléfono o navegador.
+- **Sonidos:** maullidos, ronroneo, gruñido, hinchada, aplausos, bocina y patadas a la pelota son grabaciones reales con licencia CC0 (ver [sounds/CREDITOS.md](sounds/CREDITOS.md)). El resto se genera en el navegador. Si una grabación no carga, se usa el sonido generado.
 
 Las insignias de los clubes son diseños originales con sus colores e iniciales. No se usan los escudos oficiales, que son marcas registradas.
 
@@ -34,19 +41,34 @@ Abre el sitio en el celular. Para tenerlo como app: menú del navegador → **Ag
 
 | Archivo | Para qué |
 |---|---|
-| `index.html` | Estructura y dibujo (SVG) de la habitación y los gatos |
+| `index.html` | Estructura y dibujo (SVG) de la habitación, los gatos y los rivales |
 | `styles.css` | Estilos y animaciones |
 | `app.js` | Lógica del juego |
+| `sounds/` | Grabaciones CC0 (MP3) |
+| `news.json` | Noticias del día (lo actualiza GitHub Actions) |
+| `tools/news.py` | Arma `news.json` desde feeds RSS públicos (solo biblioteca estándar de Python) |
+| `.github/workflows/noticias.yml` | Ejecuta `tools/news.py` cada mañana |
 | `manifest.webmanifest`, `icon.svg` | Instalar en la pantalla de inicio |
 | `_headers` | Cabeceras de seguridad para Netlify |
 
 No hay dependencias, build ni servidor: son archivos estáticos.
 
+## Noticias: cómo funcionan
+
+1. Todos los días, GitHub Actions ejecuta `tools/news.py` a las 8:00 de Chile.
+2. El script lee feeds RSS públicos de France 24, DW, BBC Mundo, El País, El Mundo y Xataka. Elige 5 noticias de economía y 5 de tecnología, con máximo 2 por medio.
+3. Guarda solo título, enlace, medio, fecha, un extracto corto y la imagen que el medio publica en su feed. Si falla, conserva la edición anterior.
+4. La app lee `news.json`: en GitHub Pages desde el mismo sitio y en Netlify desde GitHub Pages. Guarda una copia para leerla sin conexión.
+
+Para actualizar a mano: pestaña **Actions → Noticias del día → Run workflow**.
+
 ## Privacidad
 
 - El progreso se guarda **solo en el navegador de cada persona** (`localStorage`).
 - Los códigos de amigo solo contienen el nombre, el pelaje y la ropa del gato, más un identificador aleatorio. Viajan por donde tú los compartas (WhatsApp, etc.), no por un servidor.
-- No hay cuentas, cookies, analítica ni anuncios. No se carga nada de terceros.
+- El código de copia de seguridad contiene tu partida completa. Guárdalo como algo personal.
+- No hay cuentas, cookies, analítica ni anuncios.
+- Las imágenes de las noticias se cargan desde los servidores de cada medio, sin enviar la página de origen (`no-referrer`). Esos servidores ven la dirección IP de quien abre las noticias, como al visitar su sitio.
 
 ## Seguridad
 
@@ -54,4 +76,4 @@ Ver [SECURITY.md](SECURITY.md).
 
 ## Licencia
 
-MIT. Ver [LICENSE](LICENSE).
+Código: MIT. Ver [LICENSE](LICENSE). Sonidos: CC0. Las noticias, títulos e imágenes pertenecen a sus medios; la app solo enlaza a ellos.

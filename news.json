@@ -1,0 +1,97 @@
+{
+ "v": 1,
+ "date": "2026-12-20",
+ "updated": "2026-12-20T22:59:38+00:00",
+ "items": [
+  {
+   "c": "eco",
+   "t": "El BBVA avisa a sus clientes para que no faciliten sus claves a la IA",
+   "s": "El País",
+   "u": "https://cincodias.elpais.com/mercados-financieros/2026-12-20/el-bbva-avisa-a-sus-clientes-para-que-no-faciliten-sus-claves-a-la-ia.html",
+   "d": "2026-12-20T16:35:16+00:00",
+   "x": "El banco incorpora una nueva cláusula en los contratos en la que afirma que no será responsable de las actuaciones o errores de los agentes de inteligencia artificial",
+   "i": "https://imagenes.elpais.com/resizer/v2/BI53TXT3VFFQRAPAFUOLEUG7WI.jpg?auth=8f00e1485f23dcee5ca23ce828c7c8d13d0005c83f45a70dd0dc3d39813dd22d"
+  },
+  {
+   "c": "eco",
+   "t": "JP Morgan, el magnate que encerró toda una noche a los banqueros más poderosos de Nueva York para salvar a Wall Street",
+   "s": "BBC Mundo",
+   "u": "https://www.bbc.com/mundo/articles/c99d475nmvko?at_medium=RSS&at_campaign=rss",
+   "d": "2026-12-20T14:04:08+00:00",
+   "x": "La crisis financiera de 1907, principal antecedente de lo que ocurriría luego en 1929, cambió para siempre el mundo de las finanzas de EE.UU.",
+   "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/5de8/live/bcf01390-cc7b-11f1-bed8-c51b95c602ec.jpg"
+  },
+  {
+   "c": "eco",
+   "t": "Un ciberataque al banco francés Crédit Mutuel Arkéa genera pérdidas de 220 millones de euros",
+   "s": "El País",
+   "u": "https://elpais.com/economia/2026-12-20/un-ciberataque-al-banco-frances-credit-mutuel-arkea-genera-perdidas-de-220-millones-de-euros.html",
+   "d": "2026-12-20T13:25:29+00:00",
+   "x": "Hay nueve imputados, según la Fiscalía de París, que ha abierto una investigación por ciberataque, robo en banda organizada y blanqueo",
+   "i": "https://imagenes.elpais.com/resizer/v2/DS25X2EHVBH2VAPDLH5B4BUIRU.jpg?auth=c5d59b350f267756f6794a0f729fbeef26270a0e3120723288c5f6c695e49e25"
+  },
+  {
+   "c": "eco",
+   "t": "¿Qué supone para Asia una tregua comercial entre Trump y Xi?",
+   "s": "DW",
+   "u": "https://www.dw.com/es/¿qué-supone-para-asia-una-tregua-comercial-entre-trump-y-xi/a-80265208?maca=spa-rss-sp-eco-1009-xml-mrss",
+   "d": "2026-12-18T20:40:00+00:00",
+   "x": "El conflicto comercial entre EE. UU. y China ha abierto nuevas oportunidades para India y el sudeste asiático. Un acuerdo entre Trump y Xi podría reducir los incentivos para trasladar más producción a estas regiones.",
+   "i": ""
+  },
+  {
+   "c": "eco",
+   "t": "EE. UU. y Colombia cierran un acuerdo que pone fin a aranceles de exportaciones claves",
+   "s": "France 24",
+   "u": "https://www.france24.com/es/econom%C3%ADa-y-tecnolog%C3%ADa/20261217-ee-uu-y-colombia-cierran-un-acuerdo-que-pone-fin-a-los-aranceles-de-exportaciones-claves",
+   "d": "2026-12-17T01:06:51+00:00",
+   "x": "Abelardo de la Espriella anunció este miércoles 16 de diciembre que suscribió un acuerdo comercial con Estados Unidos que establece \"cero arancel recíproco\" para varios productos colombianos como las flores y el café…",
+   "i": "https://s.france24.com/media/display/c1afb544-6f7d-11f1-8dd5-005056a97e36/w:1024/p:16x9/trump-espriella.jpg"
+  },
+  {
+   "c": "tec",
+   "t": "La desnutrición es un enemigo silencioso del cáncer. Un equipo español quiere usar IA y los TAC para detectarla cuanto antes",
+   "s": "Xataka",
+   "u": "https://www.xataka.com/medicina-y-salud/desnutricion-enemigo-silencioso-cancer-equipo-espanol-quiere-usar-ia-tac-para-detectarla-cuanto-antes",
+   "d": "2026-12-20T18:01:10+00:00",
+   "x": "Dentro del complejo mundo del cáncer, tanto la desnutrición como la pérdida muscular son dos de los enemigos más silenciosos en la oncología. Y aquí el tipo de tumor importa, puesto que, por ejemplo, una desnutrición…",
+   "i": "https://i.blogs.es/babbcb/tac/1024_2000.jpeg"
+  },
+  {
+   "c": "tec",
+   "t": "Resulta que hay una forma muy humana de ralentizar los ataques basados en agentes de IA: entretenerlos con videojuegos",
+   "s": "Xataka",
+   "u": "https://www.xataka.com/robotica-e-ia/resulta-que-hay-forma-muy-humana-para-ralentizar-ataques-basados-agentes-ia-entretenerlos-videojuegos",
+   "d": "2026-12-20T15:31:13+00:00",
+   "x": "Cuando estaba en la universidad hubo algo que se interpuso muy fuertemente entre mis objetivos académicos y yo: el Civilization V. Esas partidas seguidas de más de 12 horas causaron estragos en mis horas de sueño y…",
+   "i": "https://i.blogs.es/c9818e/agente-de-ia-distraido-jugando/1024_2000.jpeg"
+  },
+  {
+   "c": "tec",
+   "t": "\"Nunca había visto nada igual en mis 25 años informando sobre ciberseguridad\": qué es Artex, la herramienta de IA que está potenciando hackeos masivos",
+   "s": "BBC Mundo",
+   "u": "https://www.bbc.com/mundo/articles/cm0rkkr7wvvwo?at_medium=RSS&at_campaign=rss",
+   "d": "2026-12-20T11:00:13+00:00",
+   "x": "En los últimos dos meses se ha producido una explosión de ciberataques que ha afectado tanto a servicios como a grandes marcas.",
+   "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/ca66/live/09870170-fc72-11f1-a601-dfcf3c550564.jpg"
+  },
+  {
+   "c": "tec",
+   "t": "Uno de los investigadores principales de la inteligencia artificial de Google dimite y revela su temor a \"un Chernóbil de IA\"",
+   "s": "El Mundo",
+   "u": "https://www.elmundo.es/tecnologia/2026/12/19/6b265e5ce9cf4a2c2b8b4572.html",
+   "d": "2026-12-19T10:48:24+00:00",
+   "x": "Neel Nanda deja DeepMind y advierte de la extrema competencia en la que han entrado las compañías del sector, que desarrollan la tecnología sin terminar de entenderla Leer",
+   "i": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2026/12/19/17976772741914.jpg"
+  },
+  {
+   "c": "tec",
+   "t": "La IA que ha puesto patas arriba las matemáticas, elegido hito científico del año",
+   "s": "El País",
+   "u": "https://elpais.com/ciencia/2026-12-17/la-ia-que-ha-puesto-patas-arriba-las-matematicas-elegido-hito-cientifico-del-ano.html",
+   "d": "2026-12-17T19:00:00+00:00",
+   "x": "La revista ‘Science’ elige como avance del año la irrupción de la inteligencia artificial en las matemáticas y destaca además un fármaco contra el cáncer de páncreas, implantes cerebrales que devuelven la voz o los…",
+   "i": "https://imagenes.elpais.com/resizer/v2/R73KLWTIY5AXJFOD5KJOJYRTV4.jpg?auth=a610005b04f4b5c2f40230555fe6dd205b584d949390fff4d7f1b6f930f113bd"
+  }
+ ]
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cría tu gato</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://imagenes.elpais.com https://s.france24.com https://e00-elmundo.uecdn.es https://i.blogs.es https://ichef.bbci.co.uk; font-src 'self'; connect-src 'self' https://jisbej28.github.io; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Mascota virtual: adopta un gato, ponle nombre y cuídalo dándole comida, agua y cariño. Duerme de noche según tu hora real.">
 <meta name="theme-color" content="#e8692b">
@@ -143,7 +143,8 @@
        <g id="cookie"><circle cx="-2" cy="-70" r="8" fill="#c98a4b" stroke="#9b6532" stroke-width="1"/><circle cx="-5" cy="-73" r="1.4" fill="#4a2c17"/><circle cx="1" cy="-68" r="1.4" fill="#4a2c17"/><circle cx="-1" cy="-74" r="1" fill="#4a2c17"/><path d="M5 -66 l3 3 -4 1z" fill="#f4e6c8"/></g>
        <g id="fish"><path d="M-14 -70 q10 -8 20 0 q-10 8 -20 0Z" fill="#9fb2bf"/><path d="M6 -70 l7 -5 v10Z" fill="#7d93a3"/><circle cx="-9" cy="-71" r="1.2" fill="#16181d"/></g>
      </g>
-     <g id="paw"><rect class="fur" x="-18" y="-76" width="13" height="50" rx="6.5" transform="rotate(-18 -11 -50)"/><ellipse class="paw" cx="-4" cy="-78" rx="8" ry="6"/></g>
+     <g id="paper"><rect x="-27" y="-74" width="54" height="36" rx="2" fill="#f4f1e8" stroke="#9a948a"/><path d="M0 -74V-38" stroke="#cfc9bc"/><rect x="-23" y="-70" width="20" height="5" fill="#4a4a4a"/><path d="M-23 -61h20M-23 -57h20M-23 -53h15M-23 -49h20M-23 -45h12" stroke="#a49e93" stroke-width="1.4"/><rect x="3" y="-70" width="20" height="11" fill="#9fc3d9"/><path d="M3 -55h20M3 -51h20M3 -47h14M3 -43h20" stroke="#a49e93" stroke-width="1.4"/><ellipse class="paw" cx="-27" cy="-56" rx="6" ry="5"/><ellipse class="paw" cx="27" cy="-56" rx="6" ry="5"/></g>
+<g id="paw"><rect class="fur" x="-18" y="-76" width="13" height="50" rx="6.5" transform="rotate(-18 -11 -50)"/><ellipse class="paw" cx="-4" cy="-78" rx="8" ry="6"/></g>
      <g id="sleep">
        <ellipse cx="4" cy="1" rx="62" ry="8" fill="#000" opacity=".22"/>
        <g id="breathe">
@@ -195,6 +196,15 @@
   <!-- se escapó -->
   <g id="gone" class="item"><path d="M80 44 L60 52 L60 130 L80 138Z" fill="#f6ede6" stroke="#d8c9bc"/><g fill="#5b4134" opacity=".55"><g transform="translate(150,282)"><ellipse rx="4" ry="2.6"/><circle cx="-4" cy="-4" r="1.3"/><circle cx="0" cy="-5" r="1.3"/><circle cx="4" cy="-4" r="1.3"/></g><g transform="translate(118,262) rotate(-20)"><ellipse rx="4" ry="2.6"/><circle cx="-4" cy="-4" r="1.3"/><circle cx="0" cy="-5" r="1.3"/><circle cx="4" cy="-4" r="1.3"/></g><g transform="translate(92,246) rotate(-30)"><ellipse rx="3.6" ry="2.4"/><circle cx="-3.6" cy="-3.6" r="1.2"/><circle cx="0" cy="-4.6" r="1.2"/><circle cx="3.6" cy="-3.6" r="1.2"/></g><g transform="translate(66,146)"><ellipse rx="3.4" ry="2.2"/><circle cx="-3.4" cy="-3.4" r="1.1"/><circle cx="0" cy="-4.2" r="1.1"/><circle cx="3.4" cy="-3.4" r="1.1"/></g></g></g>
 
+  <!-- red del arco (detrás del arquero) -->
+  <g id="arco" class="item">
+    <rect x="294" y="190" width="84" height="72" fill="#ffffff" opacity=".1"/>
+    <g class="netg" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="1">
+      <path d="M284 180 L294 190 V262 M388 180 L378 190 V262 M294 190 H378"/>
+      <path d="M303 190V262M312 190V262M321 190V262M330 190V262M339 190V262M348 190V262M357 190V262M366 190V262M375 190V262M294 199H378M294 208H378M294 217H378M294 226H378M294 235H378M294 244H378M294 253H378"/>
+      <path d="M286 190 L291 194 M286 205 L291 207 M286 220 L291 221 M286 235 L291 235 M286 250 L291 250 M386 190 L381 194 M386 205 L381 207 M386 220 L381 221 M386 235 L381 235 M386 250 L381 250"/>
+    </g>
+  </g>
   <!-- arena: rivales (dibujos originales, miran hacia la izquierda; origen = pies) -->
   <g id="enemy" class="item"><g class="eb">
     <ellipse cx="0" cy="-2" rx="34" ry="5" fill="#000" opacity=".15"/>
@@ -247,7 +257,65 @@
       <ellipse cx="-10" cy="-48" rx="1.3" ry="4.4" fill="#e9eefc"/><ellipse cx="12" cy="-48" rx="1.3" ry="4.4" fill="#e9eefc"/>
       <path d="M-2 -38 q2 3 4 0 M-6 -32 q7 6 14 0" fill="none" stroke="#5c3fb0" stroke-width="1.8"/>
     </g>
+    <g class="en en-ovillo">
+      <path d="M26 -10 C44 -4 40 6 52 2" fill="none" stroke="#e86f9a" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="0" cy="-30" r="30" fill="#f08cb0" stroke="#c95482" stroke-width="2"/>
+      <path d="M-26 -44 C-6 -60 18 -54 28 -38 M-30 -26 C-10 -44 16 -40 30 -22 M-26 -10 C-8 -28 14 -24 26 -6 M-12 -58 C-24 -34 -20 -12 -8 0 M8 -59 C-4 -36 -2 -14 10 0" fill="none" stroke="#c95482" stroke-width="2"/>
+      <circle cx="-14" cy="-34" r="5.5" fill="#fff"/><circle cx="4" cy="-34" r="5.5" fill="#fff"/>
+      <circle cx="-15" cy="-33" r="2.6" fill="#1b1b1b"/><circle cx="3" cy="-33" r="2.6" fill="#1b1b1b"/>
+      <path d="M-12 -22 q5 4 10 0" fill="none" stroke="#1b1b1b" stroke-width="2"/>
+    </g>
+    <g class="en en-pepino">
+      <path d="M-16 -26 L-28 -36 M12 -26 L22 -38" stroke="#2f6b22" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-14 -4 C-22 -30 -18 -62 0 -70 C16 -66 20 -34 12 -4 C6 2 -8 2 -14 -4Z" fill="#4f9a3a" stroke="#2f6b22" stroke-width="2"/>
+      <path d="M-6 -62 l2 4 M6 -56 l2 4 M-8 -24 l2 4 M4 -14 l2 4 M-12 -40 l2 4 M8 -30 l2 4" stroke="#a7d68f" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="-8" cy="-46" rx="4.5" ry="5.5" fill="#fff"/><ellipse cx="5" cy="-46" rx="4.5" ry="5.5" fill="#fff"/>
+      <circle cx="-9.5" cy="-45" r="2.3" fill="#1b1b1b"/><circle cx="3.5" cy="-45" r="2.3" fill="#1b1b1b"/>
+      <path d="M-13 -54 l7 3 M10 -54 l-7 3" stroke="#1b1b1b" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-8 -35 q5 5 12 0" fill="none" stroke="#1b1b1b" stroke-width="2"/>
+    </g>
+    <g class="en en-cuervo">
+      <path d="M-4 -14 v12 M6 -14 v12 M-4 -2 l-5 2 M6 -2 l5 2" stroke="#d9a23a" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M24 -30 L44 -20 L40 -36Z" fill="#26232e"/>
+      <ellipse cx="4" cy="-28" rx="24" ry="17" fill="#2f2b3a"/>
+      <path d="M-4 -34 C8 -48 30 -40 30 -26 C20 -32 6 -30 -4 -34Z" fill="#3e3950"/>
+      <circle cx="-16" cy="-50" r="13" fill="#2f2b3a"/>
+      <path d="M-27 -52 L-44 -47 L-27 -43Z" fill="#e0b13a" stroke="#a87e1e"/>
+      <circle cx="-47" cy="-44" r="4" fill="#ffd84a" stroke="#c99a12"/>
+      <circle cx="-19" cy="-53" r="3" fill="#fff"/><circle cx="-20" cy="-53" r="1.5" fill="#1b1b1b"/>
+      <path d="M-25 -59 l9 3" stroke="#fff" stroke-width="1.6"/>
+    </g>
+    <g class="en en-secador">
+      <path d="M8 -2 c4 6 16 4 22 -4" fill="none" stroke="#333" stroke-width="2"/>
+      <rect x="-2" y="-36" width="14" height="34" rx="5" fill="#3c6fd1" stroke="#28509f" stroke-width="2"/>
+      <rect x="-40" y="-63" width="26" height="20" rx="4" fill="#3c6fd1" stroke="#28509f" stroke-width="2"/>
+      <circle cx="6" cy="-53" r="22" fill="#4f84e6" stroke="#28509f" stroke-width="2"/>
+      <circle cx="17" cy="-53" r="9" fill="#28509f"/><path d="M11 -53 h12 M17 -59 v12" stroke="#4f84e6" stroke-width="2"/>
+      <circle cx="-5" cy="-57" r="4.2" fill="#fff"/><circle cx="-6" cy="-56" r="2" fill="#1b1b1b"/>
+      <path d="M-11 -64 l9 4" stroke="#1b1b1b" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M-9 -44 q5 -4 10 0" fill="none" stroke="#1b1b1b" stroke-width="2"/>
+      <path d="M-46 -60 q-4 4 0 8 M-53 -62 q-4 5 0 11" stroke="#ff8a3d" fill="none" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g class="en en-mapache">
+      <path d="M26 -26 C44 -30 50 -46 44 -58" fill="none" stroke="#7c7f86" stroke-width="10" stroke-linecap="round"/>
+      <path d="M31 -31 l6 -4 M39 -39 l6 -2 M43 -49 l6 0" stroke="#2d2f33" stroke-width="5" stroke-linecap="round"/>
+      <rect x="-18" y="-18" width="8" height="16" rx="3" fill="#4d5056"/><rect x="12" y="-18" width="8" height="16" rx="3" fill="#4d5056"/>
+      <ellipse cx="2" cy="-28" rx="28" ry="16" fill="#8d9097"/>
+      <path d="M-30 -60 l-2 -10 l9 6Z M-14 -62 l2 -10 l6 8Z" fill="#6b6e75"/>
+      <ellipse cx="-20" cy="-50" rx="16" ry="14" fill="#8d9097"/>
+      <ellipse cx="-34" cy="-45" rx="8" ry="6" fill="#e9e6df"/><circle cx="-41" cy="-47" r="2.6" fill="#1b1b1b"/>
+      <path d="M-34 -54 C-28 -58 -14 -58 -8 -52 C-14 -48 -28 -48 -34 -54Z" fill="#2d2f33"/>
+      <circle cx="-26" cy="-53" r="2.4" fill="#fff"/><circle cx="-15" cy="-53" r="2.4" fill="#fff"/>
+      <circle cx="-26.5" cy="-53" r="1.2" fill="#1b1b1b"/><circle cx="-15.5" cy="-53" r="1.2" fill="#1b1b1b"/>
+    </g>
   </g></g>
+  <!-- cancha: arco, pelota y mira (minijuego de penales) -->
+  <g id="arcoF" class="item">
+    <path d="M282 262 V178 H390 V262" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M282 262 V178 H390 V262" fill="none" stroke="#b9b9b9" stroke-width="1"/>
+  </g>
+  <g id="fball" class="item"><circle r="7" fill="#fff" stroke="#333" stroke-width="1"/><path d="M0 -3 l3 2 -1 3.4 h-4 l-1 -3.4z" fill="#222"/><path d="M0 -3 V-7 M3 -1 L6.5 -2.5 M2 2.4 L4 5.6 M-2 2.4 L-4 5.6 M-3 -1 L-6.5 -2.5" stroke="#222" stroke-width="1"/></g>
+  <g id="aim" class="item"><circle r="9" fill="none" stroke="#ff3b3b" stroke-width="2.5"/><circle r="2" fill="#ff3b3b"/><path d="M-14 0h6M8 0h6M0 -14v6M0 8v6" stroke="#ff3b3b" stroke-width="2.5" stroke-linecap="round"/></g>
 
   <!-- luz -->
   <rect id="dusk" x="-500" y="-300" width="1400" height="1000" fill="#7a3d5c" opacity="0"/>
@@ -266,6 +334,12 @@
   <div id="bPowers"></div>
   <button class="bt ghost2" id="bFlee" type="button">Huir</button>
 </div>
+<div id="futBox" aria-live="polite">
+  <p id="fTitle"></p>
+  <div class="frow"><span id="fDots"></span><b id="fScore"></b></div>
+  <button class="primary" id="fShoot" type="button">¡Patear!</button>
+  <button class="bt ghost2" id="fQuit" type="button">Salir de la cancha</button>
+</div>
 <div id="goneBox"><button class="primary" id="rescue">Buscarlo (40 monedas)</button><button class="ghost" id="bye">Despedirse</button><div id="byeC"><p>Se irá para siempre de tu lista.</p><button class="primary danger" id="byeYes">Sí, despedirse</button></div></div>
 <div class="stats" id="stats"></div>
 <div class="acts">
@@ -278,6 +352,7 @@
   <button id="aWear"><svg viewBox="0 0 24 24"><path d="M8 4l4 3 4-3 5 4-3 4-2-1v9H8v-9l-2 1-3-4z"/></svg>Ropa</button>
   <button id="aFriends"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/><path d="M2.5 19c.8-3.3 3-5 5.5-5s4.7 1.7 5.5 5M12 15.3c1-.9 2.7-1.3 4.5-1.3 2.5 0 4.7 1.7 5.5 5"/></svg>Amigos</button>
   <button id="aVet"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M12 10v6M9 13h6M9 6V4h6v2"/></svg><span id="vetL">Veterinario</span></button>
+  <button id="aNews" class="wide"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="15" height="16" rx="1.5"/><path d="M18 8h3v10a2 2 0 0 1-4 0V8"/><path d="M6 8h9M6 12h4M6 16h4M12 12h3v4h-3z"/></svg><span>Noticias del día<b id="newsDot" aria-label="hay noticias nuevas"></b></span></button>
 </div>
 <h3>Diario</h3>
 <ul id="log"></ul>
@@ -306,6 +381,16 @@
  </div>
 </div>
 
+<div class="modal" id="mNews" role="dialog" aria-modal="true" aria-labelledby="nwH">
+ <div class="sheet">
+  <h2 id="nwH">Noticias del día</h2>
+  <p id="nwP">Economía y tecnología del mundo. Se actualizan todos los días a las 8:00 (hora de Chile).</p>
+  <div class="ntabs" role="tablist"><button type="button" role="tab" id="nt-all" aria-selected="true">Todas</button><button type="button" role="tab" id="nt-eco" aria-selected="false">Economía</button><button type="button" role="tab" id="nt-tec" aria-selected="false">Tecnología</button></div>
+  <ul class="news" id="newsList"></ul>
+  <p class="note" id="nwSrc">Fuentes: El País, France 24, El Mundo y Xataka. Al tocar una noticia se abre el sitio del medio.</p>
+  <button class="primary" data-close>Cerrar</button>
+ </div>
+</div>
 <div class="modal" id="mPlay" role="dialog" aria-modal="true" aria-labelledby="plH">
  <div class="sheet">
   <h2 id="plH">Jugar</h2>
@@ -358,6 +443,15 @@
   <label class="check"><input type="checkbox" id="snd"><span>Sonidos<small>Maullidos, ronroneo y efectos</small></span></label>
   <p class="note">Velocidad del tiempo: toca el reloj de arriba (x1 → x10 → x60).</p>
   <button class="ghost" id="syncT" type="button">Volver a la hora real</button>
+  <div class="bk">
+    <h3>Copia de seguridad</h3>
+    <p class="note">Guarda tu partida en un código para pasarla a otro teléfono o navegador. Guárdalo en tus notas: quien tenga el código puede cargar tu partida.</p>
+    <button class="ghost" id="bkCopy" type="button">Copiar mi copia de seguridad</button>
+    <textarea id="bkIn" rows="3" maxlength="600000" placeholder="Pega aquí un código GATOSAVE1… para restaurar" spellcheck="false" autocomplete="off" aria-label="Código de copia de seguridad"></textarea>
+    <button class="ghost" id="bkLoad" type="button">Restaurar desde el código</button>
+    <p class="note" id="bkMsg" aria-live="polite"></p>
+    <div id="bkC"><p id="bkP"></p><button class="primary danger" id="bkYes" type="button">Sí, reemplazar mi partida</button></div>
+  </div>
   <button class="primary" id="saveSet">Listo</button>
   <button class="ghost" id="reset">Dar en adopción a este gato</button>
   <div id="rc"><p id="rcP">Se irá a otro hogar y no volverá.</p><button class="primary danger" id="resetYes">Sí, dar en adopción</button></div>
