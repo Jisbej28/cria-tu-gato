@@ -108,3 +108,122 @@ input[type=text],select{width:100%;font:16px system-ui,"Segoe UI",Roboto,sans-se
 @keyframes sw{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
 #night,#glow,#dusk{transition:opacity 2s}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+/* ---- v2: monedas, gatos, tienda, juegos, ropa ---- */
+.coins{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 8px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:800 16px system-ui,"Segoe UI",Roboto,sans-serif;cursor:pointer;flex:none}
+.coins svg{width:22px;height:22px;fill:#f2c230;stroke:#a37b12;stroke-width:1.6;stroke-linecap:round}
+.coins.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.15)}}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.chips{display:flex;gap:8px;padding:0 16px 10px}
+.chips button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 5px;border-radius:24px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px system-ui,"Segoe UI",Roboto,sans-serif;cursor:pointer;position:relative}
+.chips button[aria-current=true]{border-color:var(--acc)}
+.chips i{width:30px;height:30px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.15)}
+.chips b{position:absolute;top:2px;left:28px;width:11px;height:11px;border-radius:50%;background:var(--low);border:2px solid var(--panel)}
+.chips .add{padding:4px 14px;color:var(--acc);border-style:dashed}
+.chips .away{opacity:.55}
+.acts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.acts button{font-size:13px;min-height:62px}
+#goneBox{display:none;padding:4px 16px 10px}
+#goneBox.on{display:block}
+#goneBox .primary{margin-top:4px}
+#byeC{display:none}#byeC.on{display:block}
+.danger{background:var(--low)!important}
+.ghost.plain{color:var(--mute);display:block;margin:6px auto 0}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pill{font:800 16px system-ui,sans-serif;background:#f2c230;color:#3a2a05;border-radius:20px;padding:4px 12px;flex:none}
+.tabs{display:flex;gap:6px;margin:14px 0 4px;background:var(--bg);border-radius:14px;padding:4px}
+.tabs button{flex:1;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--mute);font:800 15px system-ui,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.list{list-style:none;margin:8px 0 0;padding:0}
+.list li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.list .gl{width:44px;height:44px;flex:none;border-radius:12px;background:var(--bg);display:grid;place-items:center}
+.list .gl svg{width:28px;height:28px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.list .tx{flex:1}
+.list .tx b{display:block;font-size:15px}
+.list .tx small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.list .bt{flex:none;min-width:92px;min-height:44px;border-radius:12px;border:0;background:var(--acc);color:#fff;font:800 14px system-ui,sans-serif;cursor:pointer;padding:0 10px}
+.list .bt.own{background:var(--track);color:var(--mute);cursor:default}
+.list .bt:disabled{opacity:.45;cursor:default}
+.slot{margin-top:14px}
+.slot .lb{margin:0 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px system-ui,sans-serif;cursor:pointer}
+.opts button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.empty{color:var(--mute);font-size:14px;margin:6px 0 0}
+
+/* objetos de la escena */
+.item,.toy,#fish{display:none}
+.item.on,.toy.on{display:inline}
+#cat.away{display:none}
+#ball{transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+#ballr{transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+#mouse{transition:transform .45s ease-out}
+#dot{transition:transform .12s linear}
+#jet{animation:jet 1.2s ease-in-out infinite}
+@keyframes jet{50%{opacity:.55}}
+#cat.run{transition-duration:.6s}
+#cat.pounce #bob{animation:pounce .5s ease-out}
+@keyframes pounce{40%{transform:translateY(-30px) scale(1.04,.96)}100%{transform:none}}
+#cat.stalk #sit{transform:scale(1.1,.74)}
+#cat.stalk #head{transform:translateY(26px)}
+#cat.stalk #bob{animation:wiggle .28s ease-in-out infinite}
+@keyframes wiggle{50%{transform:translateX(2px)}}
+#cat.roll #bob{animation:roll 1.4s ease-in-out infinite;transform-origin:0 -40px}
+@keyframes roll{0%,100%{transform:rotate(0)}25%{transform:rotate(-24deg) translateX(-8px)}75%{transform:rotate(24deg) translateX(8px)}}
+#cat.roll #eyesO{display:none}#cat.roll #eyesC{display:inline}
+#cat.bat #paw{display:inline;animation:swipe .45s ease-in-out 1}
+#cat.scratch #paw{display:inline;animation:scr .3s ease-in-out infinite}
+@keyframes scr{0%,100%{transform:translate(-8px,-40px) rotate(-30deg)}50%{transform:translate(-8px,-22px) rotate(-30deg)}}
+#cat.snack #fish{display:inline}
+#cat.snack #eyesO{display:none}#cat.snack #eyesC{display:inline}
+#cat.snack #head{animation:nibble .35s ease-in-out infinite}
+@keyframes nibble{50%{transform:translateY(3px) rotate(-3deg)}}
+.w{display:none}
+#cat[data-neck=collar] .w-collar,#cat[data-neck=panuelo] .w-panuelo,#cat[data-neck=mono] .w-mono,#cat[data-head=gorro] .w-gorro,#cat[data-head=corona] .w-corona,#cat[data-eyes=lentes] .w-lentes{display:inline}
+.spark{animation:spark .9s ease-out forwards}
+@keyframes spark{to{transform:translateY(-30px);opacity:0}}
+#stage.playing #scene{touch-action:none;cursor:crosshair}
+
+/* ---- v3: enfermedad, amigos, visitas, fútbol ---- */
+.acts{grid-template-columns:repeat(3,minmax(0,1fr))}
+#cat.sick #eyesO{transform:scaleY(.62)}
+#cat.sneeze #head{animation:sneeze .55s ease-in-out}
+@keyframes sneeze{30%{transform:translateY(-5px) rotate(-5deg)}60%{transform:translateY(6px) rotate(4deg)}}
+#cookie{display:none}
+textarea{width:100%;font:14px/1.4 ui-monospace,Consolas,monospace;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical;word-break:break-all}
+textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row .bt{margin-top:8px}
+.bt{min-height:44px;border-radius:12px;border:0;background:var(--acc);color:#fff;font:800 14px system-ui,sans-serif;cursor:pointer;padding:0 12px}
+.bt:disabled{opacity:.45;cursor:default}
+.bt.alt{background:#2f6c80}
+.bt.ghost2{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.fmsg{min-height:1.4em;margin-top:8px!important;font-weight:700;color:var(--ink)!important}
+#giftOut{display:none;margin-top:8px;padding:12px;border-radius:14px;background:var(--bg)}
+#giftOut.on{display:block}
+#giftOut p{margin-bottom:8px;color:var(--ink);font-weight:700}
+.friends li{flex-wrap:wrap}
+.friends .sw{width:36px;height:36px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
+.friends .fa{display:flex;gap:6px;flex-wrap:wrap;width:100%;padding-left:48px}
+.friends .fa .bt{min-width:0;flex:1 1 auto}
+.friends li.empty{display:block;border:0}
+.fbar{display:block;height:6px;border-radius:4px;background:var(--track);margin-top:4px;overflow:hidden}
+.fbar i{display:block;height:100%;background:#e84f6a;border-radius:inherit}
+#visitBox{display:none;padding:2px 16px 10px}
+#visitBox.on{display:block}
+#visitBox p{margin:0;font-weight:800}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+/* gato visitante: copia del dibujo, con clases en vez de ids */
+.visitor{display:none;transition:transform 1.3s ease-in-out;cursor:pointer}
+.visitor.on{display:inline}
+.visitor .v-tail{transform-origin:28px -6px;animation:tail 2.8s ease-in-out infinite reverse}
+.visitor .v-head{transform-origin:0 -92px;transition:transform .5s}
+.visitor .v-sleep,.visitor .v-paw,.visitor .v-tongue,.visitor .v-eyesC,.visitor .v-fish,.visitor .v-cookie,.visitor .v-bub{display:none}
+.visitor.happy .v-eyesO,.visitor.cookie .v-eyesO{display:none}
+.visitor.happy .v-eyesC,.visitor.cookie .v-eyesC,.visitor.cookie .v-cookie{display:inline}
+.visitor.cookie .v-head{animation:nibble .35s ease-in-out infinite}
+.visitor.bat .v-paw{display:inline;transform-origin:-10px -60px;animation:swipe .42s ease-in-out 1}
+.visitor.pounce .v-bob{animation:pounce .5s ease-out}
+.visitor .v-eyesO{transform-box:fill-box;transform-origin:center}
+.visitor[data-neck=collar] .w-collar,.visitor[data-neck=panuelo] .w-panuelo,.visitor[data-neck=mono] .w-mono,.visitor[data-head=gorro] .w-gorro,.visitor[data-head=corona] .w-corona,.visitor[data-eyes=lentes] .w-lentes{display:inline}

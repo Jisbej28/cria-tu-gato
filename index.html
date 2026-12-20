@@ -20,8 +20,10 @@
     <div class="age" id="age">Esperando adopción</div>
   </div>
   <div class="clock"><span id="clk">--:--</span><small id="phase">Día</small></div>
+  <button class="coins" id="coins" aria-label="Monedas, abrir tienda"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 0 1 0 3.5h-3a1.8 1.8 0 0 0 0 3.5h4"/></svg><span id="coinN">0</span></button>
   <button class="icon" id="gear" aria-label="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
+<nav class="chips scroll" id="chips" aria-label="Tus gatos"></nav>
 
 <div id="stage">
 <svg id="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Habitación con tu gato">
@@ -34,6 +36,8 @@
     <radialGradient id="hl" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd89a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd89a" stop-opacity="0"/></radialGradient>
     <clipPath id="glass"><rect x="38" y="44" width="88" height="94"/></clipPath>
+    <clipPath id="shirtClip"><path d="M-36 0 C-48 -34 -36 -74 -16 -88 L16 -88 C36 -74 48 -34 36 0Z"/></clipPath>
+    <clipPath id="sleepClip"><ellipse cx="8" cy="-26" rx="55" ry="27"/></clipPath>
   </defs>
 
   <!-- habitación -->
@@ -62,12 +66,19 @@
   <!-- cuadro -->
   <rect x="186" y="58" width="66" height="50" rx="2" fill="#6d4a35"/><rect x="191" y="63" width="56" height="40" fill="#f4e6c8"/>
   <path d="M191 103 L208 80 L220 92 L230 78 L247 103Z" fill="#2f6c80"/><circle cx="236" cy="72" r="5" fill="#e8692b"/>
+  <g id="frames"></g>
 
   <!-- lámpara -->
-  <g transform="translate(338,0)"><line x1="0" y1="96" x2="0" y2="228" stroke="#3b2c25" stroke-width="3"/><ellipse cx="0" cy="229" rx="14" ry="4" fill="#3b2c25"/><path d="M-20 96 L20 96 L13 66 L-13 66Z" fill="#f1d9b6"/><path d="M8 66 L13 66 L20 96 L14 96Z" fill="#000" opacity=".1"/></g>
+  <g transform="translate(374,0)"><line x1="0" y1="96" x2="0" y2="228" stroke="#3b2c25" stroke-width="3"/><ellipse cx="0" cy="229" rx="14" ry="4" fill="#3b2c25"/><path d="M-20 96 L20 96 L13 66 L-13 66Z" fill="#f1d9b6"/><path d="M8 66 L13 66 L20 96 L14 96Z" fill="#000" opacity=".1"/></g>
+
+  <!-- rascador (tienda) -->
+  <g id="iRasc" class="item" transform="translate(140,250)"><ellipse cx="0" cy="2" rx="26" ry="5" fill="#000" opacity=".2"/><rect x="-24" y="-8" width="48" height="10" rx="3" fill="#d9c3a5"/><rect x="-7" y="-92" width="14" height="86" fill="#c9a877"/><g stroke="#9b7a4a" stroke-width="1.2"><path d="M-7 -84 h14 M-7 -76 h14 M-7 -68 h14 M-7 -60 h14 M-7 -52 h14 M-7 -44 h14 M-7 -36 h14 M-7 -28 h14 M-7 -20 h14 M-7 -12 h14"/></g><rect x="-22" y="-100" width="44" height="10" rx="3" fill="#d9c3a5"/><path d="M14 -90 q3 10 0 16" stroke="#e8692b" stroke-width="1.5" fill="none"/><circle cx="14" cy="-72" r="3.5" fill="#e8692b"/></g>
+  <!-- comedero automático (tienda) -->
+  <g id="iCom" class="item" transform="translate(24,278)"><ellipse cx="0" cy="2" rx="16" ry="4" fill="#000" opacity=".2"/><rect x="-12" y="-62" width="24" height="56" rx="5" fill="#dfeaf0" opacity=".85" stroke="#9fb2bf" stroke-width="1.5"/><rect x="-10" y="-34" width="20" height="26" rx="3" fill="#9b5a2a"/><rect x="-14" y="-66" width="28" height="7" rx="3" fill="#6e8594"/><rect x="-14" y="-8" width="28" height="8" rx="2" fill="#6e8594"/><circle cx="0" cy="-49" r="2.5" fill="#7fd17f"/></g>
 
   <!-- cama -->
-  <g transform="translate(282,262)"><ellipse cx="0" cy="4" rx="54" ry="9" fill="#000" opacity=".2"/><ellipse cx="0" cy="-6" rx="50" ry="16" fill="#9b3f4f"/><ellipse cx="0" cy="-10" rx="40" ry="10" fill="#e9d3bf"/><path d="M-50 -6 C-50 -20 -30 -24 0 -24 C30 -24 50 -20 50 -6" fill="none" stroke="#b8566a" stroke-width="7" stroke-linecap="round"/></g>
+  <g id="bedB" class="item" transform="translate(284,262)"><ellipse cx="0" cy="5" rx="60" ry="10" fill="#000" opacity=".2"/><ellipse cx="0" cy="-6" rx="56" ry="18" fill="#3d7dca"/><ellipse cx="0" cy="-10" rx="44" ry="11" fill="#f4f1ea"/><path d="M-56 -6 C-56 -24 -30 -30 0 -30 C30 -30 56 -24 56 -6" fill="none" stroke="#5b93d6" stroke-width="12" stroke-linecap="round"/><path d="M-40 -24 q6 -4 12 0 M10 -28 q6 -4 12 0" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/></g>
+  <g id="bedA" transform="translate(282,262)"><ellipse cx="0" cy="4" rx="54" ry="9" fill="#000" opacity=".2"/><ellipse cx="0" cy="-6" rx="50" ry="16" fill="#9b3f4f"/><ellipse cx="0" cy="-10" rx="40" ry="10" fill="#e9d3bf"/><path d="M-50 -6 C-50 -20 -30 -24 0 -24 C30 -24 50 -20 50 -6" fill="none" stroke="#b8566a" stroke-width="7" stroke-linecap="round"/></g>
 
   <!-- arenero -->
   <g transform="translate(368,284)"><ellipse cx="0" cy="2" rx="30" ry="5" fill="#000" opacity=".2"/><path d="M-28 -22 L28 -22 L24 0 L-24 0Z" fill="#3e7b8c"/><ellipse cx="0" cy="-22" rx="28" ry="6" fill="#2d5f6d"/><ellipse cx="0" cy="-22" rx="24" ry="4" fill="#e3d2b0"/>
@@ -93,6 +104,7 @@
        <ellipse class="bel" cx="0" cy="-42" rx="15" ry="32"/>
        <ellipse class="fur" cx="-33" cy="-15" rx="16" ry="16"/><ellipse class="fur" cx="33" cy="-15" rx="16" ry="16"/>
        <path d="M36 0 C46 -30 38 -66 18 -86 C30 -60 34 -30 22 0Z" fill="#000" opacity=".12"/>
+       <g id="jersey" clip-path="url(#shirtClip)"></g>
        <rect class="fur" x="-21" y="-56" width="14" height="54" rx="7"/><rect class="fur" x="7" y="-56" width="14" height="54" rx="7"/>
        <g class="st" stroke-width="3"><path d="M-21 -30 h14"/><path d="M-21 -20 h14"/><path d="M7 -30 h14"/><path d="M7 -20 h14"/></g>
        <ellipse class="paw" cx="-14" cy="-3" rx="9.5" ry="5.5"/><ellipse class="paw" cx="14" cy="-3" rx="9.5" ry="5.5"/>
@@ -121,6 +133,15 @@
        <path d="M0 -88 v2 q-3 4 -7 2 M0 -86 q3 4 7 2" fill="none" stroke="#3a2a22" stroke-width="1.1" stroke-linecap="round"/>
        <ellipse id="tongue" cx="0" cy="-81" rx="2.6" ry="3.6" fill="#e46f7d"/>
        <g class="wh"><path d="M-12 -87 L-46 -94"/><path d="M-12 -85 L-47 -86"/><path d="M-12 -83 L-44 -77"/><path d="M12 -87 L46 -94"/><path d="M12 -85 L47 -86"/><path d="M12 -83 L44 -77"/></g>
+       <!-- ropa -->
+       <g class="w w-collar"><path d="M-22 -77 Q0 -65 22 -77" fill="none" stroke="#c62828" stroke-width="5.5" stroke-linecap="round"/><circle cx="0" cy="-67" r="4.4" fill="#f2c230" stroke="#a37b12" stroke-width="1"/><path d="M-2.2 -66 h4.4" stroke="#a37b12" stroke-width="1"/></g>
+       <g class="w w-panuelo"><path d="M-24 -78 Q0 -69 24 -78 L5 -50 Q0 -46 -5 -50Z" fill="#2f6c80"/><g fill="#f4f1ea"><circle cx="-8" cy="-70" r="1.6"/><circle cx="6" cy="-68" r="1.6"/><circle cx="-1" cy="-60" r="1.6"/><circle cx="12" cy="-74" r="1.4"/></g></g>
+       <g class="w w-mono"><path d="M0 -71 L-15 -79 L-15 -62Z M0 -71 L15 -79 L15 -62Z" fill="#e84f6a"/><path d="M-15 -79 L-15 -62 L-11 -70Z" fill="#000" opacity=".15"/><circle cx="0" cy="-71" r="3.6" fill="#c23655"/></g>
+       <g class="w w-lentes"><rect x="-23" y="-109" width="19" height="13" rx="5" fill="#16181d"/><rect x="4" y="-109" width="19" height="13" rx="5" fill="#16181d"/><path d="M-4 -104 h8 M-23 -105 l-12 -3 M23 -105 l12 -3" stroke="#16181d" stroke-width="2"/><path d="M-19 -105 l6 -2 M8 -105 l6 -2" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/></g>
+       <g class="w w-gorro"><path d="M-27 -117 C-27 -140 -14 -148 0 -148 C14 -148 27 -140 27 -117Z" fill="#3d7dca"/><path d="M-10 -146 v24 M0 -148 v26 M10 -146 v24" stroke="#2c5f9e" stroke-width="1.5"/><rect x="-29" y="-124" width="58" height="9" rx="4.5" fill="#2c5f9e"/><circle cx="0" cy="-150" r="7" fill="#f4f1ea"/></g>
+       <g class="w w-corona"><path d="M-17 -125 L-20 -147 L-9 -137 L0 -153 L9 -137 L20 -147 L17 -125Z" fill="#f2c230" stroke="#b88a12" stroke-width="1.2" stroke-linejoin="round"/><circle cx="0" cy="-133" r="2.6" fill="#e84f6a"/><circle cx="-10" cy="-131" r="1.8" fill="#3d7dca"/><circle cx="10" cy="-131" r="1.8" fill="#3d7dca"/></g>
+       <g id="cookie"><circle cx="-2" cy="-70" r="8" fill="#c98a4b" stroke="#9b6532" stroke-width="1"/><circle cx="-5" cy="-73" r="1.4" fill="#4a2c17"/><circle cx="1" cy="-68" r="1.4" fill="#4a2c17"/><circle cx="-1" cy="-74" r="1" fill="#4a2c17"/><path d="M5 -66 l3 3 -4 1z" fill="#f4e6c8"/></g>
+       <g id="fish"><path d="M-14 -70 q10 -8 20 0 q-10 8 -20 0Z" fill="#9fb2bf"/><path d="M6 -70 l7 -5 v10Z" fill="#7d93a3"/><circle cx="-9" cy="-71" r="1.2" fill="#16181d"/></g>
      </g>
      <g id="paw"><rect class="fur" x="-18" y="-76" width="13" height="50" rx="6.5" transform="rotate(-18 -11 -50)"/><ellipse class="paw" cx="-4" cy="-78" rx="8" ry="6"/></g>
      <g id="sleep">
@@ -128,6 +149,7 @@
        <g id="breathe">
          <ellipse class="fur" cx="8" cy="-26" rx="55" ry="27"/>
          <g class="st" stroke-width="4"><path d="M10 -50 q4 10 -2 20"/><path d="M26 -48 q4 10 -2 20"/><path d="M42 -42 q3 8 -2 16"/><path d="M-6 -50 q4 10 -2 18"/></g>
+         <g id="jersey2" clip-path="url(#sleepClip)"></g>
          <ellipse cx="0" cy="-40" rx="36" ry="12" fill="url(#hl)"/>
          <path d="M62 -26 C60 -6 30 0 8 0 C30 -6 50 -12 62 -26Z" fill="#000" opacity=".1"/>
        </g>
@@ -140,6 +162,9 @@
          <ellipse class="muz" cx="-4" cy="9" rx="6" ry="4.5"/><ellipse class="muz" cx="5" cy="9" rx="6" ry="4.5"/>
          <path d="M-3 4 L3 4 L0 7.5Z" fill="var(--nose)"/>
          <g fill="none" stroke="#2a1f18" stroke-width="1.5" stroke-linecap="round"><path d="M-15 -1 q5 3 10 0"/><path d="M5 -1 q5 3 10 0"/></g>
+         <g class="w w-gorro"><path d="M-20 -10 C-20 -26 -9 -31 0 -31 C9 -31 20 -26 20 -10Z" fill="#3d7dca"/><rect x="-21" y="-14" width="42" height="7" rx="3.5" fill="#2c5f9e"/><circle cx="0" cy="-32" r="5" fill="#f4f1ea"/></g>
+         <g class="w w-corona"><path d="M-12 -14 L-14 -29 L-6 -22 L0 -33 L6 -22 L14 -29 L12 -14Z" fill="#f2c230" stroke="#b88a12" stroke-width="1" stroke-linejoin="round"/></g>
+         <g class="w w-collar"><path d="M-14 17 q14 6 28 0" stroke="#c62828" stroke-width="4" fill="none" stroke-linecap="round"/></g>
        </g>
        <path d="M60 -12 C58 6 10 8 -20 2 C-40 -2 -50 -8 -50 -14" fill="none" stroke="var(--tail)" stroke-width="11" stroke-linecap="round"/>
        <path d="M60 -12 C58 6 10 8 -20 2 C-40 -2 -50 -8 -50 -14" class="st" stroke-width="11.5" stroke-dasharray="5 10"/>
@@ -155,30 +180,43 @@
     <g id="kib" fill="#9b5a2a"><circle cx="-12" cy="-15" r="3"/><circle cx="-6" cy="-16" r="3"/><circle cx="0" cy="-15" r="3"/><circle cx="6" cy="-16" r="3"/><circle cx="12" cy="-15" r="3"/><circle cx="-9" cy="-19" r="3"/><circle cx="-3" cy="-20" r="3"/><circle cx="3" cy="-19" r="3"/><circle cx="9" cy="-20" r="3"/><circle cx="0" cy="-23" r="3"/></g>
     <path d="M-23 -14 L23 -14 L18 0 L-18 0Z" fill="#c9502f"/><path d="M14 -14 L23 -14 L18 0 L12 0Z" fill="#000" opacity=".15"/><path d="M-23 -14 L23 -14" stroke="#e57a55" stroke-width="2.4" stroke-linecap="round"/>
     <text x="0" y="-4" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="7" fill="#fff" opacity=".8">COMIDA</text></g>
-  <g transform="translate(112,276)"><ellipse cx="0" cy="2" rx="25" ry="5" fill="#000" opacity=".2"/>
+  <g id="iFuente" class="item" transform="translate(112,276)"><ellipse cx="0" cy="2" rx="26" ry="5" fill="#000" opacity=".2"/><path d="M-24 -12 L24 -12 L19 0 L-19 0Z" fill="#f4f1ea"/><ellipse cx="0" cy="-12" rx="24" ry="5" fill="#d9e4ea"/><ellipse cx="0" cy="-12" rx="20" ry="3.6" fill="#7cc7ef"/><path d="M-5 -12 C-5 -26 5 -26 5 -12Z" fill="#f4f1ea"/><path id="jet" d="M0 -24 C2 -34 10 -32 12 -14" fill="none" stroke="#7cc7ef" stroke-width="2.4" stroke-linecap="round"/><text x="0" y="-3" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="6.5" fill="#6e8594">AGUA</text></g>
+  <g id="bowlW" transform="translate(112,276)"><ellipse cx="0" cy="2" rx="25" ry="5" fill="#000" opacity=".2"/>
     <path d="M-23 -14 L23 -14 L18 0 L-18 0Z" fill="#9fb2bf"/><path d="M14 -14 L23 -14 L18 0 L12 0Z" fill="#000" opacity=".15"/>
     <ellipse cx="0" cy="-14" rx="23" ry="5" fill="#6e8594"/>
     <ellipse id="wat" cx="0" cy="-14" rx="20" ry="3.8" fill="#7cc7ef"/>
     <path d="M-10 -15 q4 -1.5 8 0" stroke="#fff" stroke-width="1" fill="none" opacity=".7"/>
     <text x="0" y="-4" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="7" fill="#fff" opacity=".9">AGUA</text></g>
 
+  <!-- juguetes de los juegos -->
+  <g id="ball" class="toy"><g id="ballr"><circle r="7" fill="#e84f6a"/><path d="M-7 0 h14 M0 -7 v14" stroke="#fff" stroke-width="1.6"/><circle r="7" fill="none" stroke="#000" stroke-opacity=".15"/></g></g>
+  <g id="mouse" class="toy"><g id="mousef"><ellipse cx="0" cy="-5" rx="11" ry="6.5" fill="#9a9a9f"/><circle cx="-8" cy="-11" r="3.6" fill="#b5b5ba"/><circle cx="-8" cy="-11" r="2" fill="#e7a3a8"/><circle cx="-12" cy="-6" r="1.2" fill="#16181d"/><circle cx="-16" cy="-4" r="1.3" fill="#e7a3a8"/><path d="M10 -4 C20 -2 22 -12 30 -8" fill="none" stroke="#7d7d82" stroke-width="1.6" stroke-linecap="round"/></g></g>
+  <g id="dot" class="toy"><circle r="9" fill="#ff2a2a" opacity=".25"/><circle r="3.4" fill="#ff3b3b"/><circle r="1.4" fill="#fff"/></g>
+  <!-- se escapó -->
+  <g id="gone" class="item"><path d="M80 44 L60 52 L60 130 L80 138Z" fill="#f6ede6" stroke="#d8c9bc"/><g fill="#5b4134" opacity=".55"><g transform="translate(150,282)"><ellipse rx="4" ry="2.6"/><circle cx="-4" cy="-4" r="1.3"/><circle cx="0" cy="-5" r="1.3"/><circle cx="4" cy="-4" r="1.3"/></g><g transform="translate(118,262) rotate(-20)"><ellipse rx="4" ry="2.6"/><circle cx="-4" cy="-4" r="1.3"/><circle cx="0" cy="-5" r="1.3"/><circle cx="4" cy="-4" r="1.3"/></g><g transform="translate(92,246) rotate(-30)"><ellipse rx="3.6" ry="2.4"/><circle cx="-3.6" cy="-3.6" r="1.2"/><circle cx="0" cy="-4.6" r="1.2"/><circle cx="3.6" cy="-3.6" r="1.2"/></g><g transform="translate(66,146)"><ellipse rx="3.4" ry="2.2"/><circle cx="-3.4" cy="-3.4" r="1.1"/><circle cx="0" cy="-4.2" r="1.1"/><circle cx="3.4" cy="-3.4" r="1.1"/></g></g></g>
+
   <!-- luz -->
   <rect id="dusk" x="-500" y="-300" width="1400" height="1000" fill="#7a3d5c" opacity="0"/>
   <rect id="night" x="-500" y="-300" width="1400" height="1000" fill="#0a0f2e" opacity="0"/>
-  <ellipse id="glow" cx="330" cy="160" rx="150" ry="130" fill="url(#lamp)" opacity="0"/>
+  <ellipse id="glow" cx="366" cy="160" rx="150" ry="130" fill="url(#lamp)" opacity="0"/>
   <g id="fx"></g>
 </svg>
 </div>
 
 <div id="status" aria-live="polite">Adopta a tu gato para empezar.</div>
+<div id="visitBox"><p id="vName"></p><p class="note" id="vFs"></p><div class="row3"><button class="bt" id="vCookie">Dar galleta</button><button class="bt" id="vPlay">Jugar juntos</button><button class="bt ghost2" id="vBye">Despedir</button></div></div>
+<div id="goneBox"><button class="primary" id="rescue">Buscarlo (40 monedas)</button><button class="ghost" id="bye">Despedirse</button><div id="byeC"><p>Se irá para siempre de tu lista.</p><button class="primary danger" id="byeYes">Sí, despedirse</button></div></div>
 <div class="stats" id="stats"></div>
 <div class="acts">
-  <button id="aFood"><svg viewBox="0 0 24 24"><path d="M3 12h18l-2 7H5z"/><circle cx="9" cy="9" r="1.5"/><circle cx="13" cy="8" r="1.5"/><circle cx="16" cy="10" r="1.2"/></svg>Servir comida</button>
-  <button id="aWater"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg>Cambiar agua</button>
+  <button id="aFood"><svg viewBox="0 0 24 24"><path d="M3 12h18l-2 7H5z"/><circle cx="9" cy="9" r="1.5"/><circle cx="13" cy="8" r="1.5"/><circle cx="16" cy="10" r="1.2"/></svg>Comida</button>
+  <button id="aWater"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg>Agua</button>
   <button id="aPet"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Acariciar</button>
   <button id="aPlay"><svg viewBox="0 0 24 24"><path d="M4 3v6"/><path d="M4 9c4 0 8 3 9 8"/><path d="M13 17c-2 1-3 3-2 5 2-1 3-3 2-5zm0 0c2 1 4 1 5-1-2-1-4-1-5 1z"/></svg>Jugar</button>
-  <button id="aClean"><svg viewBox="0 0 24 24"><path d="M3 13h18l-2 7H5z"/><path d="M14 4l-3 9"/><path d="M9 13l1-3h3"/></svg>Limpiar arenero</button>
-  <button id="aVet"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M12 10v6M9 13h6M9 6V4h6v2"/></svg>Veterinario</button>
+  <button id="aClean"><svg viewBox="0 0 24 24"><path d="M3 13h18l-2 7H5z"/><path d="M14 4l-3 9"/><path d="M9 13l1-3h3"/></svg>Arenero</button>
+  <button id="aShop"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Tienda</button>
+  <button id="aWear"><svg viewBox="0 0 24 24"><path d="M8 4l4 3 4-3 5 4-3 4-2-1v9H8v-9l-2 1-3-4z"/></svg>Ropa</button>
+  <button id="aFriends"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/><path d="M2.5 19c.8-3.3 3-5 5.5-5s4.7 1.7 5.5 5M12 15.3c1-.9 2.7-1.3 4.5-1.3 2.5 0 4.7 1.7 5.5 5"/></svg>Amigos</button>
+  <button id="aVet"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M12 10v6M9 13h6M9 6V4h6v2"/></svg><span id="vetL">Veterinario</span></button>
 </div>
 <h3>Diario</h3>
 <ul id="log"></ul>
@@ -187,32 +225,81 @@
 <div class="modal" id="mAdopt" role="dialog" aria-modal="true" aria-labelledby="adH">
  <div class="sheet">
   <h2 id="adH">Adopta un gato</h2>
-  <p>Ponle nombre y elige su pelaje. Vive con tu hora real: de noche duerme.</p>
+  <p id="adP">Ponle nombre y elige su pelaje. Vive con tu hora real: de noche duerme.</p>
   <label for="nm">Nombre</label>
   <input type="text" id="nm" maxlength="18" placeholder="Michi" autocomplete="off">
   <span class="lb">Pelaje</span>
   <div class="coats" id="coats1"></div>
   <button class="primary" id="adopt">Adoptar</button>
+  <button class="ghost plain" id="adClose">Cancelar</button>
+ </div>
+</div>
+
+<div class="modal" id="mShop" role="dialog" aria-modal="true" aria-labelledby="shH">
+ <div class="sheet">
+  <div class="sh"><h2 id="shH">Tienda</h2><span class="pill" id="shCoins">0</span></div>
+  <p>Cada día recibes 100 monedas. Cada 12 horas de buen cuidado, +30 por gato.</p>
+  <div class="tabs" role="tablist"><button id="tab-things" role="tab" aria-selected="true">Cosas</button><button id="tab-clothes" role="tab" aria-selected="false">Ropa</button><button id="tab-futbol" role="tab" aria-selected="false">Fútbol</button></div>
+  <ul class="list" id="shopList"></ul>
+  <button class="primary" data-close>Cerrar</button>
+ </div>
+</div>
+
+<div class="modal" id="mPlay" role="dialog" aria-modal="true" aria-labelledby="plH">
+ <div class="sheet">
+  <h2 id="plH">Jugar</h2>
+  <p id="plP">Elige un juego. Jugar sube el ánimo y cansa.</p>
+  <ul class="list" id="playList"></ul>
+  <button class="primary" data-close>Cerrar</button>
+ </div>
+</div>
+
+<div class="modal" id="mWear" role="dialog" aria-modal="true" aria-labelledby="wrH">
+ <div class="sheet">
+  <h2 id="wrH">Ropa</h2>
+  <p id="wrP">Lo que compras sirve para todos tus gatos.</p>
+  <div id="wearBox"></div>
+  <button class="primary" data-close>Listo</button>
+ </div>
+</div>
+
+<div class="modal" id="mFriends" role="dialog" aria-modal="true" aria-labelledby="frH">
+ <div class="sheet">
+  <h2 id="frH">Amigos</h2>
+  <p>Comparte el código de tu gato. Tu amigo lo agrega, lo invita a su casa, le da galletas y juegan juntos.</p>
+  <label for="myCode">Tu código</label>
+  <textarea id="myCode" rows="3" readonly></textarea>
+  <div class="row"><button class="bt" id="cpMy" type="button">Copiar</button><button class="bt alt" id="shMy" type="button">Compartir</button></div>
+  <label for="fIn">Código de un amigo o regalo</label>
+  <textarea id="fIn" rows="3" placeholder="Pega aquí el código o el enlace" autocomplete="off" spellcheck="false"></textarea>
+  <button class="primary" id="fAdd" type="button">Agregar</button>
+  <p class="fmsg" id="fMsg" aria-live="polite"></p>
+  <div id="giftOut"><p id="giftFor"></p><textarea id="giftTxt" rows="3" readonly></textarea><div class="row"><button class="bt" id="cpGift" type="button">Copiar</button><button class="bt alt" id="shGift" type="button">Compartir</button></div></div>
+  <div class="sh"><span class="lb">Tus amigos</span><button class="bt ghost2" id="buyCk" type="button">Comprar galletas</button></div>
+  <p class="note" id="ckN"></p>
+  <ul class="list friends" id="friendList"></ul>
+  <p class="note">Los códigos solo llevan el nombre, pelaje y ropa del gato. No se envía nada a ningún servidor.</p>
+  <button class="primary" data-close>Cerrar</button>
  </div>
 </div>
 
 <div class="modal" id="mSet" role="dialog" aria-modal="true" aria-labelledby="stH">
  <div class="sheet">
   <h2 id="stH">Ajustes</h2>
-  <label for="nm2">Nombre</label>
+  <label for="nm2">Nombre del gato</label>
   <input type="text" id="nm2" maxlength="18" autocomplete="off">
   <span class="lb">Pelaje</span>
   <div class="coats" id="coats2"></div>
   <div class="row">
-    <div><label for="sf">Se duerme a las</label><select id="sf"></select></div>
-    <div><label for="sw">Despierta a las</label><select id="sw"></select></div>
+    <div><label for="sf">Se duermen a las</label><select id="sf"></select></div>
+    <div><label for="sw">Despiertan a las</label><select id="sw"></select></div>
   </div>
-  <label class="check"><input type="checkbox" id="snd"><span>Sonidos<small>Maullidos y ronroneo</small></span></label>
+  <label class="check"><input type="checkbox" id="snd"><span>Sonidos<small>Maullidos, ronroneo y efectos</small></span></label>
   <label class="check"><input type="checkbox" id="fast"><span>Modo rápido<small>1 minuto real = 1 hora del gato, para probar</small></span></label>
   <button class="primary" id="saveSet">Listo</button>
-  <button class="ghost" id="reset">Dar en adopción y empezar de nuevo</button>
-  <div id="rc"><p>Se borrará a tu gato y su diario.</p><button class="primary" id="resetYes">Sí, empezar de nuevo</button></div>
-  <p class="note">Tu gato se guarda en tu cuenta. Mientras no estás, el tiempo sigue corriendo: come del plato si hay comida.</p>
+  <button class="ghost" id="reset">Dar en adopción a este gato</button>
+  <div id="rc"><p id="rcP">Se irá a otro hogar y no volverá.</p><button class="primary danger" id="resetYes">Sí, dar en adopción</button></div>
+  <p class="note">Todo se guarda solo en este navegador. Mientras no estás, el tiempo sigue: comen del plato si hay comida.</p>
  </div>
 </div>
 
