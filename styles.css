@@ -646,3 +646,46 @@ button.clock:hover{background:var(--bg)}
 /* polilla */
 #moth{transition:transform .12s linear}
 #moth .mw{animation:flap .09s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+/* ---- v11: estaciones, tormentas, ayuda de porcentajes y secretos ---- */
+#dusk,#night,#glow,#bolt,#wx,#ssDeco,.ssn,.wxt,.wxfx{pointer-events:none}
+/* adornos: dc-* según data-deco (estación o fiesta), ss-* según data-season */
+.ssn{display:none}
+#scene[data-deco=verano] .dc-verano,#scene[data-deco=otono] .dc-otono,#scene[data-deco=invierno] .dc-invierno,#scene[data-deco=primavera] .dc-primavera,#scene[data-deco=navidad] .dc-navidad,#scene[data-deco=patrias] .dc-patrias,#scene[data-season=invierno] .ss-invierno{display:inline}
+.blk{animation:blk 1.6s steps(1) infinite}
+.blk.b2{animation-delay:-.8s}
+@keyframes blk{50%{opacity:.35}}
+/* el árbol del jardín cambia con la estación */
+#scene[data-season=otono] [data-int=arbol] g[fill="#3f8f3a"]{fill:#d9822b}
+#scene[data-season=otono] [data-int=arbol] circle[fill="#5fb24a"]{fill:#f0b040}
+#scene[data-season=invierno] [data-int=arbol] g[fill="#3f8f3a"]{fill:#5f7f5a}
+#scene[data-season=invierno] [data-int=arbol] circle[fill="#5fb24a"]{fill:#7d9a77}
+#scene[data-season=invierno] [data-int=arbol] g[fill="#e8453c"]{display:none}
+#scene[data-season=primavera] [data-int=arbol] g[fill="#e8453c"]{fill:#f7a8c4}
+/* hojas (otoño) y pétalos (primavera) que caen afuera si no llueve */
+.wxl{display:none}
+#scene[data-season=otono]:not([data-wx=lluvia]):not([data-wx=tormenta]) .wxl.lf,#scene[data-season=primavera]:not([data-wx=lluvia]):not([data-wx=tormenta]) .wxl.pt{display:inline}
+.leaf{animation:flake 9s linear infinite}
+/* tormenta: cielo oscuro, lluvia, rayos */
+.wxt,#bolt{display:none}
+#scene[data-wx=tormenta] .wxt,#scene[data-wx=tormenta] .wxr,#scene[data-wx=tormenta] .wxc{display:inline}
+.boltp{opacity:0}
+#scene.flash .boltp{opacity:1}
+#scene.flash #bolt{display:inline;animation:bolt .55s ease-out forwards}
+@keyframes bolt{0%{opacity:.7}15%{opacity:.08}30%{opacity:.5}100%{opacity:0}}
+/* ayuda de los porcentajes */
+button.stat{display:block;width:100%;margin:0;padding:4px 6px;border:0;border-radius:10px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+button.stat .bar{display:block}
+button.stat:hover,button.stat.sel{background:var(--bg)}
+.stat .q{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid var(--line);font:800 10px/1 system-ui,sans-serif;color:var(--mute);vertical-align:1px}
+.stip{display:none;position:relative;margin:-8px 16px 12px;padding:10px 40px 10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:13.5px;line-height:1.4}
+.stip.on{display:block}
+.stip b{font-size:14.5px}
+.stip p{margin:5px 0 0}
+.stip #stipNow{font-weight:700}
+.stip .x{position:absolute;top:4px;right:4px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--mute);font:700 20px/1 system-ui,sans-serif;cursor:pointer}
+/* secretos */
+#stage.disco #scene{animation:disco 1.2s linear infinite}
+@keyframes disco{to{filter:hue-rotate(360deg)}}
+.shoot{animation:shoot 1.1s ease-in forwards}
+@keyframes shoot{from{transform:translate(122px,50px);opacity:1}to{transform:translate(48px,92px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.blk,.leaf,#stage.disco #scene{animation:none}#scene.flash #bolt{animation:none;opacity:.25}}

@@ -92,7 +92,7 @@
     <rect x="36" y="44" width="96" height="96" rx="4" fill="#f6ede6"/>
     <rect class="skyfill" x="43" y="51" width="82" height="82" fill="url(#skyD)"/>
     <g class="moonf"><circle cx="72" cy="78" r="9" fill="#f4f0da"/><circle cx="76" cy="75" r="8" fill="#1c2756"/></g>
-    <g clip-path="url(#glass2)"><g class="wxc"><rect x="43" y="51" width="82" height="82" fill="#5b6670" opacity=".35"/><g fill="#cfd6dc"><ellipse cx="66" cy="66" rx="20" ry="7"/><ellipse cx="80" cy="60" rx="12" ry="7"/><ellipse cx="108" cy="84" rx="16" ry="5"/></g></g><g class="wxr wxfx" data-n="12" data-k="w2"></g><g class="wxs wxfx" data-n="10" data-k="w2"></g></g>
+    <g clip-path="url(#glass2)"><g class="wxc"><rect x="43" y="51" width="82" height="82" fill="#5b6670" opacity=".35"/><g fill="#cfd6dc"><ellipse cx="66" cy="66" rx="20" ry="7"/><ellipse cx="80" cy="60" rx="12" ry="7"/><ellipse cx="108" cy="84" rx="16" ry="5"/></g></g><g class="wxr wxfx" data-n="12" data-k="w2"></g><g class="wxs wxfx" data-n="10" data-k="w2"></g><g class="wxt"><rect x="43" y="51" width="82" height="82" fill="#1b2230" opacity=".5"/><path class="boltp" d="M100 51 L92 72 H100 L89 96 L96 96 L86 120" fill="none" stroke="#fff6c8" stroke-width="2.2" stroke-linejoin="round"/></g></g>
     <rect x="82" y="51" width="4" height="82" fill="#f6ede6"/><rect x="43" y="90" width="82" height="4" fill="#f6ede6"/>
     <path d="M30 38 C40 70 32 110 44 146 L24 146 C20 110 26 70 20 38Z M138 38 C128 70 136 110 124 146 L144 146 C148 110 142 70 148 38Z" fill="#7d8fd6"/>
     <rect x="16" y="34" width="136" height="5" rx="2" fill="#5a4636"/>
@@ -178,6 +178,8 @@
     <path d="M38 124 C60 112 80 120 98 110 C110 104 120 108 126 106 L126 138 L38 138Z" fill="#000" opacity=".18"/>
     <g class="wxc"><rect x="38" y="44" width="88" height="94" fill="#5b6670" opacity=".35"/><g fill="#cfd6dc"><ellipse cx="62" cy="60" rx="22" ry="8"/><ellipse cx="78" cy="54" rx="13" ry="8"/><ellipse cx="108" cy="78" rx="18" ry="6"/></g></g>
     <g class="wxr wxfx" data-n="16" data-k="w"></g><g class="wxs wxfx" data-n="12" data-k="w"></g>
+    <g class="wxt"><rect x="38" y="44" width="88" height="94" fill="#1b2230" opacity=".5"/><path class="boltp" d="M104 44 L95 66 H103 L91 92 L99 92 L88 118" fill="none" stroke="#fff6c8" stroke-width="2.4" stroke-linejoin="round"/></g>
+    <g id="ssWin" class="ssn ss-invierno"></g>
   </g>
   <rect x="80" y="44" width="4" height="94" fill="#f6ede6"/><rect x="38" y="89" width="88" height="4" fill="#f6ede6"/>
   <rect x="24" y="144" width="116" height="8" rx="2" fill="#f2e3d7"/>
@@ -190,8 +192,10 @@
 
   <!-- cuadro -->
   <g data-int="cuadro"><rect x="186" y="58" width="66" height="50" rx="2" fill="#6d4a35"/><rect x="191" y="63" width="56" height="40" fill="#f4e6c8"/>
-  <path d="M191 103 L208 80 L220 92 L230 78 L247 103Z" fill="#2f6c80"/><circle cx="236" cy="72" r="5" fill="#e8692b"/></g>
+  <path d="M191 103 L208 80 L220 92 L230 78 L247 103Z" fill="#2f6c80"/><circle cx="236" cy="72" r="5" fill="#e8692b"/><g id="obra"></g></g>
   <g id="frames"></g>
+  <!-- adornos de la estación (los dibuja app.js) -->
+  <g id="ssDeco"></g>
 
   <!-- lámpara -->
   <g data-int="lampara" transform="translate(374,0)"><line x1="0" y1="96" x2="0" y2="228" stroke="#3b2c25" stroke-width="3"/><ellipse cx="0" cy="229" rx="14" ry="4" fill="#3b2c25"/><path d="M-20 96 L20 96 L13 66 L-13 66Z" fill="#f1d9b6"/><path d="M8 66 L13 66 L20 96 L14 96Z" fill="#000" opacity=".1"/></g>
@@ -648,11 +652,15 @@
     <g fill="#9aa6b0" opacity=".92"><g class="cloud"><ellipse cx="60" cy="40" rx="40" ry="13"/><ellipse cx="84" cy="30" rx="24" ry="14"/></g><g class="cloud c2"><ellipse cx="220" cy="64" rx="46" ry="14"/><ellipse cx="244" cy="54" rx="26" ry="15"/></g></g></g>
    <g class="wxr wxfx" data-n="46" data-k="out"></g>
    <g class="wxs wxfx" data-n="36" data-k="out"></g>
+   <g class="wxl lf wxfx" data-n="16" data-k="out" data-t="leaf"></g>
+   <g class="wxl pt wxfx" data-n="18" data-k="out" data-t="petal"></g>
+   <g class="wxt"><rect x="-500" y="-300" width="1400" height="1000" fill="#1b2230" opacity=".32"/><path class="boltp" d="M262 -4 L246 40 H260 L238 88 L252 88 L228 140" fill="none" stroke="#fff6c8" stroke-width="3.4" stroke-linejoin="round"/></g>
   </g></g>
   <!-- luz -->
   <rect id="dusk" x="-500" y="-300" width="1400" height="1000" fill="#7a3d5c" opacity="0"/>
   <rect id="night" x="-500" y="-300" width="1400" height="1000" fill="#0a0f2e" opacity="0"/>
   <ellipse id="glow" class="lv" cx="366" cy="160" rx="150" ry="130" fill="url(#lamp)" opacity="0"/>
+  <rect id="bolt" x="-500" y="-300" width="1400" height="1000" fill="#eef4ff"/>
   <g id="fx"></g>
 </svg>
 <div id="intro" aria-live="polite"><div class="ivs"><div class="side me"><b id="inMe"></b><small id="inMeL"></small></div><span class="vs">VS</span><div class="side en"><b id="inEn"></b><small id="inEnL"></small></div></div><p id="inQ"></p></div>
@@ -732,6 +740,7 @@
 <div class="xpbar" id="xpBar"><div class="top"><span id="xpL">Nivel 1</span><b id="xpN">0 / 60 exp</b></div><div class="bar"><i id="xpI"></i></div><small id="xpH"></small></div>
 <div class="mis" id="mis"><div class="mh"><b>Misiones de hoy</b><small id="misS"></small></div><ul id="misL"></ul></div>
 <div class="stats" id="stats"></div>
+<div class="stip" id="statTip" role="status" aria-live="polite"><button type="button" class="x" id="stipX" aria-label="Cerrar ayuda">×</button><b id="stipT"></b><p id="stipUp"></p><p id="stipDn"></p><p id="stipNow"></p></div>
 <div class="acts">
   <button id="aFood"><svg viewBox="0 0 24 24"><path d="M3 12h18l-2 7H5z"/><circle cx="9" cy="9" r="1.5"/><circle cx="13" cy="8" r="1.5"/><circle cx="16" cy="10" r="1.2"/></svg>Comida</button>
   <button id="aWater"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg>Agua</button>
@@ -899,6 +908,7 @@
   <label class="check"><input type="checkbox" id="snd"><span>Sonidos<small>Maullidos, ronroneo y efectos</small></span></label>
   <p class="note">Velocidad del tiempo: toca el reloj de arriba (x1 → x10 → x60).</p>
   <button class="ghost" id="syncT" type="button">Volver a la hora real</button>
+  <p class="note" id="eggN"></p>
   <div class="bk">
     <h3>Copia de seguridad</h3>
     <p class="note">Guarda tu partida en un código para pasarla a otro teléfono o navegador. Guárdalo en tus notas: quien tenga el código puede cargar tu partida.</p>
