@@ -18,5 +18,8 @@ Todas las grabaciones de esta carpeta vienen de [BigSoundBank](https://bigsoundb
 | `hinchas.mp3` | Shouts and Applauses of Teens #2 | https://bigsoundbank.com/shouts-and-applauses-of-teens-2-s0237.html |
 | `aplausos.mp3` | Applause 600 people | https://bigsoundbank.com/applause-600-people-s0021.html |
 | `bocina.mp3` | Horn #5 | https://bigsoundbank.com/horn-5-s2524.html |
+| `ladrido-chico.mp3` | Small dog barking (primeros 10 s) | https://bigsoundbank.com/small-dog-barking-s0612.html |
+| `ladrido-grande.mp3` | Old dog barking #1 | https://bigsoundbank.com/old-dog-barking-1-s2352.html |
+| `ladrido-spitz.mp3` | Barking of a Spitz | https://bigsoundbank.com/barking-of-a-spitz-s0682.html |
 
-Los archivos se sirven sin cambios. La app reproduce solo el tramo útil de cada uno.
+Los archivos se sirven sin cambios, salvo `ladrido-chico.mp3`, recortado a sus primeros 10 segundos para que pese menos. La app reproduce solo el tramo útil de cada uno.

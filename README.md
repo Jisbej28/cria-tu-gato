@@ -15,7 +15,10 @@ Mascota virtual para el celular. Adopta hasta 4 gatos, ponles nombre, elige su p
   - Ropa: collar con cascabel, pañuelo, corbatín, gorro, corona, lentes.
   - Fútbol: camisetas y cuadros de 12 clubes chilenos. Puedes colgar hasta 4 cuadros. Si tocas un cuadro de club, suena la barra y se grita gol.
   - Retratos: un cuadro con la cara de cada uno de tus gatos. Si lo tocas, maúlla.
-- **Juegos:** pluma, pelota, puntero láser, ratón de juguete, hierba gatera y snack en la mano.
+- **Gatos y perros:** al adoptar eliges especie. Perros: Golden, Manchester terrier toy, Cocker spaniel, Beagle, Quiltro café, Blanco peludito y Labrador negro. Ladran (grabaciones reales), mueven la cola y en vez de arenero tienen patio. Puedes tener hasta 4 mascotas, mezcladas.
+- **Juegos de gato:** pluma, pelota, puntero láser, ratón de juguete, hierba gatera y snack en la mano.
+- **Juegos de perro:** traer el palo, busca el hueso (3 rondas, con premio hasta 3 veces al día), salir de paseo (cada 3 horas), pelota y snack.
+- **Dedicatoria:** la primera vez aparece un mensaje para todos los peludos que nos enseñaron lo bueno de la vida. Se vuelve a abrir con el corazón de la escena.
 - **Arena de superpoderes:** batallas por turnos contra 10 criaturas originales: ovillo gigante, pepino sorpresa, rata robot, pato pirata, cuervo ladrón, aspiradora gruñona, secador furioso, mapache bandido, perro del vecino y gato fantasma.
   - Cada rival sale con un nivel al azar cerca del tuyo, y a veces aparece un **jefe** más fuerte.
   - Premios: experiencia, monedas (hasta 5 veces al día), y a veces snacks, galletas, ropa o juguetes. Los jefes siempre sueltan algo.
@@ -29,7 +32,7 @@ Mascota virtual para el celular. Adopta hasta 4 gatos, ponles nombre, elige su p
   - Si abres el enlace de un amigo, queda guardado solo. Si aún no tienes gato, se agrega cuando adoptes.
   - Puedes invitarlo a tu casa, darle galletas y jugar juntos. Así sube la amistad. También puedes copiar de nuevo su enlace o enviarle una galleta de regalo.
 - **Copia de seguridad:** en Ajustes puedes copiar tu partida como un código y restaurarla en otro teléfono o navegador.
-- **Sonidos:** maullidos, ronroneo, gruñido, hinchada, aplausos, bocina y patadas a la pelota son grabaciones reales con licencia CC0 (ver [sounds/CREDITOS.md](sounds/CREDITOS.md)). El resto se genera en el navegador. Si una grabación no carga, se usa el sonido generado.
+- **Sonidos:** maullidos, ladridos, ronroneo, gruñido, hinchada, aplausos, bocina y patadas a la pelota son grabaciones reales con licencia CC0 (ver [sounds/CREDITOS.md](sounds/CREDITOS.md)). El resto se genera en el navegador. Si una grabación no carga, se usa el sonido generado.
 
 Las insignias de los clubes son diseños originales con sus colores e iniciales. No se usan los escudos oficiales, que son marcas registradas.
 

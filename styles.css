@@ -374,3 +374,42 @@ button.clock:hover{background:var(--bg)}
 .rels ul li{margin:3px 0}
 #relAll{color:var(--acc);font-weight:700}
 @media (prefers-reduced-motion:reduce){#relNew.on{animation:none}}
+
+/* v8: perros, juegos de perro y dedicatoria */
+.dg{display:none}
+.dog .dg{display:inline}
+.dog .ct{display:none}
+.dog .ef,.dog.eup .ef{display:none}
+.dog:not(.eup) .ef{display:inline}
+.dog:not(.eup) .eu{display:none}
+.dog .dtongue{display:none}
+.dog.happy .dtongue,.dog.walk .dtongue,.dog.run .dtongue,.dog.pounce .dtongue{display:inline}
+#cat.dog.happy #eyesO,#cat.dog.eat #eyesO{display:inline}
+#cat.dog.happy #eyesC{display:none}
+#dtail{transform-origin:28px -10px;animation:wag .5s ease-in-out infinite alternate}
+#cat.happy #dtail,#cat.walk #dtail,#cat.run #dtail{animation-duration:.16s}
+#cat.annoyed #dtail{animation:none;transform:rotate(30deg)}
+#cat.sleep #dtail{display:none}
+@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+#ball .stk{display:none}
+#ball.stick .stk{display:inline}
+#ball.stick .bl{display:none}
+#mounds .mound{cursor:pointer}
+#mounds .mound .bone{display:none}
+#mounds .mound.dug>path:nth-of-type(1){fill:#5c3a1f}
+#mounds .mound.win .bone{display:inline;animation:boneUp .5s ease-out}
+@keyframes boneUp{from{transform:translate(0,-4px) scale(.4);opacity:0}to{transform:translate(0,-20px) scale(1);opacity:1}}
+.icon.hibtn{color:#e84f6a;border-color:color-mix(in srgb,#e84f6a 40%,transparent)}
+.icon.hibtn svg{fill:#e84f6a;stroke:#e84f6a}
+.tabs.sp{margin:4px 0 10px}
+.sheet.hi{position:relative;text-align:center;padding-top:26px}
+.sheet.hi .orn{width:min(300px,86%);height:auto;display:block;margin:0 auto 6px}
+.sheet.hi h2{margin-top:4px}
+.hiq{font-size:19px;line-height:1.45;font-weight:700;margin:10px auto 0;max-width:30ch}
+.hix{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 26px/1 system-ui,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#dtail,#mounds .mound.win .bone{animation:none}}.v-dtail{transform-origin:28px -10px;animation:wag .5s ease-in-out infinite alternate}
+#stage>#hiBtn{position:absolute;top:10px;left:10px;z-index:2;width:40px;height:40px;background:rgba(255,255,255,.82);border-color:rgba(232,79,106,.35)}
+#stage>#hiBtn svg{width:20px;height:20px}
+#stage.fight>#hiBtn,#stage.futbol>#hiBtn,#stage.playing>#hiBtn{display:none}
+.dog.elong #dEarsFlop,.dog.elong .v-dEarsFlop{transform:scale(1.12,1.45);transform-origin:0 -128px}
+.dog.elong #dEarsFlop path:nth-of-type(n+3),.dog.elong .v-dEarsFlop path:nth-of-type(n+3){stroke-opacity:.22;stroke-dasharray:3 3}

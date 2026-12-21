@@ -6,7 +6,7 @@
 <title>Cría tu gato</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://imagenes.elpais.com https://s.france24.com https://e00-elmundo.uecdn.es https://i.blogs.es https://ichef.bbci.co.uk; font-src 'self'; connect-src 'self' https://jisbej28.github.io; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Mascota virtual: adopta un gato, ponle nombre y cuídalo dándole comida, agua y cariño. Duerme de noche según tu hora real.">
+<meta name="description" content="Mascota virtual: adopta un gato o un perro, ponle nombre y cuídalo dándole comida, agua y cariño. Duerme de noche según tu hora real.">
 <meta name="theme-color" content="#e8692b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -27,6 +27,7 @@
 <nav class="chips scroll" id="chips" aria-label="Tus gatos"></nav>
 
 <div id="stage">
+<button class="icon hibtn" id="hiBtn" type="button" aria-label="Ver la dedicatoria"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
 <svg id="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Habitación con tu gato">
   <defs>
     <linearGradient id="skyD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fc0ef"/><stop offset="1" stop-color="#d4efff"/></linearGradient>
@@ -90,15 +91,16 @@
   <!-- juguete -->
   <g id="toy"><line id="toyx" x1="0" y1="-20" x2="0" y2="0" stroke="none"/><g id="toyg" transform="translate(240,0)"><g id="swing"><line x1="0" y1="0" x2="0" y2="150" stroke="#3b2c25" stroke-width="1.2"/><path d="M0 150 C-8 158 -9 172 0 184 C9 172 8 158 0 150Z" fill="#e8692b"/><path d="M0 152 L0 182" stroke="#fff" stroke-width="1"/><path d="M0 162 C-6 168 -6 176 -2 182" fill="none" stroke="#2f6c80" stroke-width="2"/></g></g></g>
 
-  <!-- gato -->
+  <!-- gato o perro -->
   <g id="cat">
    <g id="bob">
     <ellipse id="pshadow" cx="0" cy="1" rx="46" ry="7" fill="#000" opacity=".22"/>
     <g transform="scale(.85)">
-     <g id="tail">
+     <g id="tail" class="ct">
        <path d="M28 -6 C66 -2 84 -26 72 -58 C68 -68 61 -72 56 -70" fill="none" stroke="var(--tail)" stroke-width="12" stroke-linecap="round"/>
        <path d="M28 -6 C66 -2 84 -26 72 -58 C68 -68 61 -72 56 -70" class="st" stroke-width="12.5" stroke-dasharray="5 10"/>
      </g>
+     <g id="dtail" class="dg"><path d="M28 -10 C48 -12 60 -28 63 -52" fill="none" stroke="var(--tail)" stroke-width="11" stroke-linecap="round"/><path d="M48 -18 C56 -26 60 -36 62 -46" fill="none" stroke="var(--bel)" stroke-width="3" stroke-linecap="round" opacity=".35"/></g>
      <g id="sit">
        <path class="fur" d="M-36 0 C-48 -34 -36 -74 -16 -88 L16 -88 C36 -74 48 -34 36 0Z"/>
        <g class="st" stroke-width="4"><path d="M-37 -26 q9 -5 13 4"/><path d="M-38 -44 q9 -5 13 4"/><path d="M-33 -62 q8 -4 11 4"/><path d="M37 -26 q-9 -5 -13 4"/><path d="M38 -44 q-9 -5 -13 4"/><path d="M33 -62 q-8 -4 -11 4"/></g>
@@ -113,27 +115,32 @@
        <ellipse cx="-10" cy="-54" rx="26" ry="32" fill="url(#hl)"/>
      </g>
      <g id="head">
-       <g id="earL"><path class="pt" d="M-31 -110 L-28 -151 L-4 -128Z" stroke="var(--pt)" stroke-width="5" stroke-linejoin="round"/><path d="M-26 -117 L-25 -142 L-11 -127Z" fill="var(--nose)" opacity=".55"/><path d="M-24 -121 l-4 -6 M-21 -122 l-2 -7" stroke="#fff" stroke-opacity=".6" stroke-width=".8"/></g>
-       <g id="earR"><path class="pt" d="M31 -110 L28 -151 L4 -128Z" stroke="var(--pt)" stroke-width="5" stroke-linejoin="round"/><path d="M26 -117 L25 -142 L11 -127Z" fill="var(--nose)" opacity=".55"/><path d="M24 -121 l4 -6 M21 -122 l2 -7" stroke="#fff" stroke-opacity=".6" stroke-width=".8"/></g>
+       <g id="dEarsUp" class="dg eu"><path d="M-33 -106 L-45 -161 L-6 -127Z" fill="var(--pt)" stroke="var(--pt)" stroke-width="6" stroke-linejoin="round"/><path d="M-30 -114 L-39 -149 L-14 -128Z" fill="#e9b9a2" opacity=".7"/><path d="M33 -106 L45 -161 L6 -127Z" fill="var(--pt)" stroke="var(--pt)" stroke-width="6" stroke-linejoin="round"/><path d="M30 -114 L39 -149 L14 -128Z" fill="#e9b9a2" opacity=".7"/></g>
+       <g id="earL" class="ct"><path class="pt" d="M-31 -110 L-28 -151 L-4 -128Z" stroke="var(--pt)" stroke-width="5" stroke-linejoin="round"/><path d="M-26 -117 L-25 -142 L-11 -127Z" fill="var(--nose)" opacity=".55"/><path d="M-24 -121 l-4 -6 M-21 -122 l-2 -7" stroke="#fff" stroke-opacity=".6" stroke-width=".8"/></g>
+       <g id="earR" class="ct"><path class="pt" d="M31 -110 L28 -151 L4 -128Z" stroke="var(--pt)" stroke-width="5" stroke-linejoin="round"/><path d="M26 -117 L25 -142 L11 -127Z" fill="var(--nose)" opacity=".55"/><path d="M24 -121 l4 -6 M21 -122 l2 -7" stroke="#fff" stroke-opacity=".6" stroke-width=".8"/></g>
        <path class="fur" d="M-35 -102 C-36 -124 -18 -131 0 -131 C18 -131 36 -124 35 -102 C35 -94 38 -90 41 -86 C34 -86 32 -80 26 -78 C18 -74 8 -73 0 -73 C-8 -73 -18 -74 -26 -78 C-32 -80 -34 -86 -41 -86 C-38 -90 -35 -94 -35 -102Z"/>
+       <g id="dEarsFlop" class="dg ef"><path d="M-24 -127 C-45 -131 -53 -104 -47 -83 C-43 -73 -31 -77 -30 -92 C-29 -105 -24 -115 -24 -127Z" fill="var(--pt)"/><path d="M24 -127 C45 -131 53 -104 47 -83 C43 -73 31 -77 30 -92 C29 -105 24 -115 24 -127Z" fill="var(--pt)"/><path d="M-30 -118 C-40 -116 -44 -102 -42 -90" stroke="#000" stroke-opacity=".12" stroke-width="2" fill="none"/><path d="M30 -118 C40 -116 44 -102 42 -90" stroke="#000" stroke-opacity=".12" stroke-width="2" fill="none"/></g>
+       <g class="dg"><ellipse cx="-12" cy="-114" rx="4.2" ry="2.6" fill="var(--brow)"/><ellipse cx="12" cy="-114" rx="4.2" ry="2.6" fill="var(--brow)"/></g>
        <g class="st" stroke-width="3"><path d="M-9 -129 l2 10"/><path d="M0 -131 v12"/><path d="M9 -129 l-2 10"/><path d="M-36 -98 l10 1"/><path d="M-35 -91 l9 0"/><path d="M36 -98 l-10 1"/><path d="M35 -91 l-9 0"/></g>
-       <ellipse class="muz" cx="-6.5" cy="-86" rx="8.5" ry="6.5"/><ellipse class="muz" cx="6.5" cy="-86" rx="8.5" ry="6.5"/><ellipse class="muz" cx="0" cy="-79" rx="6" ry="3.5"/>
+       <g class="ct"><ellipse class="muz" cx="-6.5" cy="-86" rx="8.5" ry="6.5"/><ellipse class="muz" cx="6.5" cy="-86" rx="8.5" ry="6.5"/><ellipse class="muz" cx="0" cy="-79" rx="6" ry="3.5"/></g>
+       <ellipse class="dg" cx="0" cy="-84" rx="16" ry="12" fill="var(--muz)"/>
        <ellipse cx="-12" cy="-116" rx="18" ry="10" fill="url(#hl)"/>
        <g id="eyesO">
          <ellipse cx="-13" cy="-102" rx="7.6" ry="6.6" fill="var(--eye)" stroke="#2a1f18" stroke-width="1.3"/>
          <ellipse cx="13" cy="-102" rx="7.6" ry="6.6" fill="var(--eye)" stroke="#2a1f18" stroke-width="1.3"/>
          <g id="look">
-           <ellipse class="pup" cx="-13" cy="-102" rx="1.8" ry="5.6" fill="#120d0b"/>
-           <ellipse class="pup" cx="13" cy="-102" rx="1.8" ry="5.6" fill="#120d0b"/>
+           <ellipse class="pup ct" cx="-13" cy="-102" rx="1.8" ry="5.6" fill="#120d0b"/><circle class="dg" cx="-13" cy="-102" r="4.6" fill="#120d0b"/><circle class="dg" cx="13" cy="-102" r="4.6" fill="#120d0b"/>
+           <ellipse class="pup ct" cx="13" cy="-102" rx="1.8" ry="5.6" fill="#120d0b"/>
            <circle cx="-10.8" cy="-104.6" r="1.6" fill="#fff"/><circle cx="15.2" cy="-104.6" r="1.6" fill="#fff"/>
          </g>
          <path d="M-21 -104 q8 -5 16 0 M5 -104 q8 -5 16 0" fill="none" stroke="var(--fur)" stroke-width="1.6" opacity=".55"/>
        </g>
        <g id="eyesC" fill="none" stroke="#2a1f18" stroke-width="1.7" stroke-linecap="round"><path d="M-20 -101 q7 4 14 0"/><path d="M6 -101 q7 4 14 0"/></g>
-       <path d="M-4.2 -93 L4.2 -93 L0 -88Z" fill="var(--nose)" stroke="#000" stroke-opacity=".15" stroke-width=".6"/>
-       <path d="M0 -88 v2 q-3 4 -7 2 M0 -86 q3 4 7 2" fill="none" stroke="#3a2a22" stroke-width="1.1" stroke-linecap="round"/>
+       <g class="ct"><path d="M-4.2 -93 L4.2 -93 L0 -88Z" fill="var(--nose)" stroke="#000" stroke-opacity=".15" stroke-width=".6"/>
+       <path d="M0 -88 v2 q-3 4 -7 2 M0 -86 q3 4 7 2" fill="none" stroke="#3a2a22" stroke-width="1.1" stroke-linecap="round"/></g>
+       <g class="dg"><path class="dtongue" d="M-4.5 -80 q0 10 4.5 10 q4.5 0 4.5 -10z" fill="#e46f7d" stroke="#c4505e" stroke-width=".8"/><path d="M-7 -92.5 C-7 -98 7 -98 7 -92.5 C7 -88.5 2.5 -87 0 -87 C-2.5 -87 -7 -88.5 -7 -92.5Z" fill="var(--nose)"/><ellipse cx="-2.4" cy="-94.6" rx="2.2" ry="1.2" fill="#fff" opacity=".35"/><path d="M0 -87 v4 M0 -83 q-5 5 -10 1 M0 -83 q5 5 10 1" fill="none" stroke="#2a1f18" stroke-width="1.3" stroke-linecap="round"/></g>
        <ellipse id="tongue" cx="0" cy="-81" rx="2.6" ry="3.6" fill="#e46f7d"/>
-       <g class="wh"><path d="M-12 -87 L-46 -94"/><path d="M-12 -85 L-47 -86"/><path d="M-12 -83 L-44 -77"/><path d="M12 -87 L46 -94"/><path d="M12 -85 L47 -86"/><path d="M12 -83 L44 -77"/></g>
+       <g class="wh ct"><path d="M-12 -87 L-46 -94"/><path d="M-12 -85 L-47 -86"/><path d="M-12 -83 L-44 -77"/><path d="M12 -87 L46 -94"/><path d="M12 -85 L47 -86"/><path d="M12 -83 L44 -77"/></g>
        <!-- ropa -->
        <g class="w w-collar"><path d="M-22 -77 Q0 -65 22 -77" fill="none" stroke="#c62828" stroke-width="5.5" stroke-linecap="round"/><circle cx="0" cy="-67" r="4.4" fill="#f2c230" stroke="#a37b12" stroke-width="1"/><path d="M-2.2 -66 h4.4" stroke="#a37b12" stroke-width="1"/></g>
        <g class="w w-panuelo"><path d="M-24 -78 Q0 -69 24 -78 L5 -50 Q0 -46 -5 -50Z" fill="#2f6c80"/><g fill="#f4f1ea"><circle cx="-8" cy="-70" r="1.6"/><circle cx="6" cy="-68" r="1.6"/><circle cx="-1" cy="-60" r="1.6"/><circle cx="12" cy="-74" r="1.4"/></g></g>
@@ -157,12 +164,15 @@
        </g>
        <ellipse class="paw" cx="-14" cy="-6" rx="11" ry="5"/>
        <g transform="translate(-34,-24) rotate(-12)">
-         <path class="pt" d="M-19 -8 L-24 -32 L-5 -17Z" stroke="var(--pt)" stroke-width="4" stroke-linejoin="round"/>
-         <path class="pt" d="M6 -17 L14 -34 L20 -10Z" stroke="var(--pt)" stroke-width="4" stroke-linejoin="round"/>
+         <g class="ct"><path class="pt" d="M-19 -8 L-24 -32 L-5 -17Z" stroke="var(--pt)" stroke-width="4" stroke-linejoin="round"/>
+         <path class="pt" d="M6 -17 L14 -34 L20 -10Z" stroke="var(--pt)" stroke-width="4" stroke-linejoin="round"/></g>
+         <path class="dg eu" d="M-19 -8 L-27 -40 L-5 -17Z M6 -17 L17 -42 L20 -10Z" fill="var(--pt)" stroke="var(--pt)" stroke-width="4" stroke-linejoin="round"/>
          <ellipse class="fur" cx="0" cy="0" rx="25" ry="20"/>
+         <path class="dg ef" d="M-15 -15 C-31 -15 -33 5 -27 13 C-21 15 -17 5 -14 -4Z M12 -16 C24 -20 30 -6 27 4 C22 6 18 -2 15 -8Z" fill="var(--pt)"/>
+         <ellipse class="dg" cx="0" cy="8" rx="9" ry="6" fill="var(--muz)"/><ellipse class="dg" cx="0" cy="4.5" rx="3.6" ry="2.6" fill="var(--nose)"/>
          <g class="st" stroke-width="2.5"><path d="M-6 -18 l1 7"/><path d="M1 -19 v7"/><path d="M8 -18 l-1 7"/></g>
-         <ellipse class="muz" cx="-4" cy="9" rx="6" ry="4.5"/><ellipse class="muz" cx="5" cy="9" rx="6" ry="4.5"/>
-         <path d="M-3 4 L3 4 L0 7.5Z" fill="var(--nose)"/>
+         <g class="ct"><ellipse class="muz" cx="-4" cy="9" rx="6" ry="4.5"/><ellipse class="muz" cx="5" cy="9" rx="6" ry="4.5"/></g>
+         <path class="ct" d="M-3 4 L3 4 L0 7.5Z" fill="var(--nose)"/>
          <g fill="none" stroke="#2a1f18" stroke-width="1.5" stroke-linecap="round"><path d="M-15 -1 q5 3 10 0"/><path d="M5 -1 q5 3 10 0"/></g>
          <g class="w w-gorro"><path d="M-20 -10 C-20 -26 -9 -31 0 -31 C9 -31 20 -26 20 -10Z" fill="#3d7dca"/><rect x="-21" y="-14" width="42" height="7" rx="3.5" fill="#2c5f9e"/><circle cx="0" cy="-32" r="5" fill="#f4f1ea"/></g>
          <g class="w w-corona"><path d="M-12 -14 L-14 -29 L-6 -22 L0 -33 L6 -22 L14 -29 L12 -14Z" fill="#f2c230" stroke="#b88a12" stroke-width="1" stroke-linejoin="round"/></g>
@@ -190,8 +200,10 @@
     <path d="M-10 -15 q4 -1.5 8 0" stroke="#fff" stroke-width="1" fill="none" opacity=".7"/>
     <text x="0" y="-4" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="7" fill="#fff" opacity=".9">AGUA</text></g>
 
+  <!-- busca el hueso (perros) -->
+  <g id="mounds" class="item"></g>
   <!-- juguetes de los juegos -->
-  <g id="ball" class="toy"><g id="ballr"><circle r="7" fill="#e84f6a"/><path d="M-7 0 h14 M0 -7 v14" stroke="#fff" stroke-width="1.6"/><circle r="7" fill="none" stroke="#000" stroke-opacity=".15"/></g></g>
+  <g id="ball" class="toy"><g id="ballr"><g class="bl"><circle r="7" fill="#e84f6a"/><path d="M-7 0 h14 M0 -7 v14" stroke="#fff" stroke-width="1.6"/><circle r="7" fill="none" stroke="#000" stroke-opacity=".15"/></g><g class="stk"><path d="M-17 2 L17 -2" stroke="#8a5a2e" stroke-width="5" stroke-linecap="round"/><path d="M-4 0.5 L-9 -6 M6 -1 L10 5" stroke="#8a5a2e" stroke-width="2.4" stroke-linecap="round"/><path d="M-15 1 L15 -2" stroke="#b07a45" stroke-width="1.4" stroke-linecap="round"/></g></g></g>
   <g id="mouse" class="toy"><g id="mousef"><ellipse cx="0" cy="-5" rx="11" ry="6.5" fill="#9a9a9f"/><circle cx="-8" cy="-11" r="3.6" fill="#b5b5ba"/><circle cx="-8" cy="-11" r="2" fill="#e7a3a8"/><circle cx="-12" cy="-6" r="1.2" fill="#16181d"/><circle cx="-16" cy="-4" r="1.3" fill="#e7a3a8"/><path d="M10 -4 C20 -2 22 -12 30 -8" fill="none" stroke="#7d7d82" stroke-width="1.6" stroke-linecap="round"/></g></g>
   <g id="dot" class="toy"><circle r="9" fill="#ff2a2a" opacity=".25"/><circle r="3.4" fill="#ff3b3b"/><circle r="1.4" fill="#fff"/></g>
   <!-- se escapó -->
@@ -348,7 +360,7 @@
   <button id="aWater"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg>Agua</button>
   <button id="aPet"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Acariciar</button>
   <button id="aPlay"><svg viewBox="0 0 24 24"><path d="M4 3v6"/><path d="M4 9c4 0 8 3 9 8"/><path d="M13 17c-2 1-3 3-2 5 2-1 3-3 2-5zm0 0c2 1 4 1 5-1-2-1-4-1-5 1z"/></svg>Jugar</button>
-  <button id="aClean"><svg viewBox="0 0 24 24"><path d="M3 13h18l-2 7H5z"/><path d="M14 4l-3 9"/><path d="M9 13l1-3h3"/></svg>Arenero</button>
+  <button id="aClean"><svg viewBox="0 0 24 24"><path d="M3 13h18l-2 7H5z"/><path d="M14 4l-3 9"/><path d="M9 13l1-3h3"/></svg><span id="cleanL">Arenero</span></button>
   <button id="aShop"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Tienda</button>
   <button id="aWear"><svg viewBox="0 0 24 24"><path d="M8 4l4 3 4-3 5 4-3 4-2-1v9H8v-9l-2 1-3-4z"/></svg>Ropa</button>
   <button id="aFriends"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/><path d="M2.5 19c.8-3.3 3-5 5.5-5s4.7 1.7 5.5 5M12 15.3c1-.9 2.7-1.3 4.5-1.3 2.5 0 4.7 1.7 5.5 5"/></svg>Amigos</button>
@@ -363,12 +375,53 @@
  <div class="sheet">
   <h2 id="adH">Adopta un gato</h2>
   <p id="adP">Ponle nombre y elige su pelaje. Vive con tu hora real: de noche duerme.</p>
+  <div class="tabs sp" role="tablist" aria-label="Especie"><button type="button" role="tab" id="sp-gato" aria-selected="true">Gato</button><button type="button" role="tab" id="sp-perro" aria-selected="false">Perro</button></div>
   <label for="nm">Nombre</label>
   <input type="text" id="nm" maxlength="18" placeholder="Michi" autocomplete="off">
   <span class="lb">Pelaje</span>
   <div class="coats" id="coats1"></div>
   <button class="primary" id="adopt">Adoptar</button>
   <button class="ghost plain" id="adClose">Cancelar</button>
+ </div>
+</div>
+
+<div class="modal" id="mHi" role="dialog" aria-modal="true" aria-labelledby="hiH">
+ <div class="sheet hi">
+  <button type="button" class="hix" id="hiX" aria-label="Cerrar">×</button>
+  <svg class="orn" viewBox="0 0 220 120" aria-hidden="true">
+   <g transform="translate(62,66)">
+    <path d="M0 -46 v-8" stroke="#c9a24a" stroke-width="2"/><rect x="-7" y="-58" width="14" height="9" rx="3" fill="#d24a3a"/>
+    <circle r="46" fill="#d6463a"/><circle r="46" fill="url(#ornHl)"/>
+    <g stroke="#f6d7cf" stroke-width="1.4" opacity=".7"><path d="M-30 -22 l8 0 M-26 -26 l0 8 M-29 -25 l6 6 M-29 -19 l6 -6"/><path d="M26 22 l8 0 M30 18 l0 8 M27 19 l6 6 M27 25 l6 -6"/></g>
+    <path d="M-30 46 C-40 10 -34 -24 -10 -32 C6 -38 24 -30 30 -14 C36 2 30 30 22 46Z" fill="#e2b46e"/>
+    <path d="M-32 -6 C-46 -4 -48 24 -40 36 C-34 38 -30 26 -28 10Z" fill="#cf9550"/>
+    <path d="M26 -16 C38 -12 40 12 34 22 C30 22 28 10 26 0Z" fill="#cf9550"/>
+    <ellipse cx="-2" cy="12" rx="17" ry="12" fill="#f2d8a8"/>
+    <circle cx="-14" cy="-8" r="3.6" fill="#2a1a10"/><circle cx="10" cy="-8" r="3.6" fill="#2a1a10"/><circle cx="-13" cy="-9.4" r="1.1" fill="#fff"/><circle cx="11" cy="-9.4" r="1.1" fill="#fff"/>
+    <path d="M-8 4 C-8 -1 4 -1 4 4 C4 7 0 8 -2 8 C-4 8 -8 7 -8 4Z" fill="#231a16"/>
+    <path d="M-2 8 v3 M-2 11 q-5 4 -9 0 M-2 11 q5 4 9 0" stroke="#5a3a22" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <path d="M-16 -50 q-14 -6 -10 4 q4 4 10 -4z M-16 -50 q12 -10 14 0 q-4 6 -14 0z" fill="#e0b44a"/><circle cx="-16" cy="-50" r="3" fill="#c99a2e"/>
+   </g>
+   <g transform="translate(158,70)">
+    <path d="M0 -44 v-8" stroke="#2f7a76" stroke-width="2"/><rect x="-7" y="-56" width="14" height="9" rx="3" fill="#2f7a76"/>
+    <circle r="44" fill="#2f8f8a"/><circle r="44" fill="url(#ornHl)"/>
+    <g stroke="#d6f0ee" stroke-width="1.4" opacity=".7"><path d="M-32 -6 l8 0 M-28 -10 l0 8 M-31 -9 l6 6 M-31 -3 l6 -6"/><path d="M24 -24 l8 0 M28 -28 l0 8 M25 -27 l6 6 M25 -21 l6 -6"/></g>
+    <path d="M-24 -10 L-34 -46 L-8 -22Z M24 -10 L34 -46 L8 -22Z" fill="#27211e"/><path d="M-23 -16 L-30 -40 L-13 -24Z M23 -16 L30 -40 L13 -24Z" fill="#e9b9a2" opacity=".7"/>
+    <path d="M-26 44 C-30 14 -28 -10 -14 -20 C-4 -26 4 -26 14 -20 C28 -10 30 14 26 44Z" fill="#27211e"/>
+    <path d="M-14 44 C-14 22 -10 8 0 8 C10 8 14 22 14 44Z" fill="#7a2f2a"/>
+    <ellipse cx="0" cy="6" rx="12" ry="10" fill="#d6a066"/>
+    <ellipse cx="-9" cy="-12" rx="3.2" ry="2" fill="#d29858"/><ellipse cx="9" cy="-12" rx="3.2" ry="2" fill="#d29858"/>
+    <circle cx="-9" cy="-5" r="3.4" fill="#120d0b"/><circle cx="9" cy="-5" r="3.4" fill="#120d0b"/><circle cx="-8" cy="-6.4" r="1" fill="#fff"/><circle cx="10" cy="-6.4" r="1" fill="#fff"/>
+    <path d="M-5 1 C-5 -3 5 -3 5 1 C5 4 1 5 0 5 C-1 5 -5 4 -5 1Z" fill="#120d0b"/>
+    <path d="M0 5 v2 M0 7 q-4 3 -7 0 M0 7 q4 3 7 0" stroke="#3a2414" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+    <path d="M6 -50 q-12 -8 -10 2 q4 4 10 -2z M6 -50 q12 -10 14 0 q-4 6 -14 0z" fill="#d63a3a"/><circle cx="6" cy="-50" r="3" fill="#a82828"/>
+   </g>
+   <defs><radialGradient id="ornHl" cx=".32" cy=".28" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  </svg>
+  <h2 id="hiH">Para nuestros peludos</h2>
+  <p class="hiq">Esto es para honrar a tod@s esos peludos que nos enseñaron lo bueno de la vida.</p>
+  <p class="note">Gatos y perros, los de ahora y los de siempre. Puedes volver a abrir este mensaje con el corazón de arriba.</p>
+  <button class="primary" id="hiClose" type="button">Cerrar</button>
  </div>
 </div>
 
