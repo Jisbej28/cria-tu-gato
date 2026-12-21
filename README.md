@@ -13,7 +13,7 @@ Mascota virtual para el celular. Adopta hasta 4 gatos, ponles nombre, elige su p
 - **Tienda:**
   - Cosas: snacks, galletas, juguetes, cama, rascador, fuente, comedero.
   - Ropa: collar con cascabel, pañuelo, corbatín, gorro, corona, lentes.
-  - Fútbol: camisetas y cuadros de 12 clubes chilenos. Puedes colgar hasta 4 cuadros. Si tocas un cuadro de club, suena la barra y se grita gol.
+  - Fútbol: camisetas y cuadros de 14 clubes chilenos (incluye Universidad de Concepción y Colchagua CD). Puedes colgar hasta 4 cuadros. Si tocas un cuadro de club, suena la barra y se grita gol.
   - Retratos: un cuadro con la cara de cada uno de tus gatos. Si lo tocas, maúlla.
 - **Gatos y perros:** al adoptar eliges especie. Perros: Golden, Manchester terrier toy, Cocker spaniel, Beagle, Quiltro café, Blanco peludito y Labrador negro. Ladran (grabaciones reales), mueven la cola y en vez de arenero tienen patio. Puedes tener hasta 4 mascotas, mezcladas.
 - **Juegos de gato:** pluma, pelota, puntero láser, ratón de juguete, hierba gatera y snack en la mano.

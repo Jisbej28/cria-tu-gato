@@ -38,7 +38,9 @@ const TEAMS=[
  {id:'ohiggins',n:"O'Higgins",i:'OH',a:'#5fb3e6',b:'#ffffff',s:'solid'},
  {id:'huachipato',n:'Huachipato',i:'H',a:'#1a1a1a',b:'#1d5fbf',s:'stripes'},
  {id:'uespanola',n:'Unión Española',i:'UE',a:'#c8102e',b:'#ffd100',s:'solid'},
- {id:'audax',n:'Audax Italiano',i:'AI',a:'#00843d',b:'#ffffff',c:'#c8102e',s:'band'}
+ {id:'audax',n:'Audax Italiano',i:'AI',a:'#00843d',b:'#ffffff',c:'#c8102e',s:'band'},
+ {id:'udeconce',n:'Universidad de Concepción',i:'UdeC',a:'#f5c400',b:'#123f8c',s:'solid'},
+ {id:'colchagua',n:'Colchagua CD',i:'CCD',a:'#ffffff',b:'#14275e',s:'band'}
 ];
 const TEAM={};TEAMS.forEach(t=>TEAM[t.id]=t);
 const SHOP=[
@@ -73,7 +75,7 @@ const ILL={
 };
 /* Versiones publicadas (cada una es un release en GitHub). La primera es la más nueva. */
 const RELEASES=[
- {v:'6.0',d:'2026-12-20',t:'Llegaron los perros',n:['Adopta perros: Golden, Manchester terrier toy, Cocker spaniel, Beagle, Quiltro café, Blanco peludito y Labrador negro.','Ladridos grabados de verdad (CC0) y cola que se mueve.','Juegos de perro: traer el palo, busca el hueso y salir de paseo.','Una dedicatoria para todos los peludos que nos enseñaron lo bueno de la vida.']},
+ {v:'6.0',d:'2026-12-20',t:'Llegaron los perros',n:['Adopta perros: Golden, Manchester terrier toy, Cocker spaniel, Beagle, Quiltro café, Blanco peludito y Labrador negro.','Ladridos grabados de verdad (CC0) y cola que se mueve.','Juegos de perro: traer el palo, busca el hueso y salir de paseo.','Nuevos clubes: Universidad de Concepción y Colchagua CD (cuadros y camisetas).','Una dedicatoria para todos los peludos que nos enseñaron lo bueno de la vida.']},
  {v:'5.0',d:'2026-12-20',t:'Novedades a la vista',n:['Banner de novedades con el historial de versiones.','Las noticias del día se renuevan solas a las 8:00 (hora de Chile).']},
  {v:'4.0',d:'2026-12-20',t:'Sonidos reales, penales y noticias',n:['Maullidos, ronroneo, hinchada y patadas grabados de verdad (CC0).','10 rivales con niveles al azar, jefes, premios y álbum.','Tanda de penales contra un arquero rival.','Los links de amigos se guardan solos.','Copia de seguridad de tu partida.','Tu gato lee 10 noticias de economía y tecnología cada día.']},
  {v:'3.0',d:'2026-12-20',t:'Superpoderes y goles',n:['Arena de superpoderes por turnos.','Los cuadros de clubes gritan gol.','Retratos de tus gatos en la pared.','Velocidad del tiempo x1, x10 y x60.']},
@@ -1887,7 +1889,7 @@ function renderFrames(){
     if(T.s==='band') svgEl('rect',{x:9,y:19,width:22,height:6,fill:T.b},g);
     if(T.s==='stripes') for(let s=11;s<31;s+=6) svgEl('rect',{x:s,y:9,width:3,height:22,fill:T.b},g);
     if(T.s==='tri') svgEl('rect',{x:9,y:9,width:22,height:5,fill:T.c},g);
-    const tx=svgEl('text',{x:20,y:T.s==='band'?17:27,'text-anchor':'middle','font-size':T.i.length>1?9:12,'font-weight':900,'font-family':'system-ui,sans-serif',fill:T.s==='stripes'?'#ffffff':T.b},g);
+    const tx=svgEl('text',{x:20,y:T.s==='band'?17:27,'text-anchor':'middle','font-size':T.i.length>3?6.5:T.i.length>2?7.5:T.i.length>1?9:12,'font-weight':900,'font-family':'system-ui,sans-serif',fill:T.s==='stripes'?'#ffffff':T.b},g);
     tx.textContent=T.i;
   });
 }
