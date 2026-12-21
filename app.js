@@ -75,6 +75,7 @@ const ILL={
 };
 /* Versiones publicadas (cada una es un release en GitHub). La primera es la más nueva. */
 const RELEASES=[
+ {v:'6.1',d:'2026-12-20',t:'Códigos de monedas',n:['En la tienda puedes canjear códigos de monedas. Cada código sirve una vez por partida.']},
  {v:'6.0',d:'2026-12-20',t:'Llegaron los perros',n:['Adopta perros: Golden, Manchester terrier toy, Cocker spaniel, Beagle, Quiltro café, Blanco peludito y Labrador negro.','Ladridos grabados de verdad (CC0) y cola que se mueve.','Juegos de perro: traer el palo, busca el hueso y salir de paseo.','Nuevos clubes: Universidad de Concepción y Colchagua CD (cuadros y camisetas).','Una dedicatoria para todos los peludos que nos enseñaron lo bueno de la vida.']},
  {v:'5.0',d:'2026-12-20',t:'Novedades a la vista',n:['Banner de novedades con el historial de versiones.','Las noticias del día se renuevan solas a las 8:00 (hora de Chile).']},
  {v:'4.0',d:'2026-12-20',t:'Sonidos reales, penales y noticias',n:['Maullidos, ronroneo, hinchada y patadas grabados de verdad (CC0).','10 rivales con niveles al azar, jefes, premios y álbum.','Tanda de penales contra un arquero rival.','Los links de amigos se guardan solos.','Copia de seguridad de tu partida.','Tu gato lee 10 noticias de economía y tecnología cada día.']},
@@ -83,6 +84,13 @@ const RELEASES=[
  {v:'1.0',d:'2026-12-20',t:'Cría tu gato',n:['Adopta, nombra y cuida a tu gato: comida, agua, cariño y sueño de noche.']}
 ];
 const APP_VERSION=RELEASES[0].v;
+/* Códigos de monedas: aquí solo está la huella SHA-256 de cada código, nunca el código.
+   Cada código se puede canjear una vez por partida. */
+const COIN_CODES={
+ 'f06b35a874e79b9bd4e58979462f38d96008e50610d74fbaa3dd974c4b464a4d':100,
+ '7ba36db5309aba34b9235b23dd7e0dfd944e4ce2455672b150bcd782f7a04b65':500,
+ '7b95933409ee24b70297a80f2cbe6a12807a5861d75d99a1a921ad1e0f8c04c1':1000
+};
 const SPEEDS=[1,10,60];
 const MAXBATTLE=5,BATTLE_COINS=15;
 /* Arena: combate por turnos con criaturas originales. */
@@ -169,7 +177,7 @@ function newCat(name,coat,id){
 }
 function newGame(){
   return {v:2,pid:newId(),coins:DAILY,lastDaily:'',own:{},snacks:0,cookies:0,frames:[],portraits:[],friends:[],redeemed:[],
-    cats:[],active:0,nextId:1,sleepFrom:22,sleepTo:7,sound:true,speed:1,offset:0,bDay:'',bWins:0,dex:{},fDay:'',fWins:0,fBest:0,hDay:'',hWins:0,nDay:'',nSeen:'',relSeen:APP_VERSION,log:[],saved:Date.now()};
+    cats:[],active:0,nextId:1,sleepFrom:22,sleepTo:7,sound:true,speed:1,offset:0,bDay:'',bWins:0,dex:{},fDay:'',fWins:0,fBest:0,hDay:'',hWins:0,cc:[],nDay:'',nSeen:'',relSeen:APP_VERSION,log:[],saved:Date.now()};
 }
 function fixCat(c,id){
   if(!c||typeof c!=='object'||Array.isArray(c)) return null;
@@ -224,6 +232,7 @@ function fixGame(g){
   n.fWins=Math.floor(num(g.fWins,0,0,MAXFUT)); n.fBest=Math.floor(num(g.fBest,0,0,FUT_SHOTS));
   n.hDay=typeof g.hDay==='string'&&/^\d{4}-\d\d-\d\d$/.test(g.hDay)?g.hDay:'';
   n.hWins=Math.floor(num(g.hWins,0,0,MAXHUESO));
+  n.cc=(Array.isArray(g.cc)?g.cc:[]).filter((h,i,a)=>typeof h==='string'&&has(COIN_CODES,h)&&a.indexOf(h)===i);
   if(g.dex&&typeof g.dex==='object'&&!Array.isArray(g.dex)) for(const e of ENEMIES) if(has(g.dex,e.id)){const v=Math.floor(num(g.dex[e.id],0,0,9999));if(v)n.dex[e.id]=v}
   const fseen=new Set();
   n.friends=(Array.isArray(g.friends)?g.friends:[]).slice(0,MAXFRIENDS).map(fixFriend).filter(f=>f&&!fseen.has(f.p+f.n)&&fseen.add(f.p+f.n));
@@ -2039,6 +2048,24 @@ function renderShop(){
     li.append(gl,tx,bt);ul.appendChild(li);
   }
 }
+async function redeemCoins(){
+  const msgEl=$('rcMsg'),btn=$('rcGo');
+  if(!G){msgEl.textContent='Primero adopta una mascota.';return}
+  const norm=String($('rcIn').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(norm.length<8||norm.length>40){msgEl.textContent='Escribe el código completo, por ejemplo GATO-100-XXXX-XXXX-XXXX.';return}
+  let h='';
+  try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(norm));h=Array.from(new Uint8Array(d),b=>b.toString(16).padStart(2,'0')).join('')}
+  catch(e){msgEl.textContent='Este navegador no puede revisar códigos.';return}
+  if(!has(COIN_CODES,h)){
+    msgEl.textContent='Ese código no existe. Revisa que esté bien escrito.';
+    btn.disabled=true;setTimeout(()=>{btn.disabled=false},2500);return;
+  }
+  if(G.cc.includes(h)){msgEl.textContent='Ese código ya lo canjeaste en esta partida.';return}
+  const n=COIN_CODES[h];
+  G.cc.push(h);G.coins+=n;$('rcIn').value='';
+  msgEl.textContent='¡Listo! +'+n+' monedas.';
+  note('Canjeaste un código: +'+n+' monedas');SND.coin();setTimeout(()=>SND.buy(),150);bumpCoins();save();render();renderShop();
+}
 function buy(x){
   if(G.coins<x.p){msg('No te alcanza. Mañana recibes '+DAILY+' monedas.');return}
   G.coins-=x.p;
@@ -2262,6 +2289,8 @@ $('cpMy').onclick=()=>copyText('myCode',$('cpMy'));
 $('shMy').onclick=()=>shareText('myCode','Conoce a mi '+(C?speciesOf(C.coat)+' '+C.name:'mascota')+' en Gatoworld');
 $('cpGift').onclick=()=>copyText('giftTxt',$('cpGift'));
 $('shGift').onclick=()=>shareText('giftTxt','Te mandé una galleta para tu mascota en Gatoworld');
+$('rcGo').onclick=redeemCoins;
+$('rcIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();redeemCoins()}});
 $('buyCk').onclick=()=>{shopTab='things';renderShop();openSheet('mShop')};
 $('vCookie').onclick=giveCookie;$('vPlay').onclick=playTogether;$('vBye').onclick=()=>endVisit(false);
 const svg=$('scene');

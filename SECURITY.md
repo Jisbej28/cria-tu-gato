@@ -21,6 +21,7 @@ Es un sitio 100 % estático: no hay backend, base de datos, cuentas ni datos per
 | Permisos del navegador | `Permissions-Policy` bloquea cámara, micrófono, ubicación, pagos, etc. |
 | Cadena de suministro | Sin dependencias npm ni librerías externas. |
 | Secretos en el repo | No hay ninguno; `.gitignore` excluye `.env`, llaves y configuración local. |
+| Códigos de monedas | El repo solo guarda la huella SHA-256 de cada código (aleatorio, ~60 bits), nunca el código. Cada uno se canjea una vez por partida y tras un intento fallido el botón espera 2,5 s. Como todo es local, no protegen dinero real: solo evitan que el código se lea en el código fuente. |
 
 ## Recomendaciones para el repositorio en GitHub
 

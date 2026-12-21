@@ -413,3 +413,9 @@ button.clock:hover{background:var(--bg)}
 #stage.fight>#hiBtn,#stage.futbol>#hiBtn,#stage.playing>#hiBtn{display:none}
 .dog.elong #dEarsFlop,.dog.elong .v-dEarsFlop{transform:scale(1.12,1.45);transform-origin:0 -128px}
 .dog.elong #dEarsFlop path:nth-of-type(n+3),.dog.elong .v-dEarsFlop path:nth-of-type(n+3){stroke-opacity:.22;stroke-dasharray:3 3}
+.redeem{margin:12px 0 4px;padding:12px;border:1px dashed var(--line);border-radius:14px;background:var(--bg)}
+.redeem label{margin-top:0}
+.rrow{display:flex;gap:8px;margin-top:6px}
+.rrow input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.04em}
+.rrow .bt{flex:none}
+#rcMsg{margin-top:6px;min-height:1em}

@@ -31,6 +31,7 @@ Mascota virtual para el celular. Adopta hasta 4 gatos, ponles nombre, elige su p
   - Cada gato tiene un código o enlace para compartir.
   - Si abres el enlace de un amigo, queda guardado solo. Si aún no tienes gato, se agrega cuando adoptes.
   - Puedes invitarlo a tu casa, darle galletas y jugar juntos. Así sube la amistad. También puedes copiar de nuevo su enlace o enviarle una galleta de regalo.
+- **Códigos de monedas:** en la tienda puedes canjear un código de monedas. Cada código sirve una vez por partida.
 - **Copia de seguridad:** en Ajustes puedes copiar tu partida como un código y restaurarla en otro teléfono o navegador.
 - **Sonidos:** maullidos, ladridos, ronroneo, gruñido, hinchada, aplausos, bocina y patadas a la pelota son grabaciones reales con licencia CC0 (ver [sounds/CREDITOS.md](sounds/CREDITOS.md)). El resto se genera en el navegador. Si una grabación no carga, se usa el sonido generado.
 
