@@ -54,6 +54,11 @@ Mascota virtual para el celular. Adopta hasta 4 gatos, ponles nombre, elige su p
 - **Estaciones en la casa:** el living se adorna según la estación (sandías en verano, hojas en otoño, copos y escarcha en invierno, flores en primavera), con luces y arbolito en diciembre y banderines en Fiestas Patrias. En el jardín el árbol cambia de color y caen hojas o pétalos.
 - **Tormentas:** rayos y truenos. Tu mascota se asusta y se calma si la acaricias. Con tormenta no se sale de paseo ni de salida.
 - **Ayuda de los porcentajes:** toca (o pasa el mouse sobre) Comida, Agua, Ánimo, Energía, Higiene o Salud y te explica qué lo sube, qué lo baja y qué le falta ahora.
+- **Ruleta de la suerte:** un giro gratis cada día y otro si completas las 3 misiones (los giros no se compran). Premios: monedas, snack, galleta, experiencia u otra vuelta.
+- **Ruleta de juegos:** si no sabes a qué jugar, gira y la ruleta elige y empieza un juego.
+- **Juegos de mesa:** Memorice (6 pares) y Vasos (sigue el premio mientras se mezclan, 5 rondas). Hasta 5 premios en monedas al día.
+- **Cepillar:** pasa el dedo (o arrastra el mouse) sobre tu mascota; sube el ánimo y la salud. Cada 4 horas.
+- **Casa interactiva:** radio en el living (tu mascota baila con una melodía original), un paquete sorpresa que llega cada día y, de noche, puedes apagar o prender la lámpara.
 - **Secretos:** hay 6 secretos escondidos. Cada uno da 10 monedas la primera vez. En Ajustes ves cuántos llevas y una pista para el siguiente. Las palabras secretas, igual que los códigos de monedas, solo se guardan como huella SHA-256.
 - **Ideas para hoy:** al abrir Jugar, el juego te propone cosas para hacer según cómo está tu mascota (pasear, aprender un ataque, completar el álbum, una misión pendiente...).
 - **Misiones del día:** 3 misiones al azar cada día (acariciar, jugar, ganar en la arena, limpiar, leer el diario...). +15 monedas cada una y +25 si haces las 3.

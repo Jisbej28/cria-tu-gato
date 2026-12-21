@@ -689,3 +689,41 @@ button.stat:hover,button.stat.sel{background:var(--bg)}
 .shoot{animation:shoot 1.1s ease-in forwards}
 @keyframes shoot{from{transform:translate(122px,50px);opacity:1}to{transform:translate(48px,92px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.blk,.leaf,#stage.disco #scene{animation:none}#scene.flash #bolt{animation:none;opacity:.25}}
+/* ---- v12: ruletas, juegos de mesa, cepillado y casa interactiva ---- */
+.mini{margin-top:10px}
+.mini svg.wheel{display:block;width:min(300px,80vw);height:auto;margin:4px auto 0}
+.wrot{transition:transform 4.2s cubic-bezier(.12,.85,.2,1)}
+.sheet p.mres{min-height:1.5em;margin-top:10px;font-weight:800;color:var(--ink);text-align:center}
+.mrow{display:flex;gap:10px;margin-top:12px}
+.mrow button{flex:1;min-height:48px}
+.mrow .bt:disabled{opacity:.45;cursor:default}
+/* memorice */
+.memo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:400px;margin:0 auto}
+.card{aspect-ratio:3/4;border-radius:12px;border:0;cursor:pointer;background:var(--acc);display:grid;place-items:center;padding:0;transition:background .25s,transform .25s}
+.card::before{content:"?";grid-area:1/1;color:#fff;font:800 24px system-ui,sans-serif}
+.card svg{grid-area:1/1;width:60%;height:auto;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.card.up,.card.ok{background:var(--bg);box-shadow:inset 0 0 0 2px var(--line)}
+.card.up::before,.card.ok::before{content:none}
+.card.up svg,.card.ok svg{opacity:1}
+.card.ok{opacity:.55;cursor:default}
+/* vasos */
+.cups{position:relative;height:150px;margin:6px auto 0;max-width:330px}
+.cup,.treat{position:absolute;left:0;bottom:12px;width:30%}
+.cup{border:0;background:none;padding:0;cursor:pointer;z-index:2;transform:translateX(calc(var(--s,0) * 116.66%));transition:transform var(--d,.35s) ease-in-out}
+.cup.up{transform:translateX(calc(var(--s,0) * 116.66%)) translateY(-58px);transition-duration:.3s}
+.cup svg{width:100%;height:auto;display:block}
+.treat{height:44px;display:grid;place-items:center;opacity:0;transform:translateX(calc(var(--s,0) * 116.66%))}
+.treat.on{opacity:1}
+.treat svg{width:34px;height:34px;fill:none;stroke:#c4613b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* cepillado */
+#stage.brushing #scene{touch-action:none;cursor:grab}
+.tuft{animation:tuft 1s ease-out forwards}
+@keyframes tuft{to{transform:translate(var(--tx,0px),-30px);opacity:0}}
+/* radio y paquete */
+.rled{fill:#6b6b6b}
+#scene.radioon .rled{fill:#3aa35b}
+#pkg{display:none;cursor:pointer}
+#scene.pkgon #pkg{display:inline}
+#scene.pkgon #pkg .pkb{animation:pkw 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes pkw{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-7deg)}86%{transform:rotate(7deg)}94%{transform:rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.wrot{transition-duration:1.2s}#scene.pkgon #pkg .pkb,.tuft{animation:none}.cup{transition-duration:.15s}}

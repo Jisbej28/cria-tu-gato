@@ -196,6 +196,10 @@
   <g id="frames"></g>
   <!-- adornos de la estación (los dibuja app.js) -->
   <g id="ssDeco"></g>
+  <!-- repisa con radio -->
+  <g data-int="radio"><rect x="276" y="128" width="64" height="5" rx="1.5" fill="#6d4a35"/><path d="M283 133 l4 8 M333 133 l-4 8" stroke="#6d4a35" stroke-width="2.5" stroke-linecap="round"/><rect x="288" y="108" width="40" height="20" rx="4" fill="#c4613b"/><circle cx="299" cy="118" r="6" fill="#3b2c25"/><circle cx="299" cy="118" r="2.4" fill="#8a7a6a"/><rect x="309" y="112" width="15" height="4" rx="1" fill="#f4e6c8"/><circle cx="312" cy="122" r="1.8" fill="#f2c230"/><circle cx="318" cy="122" r="1.8" fill="#f4e6c8"/><circle class="rled" cx="324" cy="122" r="1.5" fill="#6b6b6b"/><path d="M322 108 L332 95" stroke="#3b2c25" stroke-width="1.5" stroke-linecap="round"/></g>
+  <!-- paquete sorpresa (llega una vez al día) -->
+  <g id="pkg" transform="translate(26,266)"><g class="pkb"><ellipse cx="0" cy="0" rx="17" ry="3" fill="#000" opacity=".15"/><rect x="-15" y="-22" width="30" height="22" rx="2" fill="#c8955a"/><rect x="-15" y="-22" width="30" height="6" rx="2" fill="#b07d45"/><rect x="-2.5" y="-22" width="5" height="22" fill="#e84f6a"/><path d="M0 -22 c-6 -8 -12 -2 -6 0z M0 -22 c6 -8 12 -2 6 0z" fill="#e84f6a"/></g></g>
 
   <!-- lámpara -->
   <g data-int="lampara" transform="translate(374,0)"><line x1="0" y1="96" x2="0" y2="228" stroke="#3b2c25" stroke-width="3"/><ellipse cx="0" cy="229" rx="14" ry="4" fill="#3b2c25"/><path d="M-20 96 L20 96 L13 66 L-13 66Z" fill="#f1d9b6"/><path d="M8 66 L13 66 L20 96 L14 96Z" fill="#000" opacity=".1"/></g>
@@ -922,6 +926,16 @@
   <button class="ghost" id="reset">Dar en adopción a este gato</button>
   <div id="rc"><p id="rcP">Se irá a otro hogar y no volverá.</p><button class="primary danger" id="resetYes">Sí, dar en adopción</button></div>
   <p class="note">Todo se guarda solo en este navegador. Mientras no estás, el tiempo sigue: comen del plato si hay comida.</p>
+ </div>
+</div>
+
+<div class="modal" id="mMini" role="dialog" aria-modal="true" aria-labelledby="miH">
+ <div class="sheet">
+  <div class="sh"><h2 id="miH">Juego</h2><span class="pill" id="miPill"></span></div>
+  <p id="miP"></p>
+  <div class="mini" id="miBox"></div>
+  <p class="mres" id="miRes" role="status" aria-live="polite"></p>
+  <div class="mrow"><button class="bt" id="miGo" type="button">Girar</button><button class="ghost" id="miClose" type="button">Cerrar</button></div>
  </div>
 </div>
 
