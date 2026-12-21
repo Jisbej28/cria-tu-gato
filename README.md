@@ -46,6 +46,11 @@ Mascota virtual para el celular. Adopta hasta 4 gatos, ponles nombre, elige su p
 - **Paseo con minimapa:** al salir de paseo ves un mapa del parque y por dónde va (árbol, banca, laguna, flores, juegos). A veces encuentra una moneda.
 - **Popó:** después de comer, a veces va al arenero (o al jardín, si es perro y lo tiene) y hace popó con su animación. Los gatos la tapan. Ensucia el arenero o el patio.
 - **Interactúa con la casa:** toca la ventana, la lámpara, la alfombra, el cuadro, la cama, el árbol, las flores, el refri, la torre, las pelotas, la reposera o la planta, y tu mascota va a jugar con eso. También lo hace sola.
+- **Clima:** sol, nubes, lluvia o nieve (en invierno), cambia cada 6 horas según la estación del hemisferio sur. Se calcula en el teléfono, sin pedir datos a internet. Se ve por la ventana y en el jardín, y cambia el ánimo de tu mascota.
+- **Cumpleaños:** cada 30 días contigo hay fiesta: torta en la ventana, gorro de cumpleaños y 50 monedas (150 al cumplir un año).
+- **Álbum de fotos:** la cámara de la escena guarda hasta 18 fotos. Cada foto guarda solo cómo se veía la escena (no una imagen), así ocupa muy poco.
+- **Salidas:** playa, cerro y feria, con minimapa. Una vez al día por lugar; la primera vez traen un recuerdo para el álbum.
+- **Más juegos y ropa:** Cajas sorpresa (gatos y perros), Polilla (gatos), bufanda y jockey.
 - **Ideas para hoy:** al abrir Jugar, el juego te propone cosas para hacer según cómo está tu mascota (pasear, aprender un ataque, completar el álbum, una misión pendiente...).
 - **Misiones del día:** 3 misiones al azar cada día (acariciar, jugar, ganar en la arena, limpiar, leer el diario...). +15 monedas cada una y +25 si haces las 3.
 - **Noticias del día:** el gato lee el diario. Cada día hay 10 noticias de economía y tecnología del mundo, con su imagen. Se actualizan a las 8:00 (hora de Chile). Al tocar una se abre el sitio del medio. La primera lectura del día da +10 de experiencia.

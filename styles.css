@@ -327,7 +327,7 @@ button.clock:hover{background:var(--bg)}
 #cat.read #look{animation:readEyes 2.2s ease-in-out infinite}
 @keyframes readEyes{0%,100%{transform:translate(-1.6px,1.4px)}45%{transform:translate(1.6px,1.4px)}50%{transform:translate(-1.6px,2px)}}
 .visitor .v-paper{display:none}
-.acts .wide{grid-column:span 2;flex-direction:row;gap:10px;min-height:52px}
+.acts .wide{grid-column:1/-1;flex-direction:row;gap:10px;min-height:52px}
 .acts .wide span{position:relative}
 #newsDot{display:none;position:absolute;top:-3px;right:-12px;width:9px;height:9px;border-radius:50%;background:var(--low)}
 #newsDot.on{display:block}
@@ -586,4 +586,63 @@ button.clock:hover{background:var(--bg)}
 .ideas b{font-size:14px}
 .ideas ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--ink)}
 .ideas li{margin:3px 0}
-@media (prefers-reduced-motion:reduce){#enemy[data-k=paraguas] .eb,#enemy[data-k=lombriz] .eb,#enemy[data-k=despertador] .eb,#enemy[data-k=pinguino] .eb,.bub circle{animation:none}}
+@media (prefers-reduced-motion:reduce){#enemy[data-k=paraguas] .eb,#enemy[data-k=lombriz] .eb,#enemy[data-k=despertador] .eb,#enemy[data-k=pinguino] .eb,.bub circle{animation:none}}/* ---- v10: clima, cumpleaños, álbum, salidas, cajas y polilla, ropa nueva ---- */
+.wxr,.wxs,.wxc{display:none}
+#scene[data-wx=lluvia] .wxr,#scene[data-wx=nieve] .wxs,#scene[data-wx=lluvia] .wxc,#scene[data-wx=nubes] .wxc,#scene[data-wx=nieve] .wxc{display:inline}
+#wxOut{display:none}
+#scene[data-room=jardin] #wxOut,#scene[data-room=terraza] #wxOut{display:inline}
+#scene:not([data-wx=sol]) #sun,#scene:not([data-wx=sol]) .sunf{display:none!important}
+.drop{animation:drop .8s linear infinite}
+@keyframes drop{from{transform:translate(0,0)}to{transform:translate(-18px,340px)}}
+.dropw{animation:dropw .7s linear infinite}
+@keyframes dropw{from{transform:translate(0,0)}to{transform:translate(-8px,120px)}}
+.flake{animation:flake 7s linear infinite}
+@keyframes flake{from{transform:translate(0,0)}50%{transform:translate(12px,165px)}to{transform:translate(-4px,335px)}}
+.flakew{animation:flakew 5s linear infinite}
+@keyframes flakew{50%{transform:translate(5px,58px)}to{transform:translate(-3px,120px)}}
+.cloud{animation:cloud 46s linear infinite}
+.cloud.c2{animation-delay:-23s}
+@keyframes cloud{from{transform:translateX(-180px)}to{transform:translateX(460px)}}
+/* cumpleaños */
+#cake,.party,.v-party{display:none}
+#scene.bday #cake,#cat.bday .party{display:inline}
+#cake .flame{animation:flame .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flame{to{transform:scale(.8,1.15)}}
+/* ropa nueva */
+#cat[data-neck=bufanda] .w-bufanda,#cat[data-head=jockey] .w-jockey,.visitor[data-neck=bufanda] .w-bufanda,.visitor[data-head=jockey] .w-jockey{display:inline}
+/* cámara y álbum */
+#stage>#camBtn{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;background:rgba(255,255,255,.82);border-color:rgba(232,105,43,.35);color:#e8692b}
+#stage>#camBtn svg{width:20px;height:20px}
+#stage.fight>#camBtn,#stage.futbol>#camBtn{display:none}
+#flashFx{position:absolute;inset:0;z-index:4;background:#fff;opacity:0;pointer-events:none}
+#flashFx.on{animation:flashFx .5s ease-out}
+@keyframes flashFx{0%{opacity:.95}100%{opacity:0}}
+.album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.album figure{margin:0;padding:6px 6px 8px;border-radius:10px;background:#fffdf8;box-shadow:0 2px 8px rgba(0,0,0,.2);color:#2b1d16;cursor:pointer;position:relative}
+.album figure.big{grid-column:1/-1}
+.album svg#scene{width:100%;height:auto;aspect-ratio:4/3;border-radius:6px;display:block;background:#e3ad98;cursor:pointer}
+.album figcaption{margin-top:6px;font-size:12.5px;line-height:1.3}
+.album figcaption b{display:block;font-size:14px}
+.album .del{position:absolute;top:10px;right:10px;min-width:34px;height:34px;border-radius:17px;border:0;background:rgba(0,0,0,.55);color:#fff;font:800 13px system-ui,sans-serif;cursor:pointer;padding:0 10px}
+.album .del.sure{background:var(--low)}
+.album .empty{grid-column:1/-1}
+.photo #cat,.photo #cat *{animation:none!important;transition:none!important}
+.souv{display:flex;flex-wrap:wrap;gap:8px}
+.souv span{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;border-radius:20px;border:2px solid var(--line);font-weight:700;font-size:14px}
+.souv span.no{opacity:.5;border-style:dashed}
+.souv svg{width:30px;height:30px;padding:4px;border-radius:50%;background:var(--bg);fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bdays{list-style:none;margin:0;padding:0;font-size:14px}
+.bdays li{padding:6px 0;border-top:1px solid var(--line)}
+.bdays li:first-child{border-top:0}
+/* mapas de las salidas */
+.wmg{display:none}
+#walkMap[data-map=park] #wmPark,#walkMap[data-map=playa] #wmPlaya,#walkMap[data-map=cerro] #wmCerro,#walkMap[data-map=feria] #wmFeria{display:inline}
+/* cajas sorpresa */
+#cat.inbox #tail,#cat.inbox #dtail,#cat.inbox #pshadow,#cat.inbox #bub{display:none}
+#cat.inbox #bob{transform:translateY(104px);transition:transform .2s ease-out}
+#cat.inbox.peek #bob{transform:translateY(24px)}
+#boxes .box{cursor:pointer}
+#boxes .bx.hit{animation:wob .45s ease-in-out;transform-box:fill-box;transform-origin:50% 100%}
+/* polilla */
+#moth{transition:transform .12s linear}
+#moth .mw{animation:flap .09s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
