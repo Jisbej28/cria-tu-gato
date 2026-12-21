@@ -59,6 +59,9 @@ Mascota virtual para el celular. Adopta hasta 4 gatos, ponles nombre, elige su p
 - **Juegos de mesa:** Memorice (6 pares) y Vasos (sigue el premio mientras se mezclan, 5 rondas). Hasta 5 premios en monedas al día.
 - **Cepillar:** pasa el dedo (o arrastra el mouse) sobre tu mascota; sube el ánimo y la salud. Cada 4 horas.
 - **Casa interactiva:** radio en el living (tu mascota baila con una melodía original), un paquete sorpresa que llega cada día y, de noche, puedes apagar o prender la lámpara.
+- **Baño:** una tina aparece en la escena. Enjabona pasando el dedo, enjuaga con la ducha y tu mascota se sacude. Sube la salud y quita las pulgas sin ir al veterinario. Cada 12 horas.
+- **Comedero de pájaros (jardín):** llénalo de semillas y llegan aves chilenas: chincol, zorzal, diuca, chercán, loica, tordo y picaflor. Cada ave nueva da 5 monedas y queda en el álbum. No llegan de noche ni con lluvia.
+- **Atrapa golosinas:** caen premios y mueves a tu mascota tocando o arrastrando. Esquiva lo tóxico: chocolate para los perros y cebolla para los gatos. Guarda tu récord.
 - **Secretos:** hay 6 secretos escondidos. Cada uno da 10 monedas la primera vez. En Ajustes ves cuántos llevas y una pista para el siguiente. Las palabras secretas, igual que los códigos de monedas, solo se guardan como huella SHA-256.
 - **Ideas para hoy:** al abrir Jugar, el juego te propone cosas para hacer según cómo está tu mascota (pasear, aprender un ataque, completar el álbum, una misión pendiente...).
 - **Misiones del día:** 3 misiones al azar cada día (acariciar, jugar, ganar en la arena, limpiar, leer el diario...). +15 monedas cada una y +25 si haces las 3.

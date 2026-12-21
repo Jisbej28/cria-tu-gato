@@ -727,3 +727,26 @@ button.stat:hover,button.stat.sel{background:var(--bg)}
 #scene.pkgon #pkg .pkb{animation:pkw 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes pkw{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-7deg)}86%{transform:rotate(7deg)}94%{transform:rotate(-3deg)}}
 @media (prefers-reduced-motion:reduce){.wrot{transition-duration:1.2s}#scene.pkgon #pkg .pkb,.tuft{animation:none}.cup{transition-duration:.15s}}
+/* ---- v13: baño, comedero de pájaros y atrapa golosinas ---- */
+#cat.catch{transition:transform .13s linear}
+.gol{transition:transform .12s linear}
+.tub,#foam,#shower{display:none;pointer-events:none}
+.tub.on,#foam.on,#shower.on{display:inline}
+.suds{animation:suds 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes suds{to{transform:scale(1.12)}}
+.drip{animation:drip .5s linear forwards}
+@keyframes drip{to{transform:translateY(110px);opacity:.2}}
+#cat.shake #bob{animation:shake .16s linear 7;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes shake{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.seedg{display:none}
+#scene.seeds .seedg{display:inline}
+#birds{pointer-events:none}
+.bird{transition:transform 1.8s ease-in-out}
+.bird.fly{transition-duration:1.5s}
+.bird .bw2{transform-box:fill-box;transform-origin:20% 100%}
+.bird:not(.peck) .bw2,.bird.hover .bw2{animation:flap2 .12s linear infinite alternate}
+@keyframes flap2{to{transform:scaleY(-.7)}}
+.bird.peck .bh{animation:peck .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 100%}
+@keyframes peck{to{transform:rotate(28deg)}}
+.souv .bdot{width:14px;height:14px;border-radius:50%;background:var(--bc,#999);margin-left:6px;flex:none}
+@media (prefers-reduced-motion:reduce){.suds,.bird .bw2,.bird.peck .bh,#cat.shake #bob{animation:none}}

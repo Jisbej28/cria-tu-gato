@@ -78,6 +78,7 @@ const ILL={
 };
 /* Versiones publicadas (cada una es un release en GitHub). La primera es la más nueva. */
 const RELEASES=[
+ {v:'13.0',d:'2026-12-21',t:'Baño, pájaros y golosinas',n:['Baño: enjabona a tu mascota pasando el dedo, enjuágala con la ducha y mira cómo se sacude. Sube la salud y quita las pulgas.','Comedero de pájaros en el jardín: llénalo de semillas y llegan aves chilenas (chincol, zorzal, diuca, chercán, loica, tordo y picaflor). Cada ave nueva da 5 monedas y queda en el álbum.','Atrapa golosinas: caen premios y mueves a tu mascota para atraparlos. Esquiva lo tóxico: chocolate para los perros y cebolla para los gatos.','Tres misiones nuevas: baño, pájaros y golosinas.']},
  {v:'12.0',d:'2026-12-21',t:'Ruletas, juegos de mesa y casa interactiva',n:['Ruleta de la suerte: un giro gratis cada día (y otro si completas las 3 misiones). Premios: monedas, snacks, galletas, experiencia u otra vuelta.','Ruleta de juegos: si no sabes a qué jugar, gira y elige por ti.','Juegos de mesa: Memorice (encuentra los pares) y Vasos (sigue el premio mientras se mezclan).','Cepillar: pasa el dedo por el pelaje de tu mascota; sube el ánimo y la salud.','Casa interactiva: una radio en el living (tu mascota baila), un paquete sorpresa que llega cada día y, de noche, puedes apagar o prender la lámpara.','Tres misiones nuevas: cepillar, juegos de mesa y ruleta.']},
  {v:'11.0',d:'2026-12-21',t:'Estaciones, tormentas y secretos',n:['La casa se adorna según la estación: sandías en verano, hojas en otoño, copos y escarcha en invierno, y flores en primavera. En diciembre hay luces de Navidad y arbolito, y en septiembre, banderines.','Afuera también se nota: el árbol cambia de color, caen hojas en otoño y pétalos en primavera.','Tormentas con rayos y truenos: tu mascota se asusta y se calma si la acaricias. Con tormenta no se sale.','Toca cualquier porcentaje (comida, agua, ánimo…) y te explica qué lo sube, qué lo baja y qué le hace falta ahora.','Hay 6 secretos escondidos en el juego. Cada uno da 10 monedas. En Ajustes ves cuántos llevas y una pista.']},
  {v:'10.0',d:'2026-12-21',t:'Clima, cumpleaños, álbum y salidas',n:['Clima que cambia durante el día según la estación: sol, nubes, lluvia y nieve en invierno. Se ve por la ventana y en el jardín, y cambia el ánimo de tu mascota.','Cumpleaños: cada mes contigo hay fiesta con torta, gorro y 50 monedas (al año, 150).','Álbum de fotos: saca fotos con la cámara de la escena y guárdalas (hasta 18).','Salidas a la playa, el cerro y la feria, con mapa y un recuerdo la primera vez.','Juegos nuevos: Cajas sorpresa (gatos y perros) y Polilla (gatos).','Ropa nueva: bufanda y jockey. Y dos misiones nuevas: fotos y salidas.']},
@@ -181,7 +182,10 @@ const MISSIONS=[
  {k:'salida',n:1,t:'Sal de paseo o a una salida'},
  {k:'brush',n:1,t:'Cepilla a tu mascota'},
  {k:'mesa',n:2,t:'Juega 2 juegos de mesa (memorice o vasos)'},
- {k:'ruleta',n:1,t:'Gira la ruleta de la suerte'}
+ {k:'ruleta',n:1,t:'Gira la ruleta de la suerte'},
+ {k:'bano',n:1,t:'Báñalo'},
+ {k:'aves',n:2,t:'Mira 2 pájaros en el comedero del jardín'},
+ {k:'golos',n:1,t:'Juega Atrapa golosinas'}
 ];
 const MIS=Object.fromEntries(MISSIONS.map(m=>[m.k,m]));
 const MIS_COINS=15,MIS_BONUS=25;
@@ -226,6 +230,8 @@ const GLYPH={
  memo:'<rect x="3" y="3" width="8.5" height="11" rx="1.6"/><rect x="12.5" y="10" width="8.5" height="11" rx="1.6"/><path d="M7.2 7v3M16.8 14v3"/>',
  vasos:'<path d="M5.5 6h5l2 12h-9zM15.5 6h3l2.5 12h-6"/><circle cx="12.5" cy="20" r="1.4"/>',
  cepillo:'<rect x="3" y="8" width="13" height="5" rx="2"/><path d="M16 10.5h5M5 13v5M8 13v5M11 13v5M14 13v4"/>',
+ golos:'<path d="M9 4c-2 0-3 1.5-3 3s1 3 3 3 3-1.5 3-3"/><path d="M6 7H3M12 7h3"/><path d="M15 13l1.5 3 3.3.4-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3L10.2 16.4l3.3-.4z"/>',
+ bano:'<path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/><circle cx="15" cy="8" r="1.4"/><circle cx="18" cy="5" r="1"/>',
  raton:'<ellipse cx="11" cy="14" rx="7" ry="4.5"/><circle cx="6" cy="9" r="2.2"/><path d="M18 14c3 0 3-4 5-3"/>',
  catnip:'<path d="M12 21V9"/><path d="M12 13c-4 0-6-3-6-6 4 0 6 3 6 6zM12 11c4 0 6-3 6-6-4 0-6 3-6 6z"/>',
  laser:'<rect x="3" y="10" width="11" height="4" rx="2"/><path d="M14 12h3"/><circle cx="20" cy="12" r="1.6"/>',
@@ -281,7 +287,7 @@ const STAT_TIPS={
   mood:{up:'Sube al acariciarlo (sin exagerar), con los juegos, paseos y salidas, el jardín, la sala de juegos, el rascador, cepillarlo, la radio del living, los cumpleaños y al tocar cosas de la casa. Después de un trueno, acarícialo para calmarlo.',dn:'Baja si pasa solo mucho rato, con hambre o sed, con {caja} sucio, enfermo, con lluvia o tormenta afuera, o si lo despiertas de noche.'},
   energy:{up:'Sube durmiendo: de noche, con el botón Dormir (siesta) o en el dormitorio. La cama acolchada ayuda más.',dn:'Baja mientras está despierto, y más al jugar, pasear, salir y pelear en la arena.'},
   clean:{up:'Sube con el botón {Caja}: limpiarlo lo deja en 100% (y también le sube el ánimo).',dn:'Baja cada vez que come, bebe y hace popó.'},
-  health:{up:'Sube con comida y agua sobre 35%, {caja} limpio, el veterinario, cepillarlo, la terraza, los paseos y las salidas.',dn:'Baja si está enfermo o herido, o si la comida o el agua están casi en cero.'}
+  health:{up:'Sube con comida y agua sobre 35%, {caja} limpio, el veterinario, cepillarlo, un baño (también quita las pulgas), la terraza, los paseos y las salidas.',dn:'Baja si está enfermo o herido, o si la comida o el agua están casi en cero.'}
 };
 /* secretos escondidos: cada uno da 10 monedas la primera vez */
 const EGGS={disco:'Fiesta disco',deseo:'Estrella fugaz',obra:'Obra de arte',miau:'Palabra mágica',once:'Las 11:11',aniv:'Aniversario de Gatoworld'};
@@ -361,7 +367,7 @@ function fixHouse(h,id){
 }
 function newGame(){
   return {v:2,pid:newId(),coins:DAILY,lastDaily:'',own:{},snacks:0,cookies:0,frames:[],portraits:[],friends:[],redeemed:[],
-    cats:[],active:0,nextId:1,sleepFrom:22,sleepTo:7,sound:true,speed:1,offset:0,bDay:'',bWins:0,dex:{},fDay:'',fWins:0,fBest:0,gBest:0,hDay:'',hWins:0,mis:null,cc:[],photos:[],trips:null,souv:[],eggs:[],spin:null,mg:null,pkg:null,nDay:'',nSeen:'',relSeen:APP_VERSION,log:[],saved:Date.now()};
+    cats:[],active:0,nextId:1,sleepFrom:22,sleepTo:7,sound:true,speed:1,offset:0,bDay:'',bWins:0,dex:{},fDay:'',fWins:0,fBest:0,gBest:0,hDay:'',hWins:0,mis:null,cc:[],photos:[],trips:null,souv:[],eggs:[],spin:null,mg:null,pkg:null,seedAt:0,aves:[],golB:0,nDay:'',nSeen:'',relSeen:APP_VERSION,log:[],saved:Date.now()};
 }
 function fixCat(c,id){
   if(!c||typeof c!=='object'||Array.isArray(c)) return null;
@@ -375,7 +381,7 @@ function fixCat(c,id){
   d.nip=typeof c.nip==='string'&&/^\d{4}-\d\d-\d\d$/.test(c.nip)?c.nip:'';
   d.sick=has(ILL,c.sick)?c.sick:''; d.sickH=d.sick?num(c.sickH,0,0,1e5):0;
   d.xp=Math.floor(num(c.xp,0,0,1e6));
-  d.walkAt=num(c.walkAt,0,0,t+864e8);d.brushAt=num(c.brushAt,0,0,t+864e8);
+  d.walkAt=num(c.walkAt,0,0,t+864e8);d.brushAt=num(c.brushAt,0,0,t+864e8);d.bathAt=num(c.bathAt,0,0,t+864e8);
   d.num=Math.round(num(c.num,10,0,99));
   d.wear=cleanWear(c.wear);
   d.house=fixHouse(c.house,d.id);
@@ -430,6 +436,8 @@ function fixGame(g){
   n.eggs=(Array.isArray(g.eggs)?g.eggs:[]).filter((s,i,a)=>has(EGGS,s)&&a.indexOf(s)===i);
   const okD=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x);
   if(g.spin&&okD(g.spin.d)) n.spin={d:g.spin.d,u:Math.floor(num(g.spin.u,0,0,20)),b:Math.floor(num(g.spin.b,0,0,10))};
+  n.seedAt=num(g.seedAt,0,0,t+864e8);n.golB=Math.floor(num(g.golB,0,0,999));
+  n.aves=(Array.isArray(g.aves)?g.aves:[]).filter((s,i,a)=>has(BIRD,s)&&a.indexOf(s)===i);
   if(g.mg&&okD(g.mg.d)) n.mg={d:g.mg.d,n:Math.floor(num(g.mg.n,0,0,99))};
   if(g.pkg&&okD(g.pkg.d)) n.pkg={d:g.pkg.d,at:num(g.pkg.at,0,0,t+864e8),o:g.pkg.o===true};
   if(g.trips&&typeof g.trips==='object'&&typeof g.trips.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(g.trips.d)&&Array.isArray(g.trips.l))
@@ -921,6 +929,7 @@ const SND={
   drum(d){const a=ac();if(!a)return;try{const t=a.currentTime,n=Math.max(4,Math.floor(d/.055));for(let i=0;i<n;i++){const k=i/n;noise(a,t+i*.055,.05,'bandpass',1400+900*k,.9,.04+.13*k)}}catch(e){}},
   sad(){const a=ac();if(!a)return;try{const t=a.currentTime;[523,466,392,330].forEach((f,i)=>tone(a,t+i*.22,.35,'triangle',f,0,.07))}catch(e){}},
   shutter(){const a=ac();if(!a)return;try{const t=a.currentTime;noise(a,t,.035,'highpass',3200,.7,.35);tone(a,t,.025,'square',1500,0,.03);noise(a,t+.08,.05,'bandpass',1800,1,.25)}catch(e){}},
+  chirp(){const a=ac();if(!a)return;try{const t=a.currentTime;[0,.11,.2].forEach((d,i)=>tone(a,t+d,.07,'sine',2900+i*300,4200+i*200,.035))}catch(e){}},
   tick(){const a=ac();if(!a)return;try{tone(a,a.currentTime,.02,'square',1500,0,.025)}catch(e){}},
   click(){const a=ac();if(!a)return;try{const t=a.currentTime;tone(a,t,.03,'square',900,0,.04);tone(a,t+.05,.03,'square',1300,0,.03)}catch(e){}},
   // melodía original para la radio
@@ -1232,6 +1241,7 @@ const INTER={
  reposera:{rm:'terraza',f:d=>moveTo(96,()=>act('happy',3000,()=>{SND.purr(2.2);say('¡Qué sol más rico!',1600)}))},
  planta:{rm:'terraza',f:d=>moveTo(54,()=>act('bat',700,()=>{SND.whoosh();setTimeout(()=>wob(intEl('planta')),200);say(d?'Snif… ¿y esta hoja?':'¡Hoja mala!',1300)}))},
  radio:{rm:'living',self:false,f:()=>radioToggle()},
+ aves:{rm:'jardin',self:false,f:()=>fillSeeds()},
  vista:{rm:'terraza',f:d=>moveTo(250,()=>act('tilt',2200,()=>say('Qué vista…',1500)))}
 };
 function doInter(k,tapped){
@@ -1439,6 +1449,8 @@ const GAMES=[
   {id:'sorpresa',t:'Ruleta de juegos',d:'¿No sabes a qué jugar? Gira y la ruleta elige un juego.',need:null},
   {id:'memo',t:'Memorice',d:'Encuentra los 6 pares de cartas con la menor cantidad de jugadas.',need:null},
   {id:'vasos',t:'Vasos',d:'Sigue con la vista el vaso que esconde el premio mientras se mezclan. 5 rondas.',need:null},
+  {id:'golos',t:'Atrapa golosinas',d:'Caen premios: toca o arrastra para que tu mascota los atrape. Esquiva lo que le hace mal. 25 segundos.',need:null},
+  {id:'bano',t:'Baño',d:'Enjabona, enjuaga con la ducha y a sacudirse. Sube la salud y quita las pulgas. Cada 12 horas.',need:null},
   {id:'cepillo',t:'Cepillar',d:'Pasa el dedo por su pelaje: sube el ánimo y la salud. Cada '+4+' horas.',need:null},
   {id:'palo',t:'Traer el palo',d:'Toca el suelo para lanzar el palo y mira cómo te lo trae. 20 segundos.',need:null,sp:'d'},
   {id:'hueso',t:'Busca el hueso',d:'3 rondas: toca el montículo donde crees que está enterrado. Su nariz a veces te da una pista.',need:null,sp:'d'},
@@ -1466,10 +1478,11 @@ function canPlay(g){
   if(B==='walk') return C.name+' está de paseo.';
   if(B==='roomgo') return C.name+' se está cambiando de pieza.';
   if(brush) return C.name+' se está cepillando.';
+  if(bath) return C.name+' se está bañando.';
   if(asleepNow()) return C.name+(C.nap?' toma una siesta.':' duerme. Es de noche.');
   if(g!=='snack'&&C.energy<15) return C.name+' está muy cansado para jugar.';
   if(g!=='snack'&&C.sick==='herido') return C.name+' quedó herido en la arena. Primero llévalo al veterinario.';
-  if(g!=='snack'&&C.sick) return C.name+' está enfermo. Primero llévalo al veterinario.';
+  if(g!=='snack'&&C.sick&&!(g==='bano'&&C.sick==='pulgas')) return C.name+' está enfermo. Primero llévalo al veterinario.';
   if(B==='eat'||B==='drink') return 'Espera a que termine de '+(B==='eat'?'comer':'beber')+'.';
   if((g==='trip'||g==='paseo')&&wxNow()==='tormenta') return 'Hay tormenta: mejor no salir hasta que pase.';
   return '';
@@ -1484,6 +1497,7 @@ function startGame(id){
   if(id==='memo'){openMemo();return}
   if(id==='vasos'){openVasos();return}
   if(id==='cepillo'){startBrush();return}
+  if(id==='bano'){startBath();return}
   const t=performance.now();
   if(id==='snack'){
     if(G.snacks<1){msg('No te quedan snacks. Cómpralos en la tienda.');return}
@@ -1520,6 +1534,11 @@ function startGame(id){
     game.box=1;game.peek=false;game.next=t+1400;game.miss=0;
     $('boxes').classList.add('on');cat.classList.add('inbox');cat.setAttribute('clip-path','url(#boxClip)');
     boxJump(1);SND.pop();msg('¡Cajas sorpresa! '+C.name+' se escondió. Toca la caja cuando se asome.');
+  }
+  if(id==='golos'){
+    game.items=[];game.next=t+600;game.tx=SITX;game.stun=0;game.end=t+GOL_MS;
+    $('bubbles').textContent='';$('bubbles').classList.add('on');cat.classList.add('catch');
+    msg('¡Atrapa golosinas! Toca o arrastra para mover a '+C.name+'. ¡Ojo con '+(isDog(C)?'el chocolate':'la cebolla')+'!');
   }
   if(id==='polilla'){
     game.ph=rnd(0,6);game.jumpAt=0;game.mo={x:300,y:200};$('moth').classList.add('on');mothTick(t);
@@ -1604,6 +1623,7 @@ function gameTick(){
     msg('Ratón: lo atrapó '+game.score+' '+(game.score===1?'vez':'veces')+' · quedan '+Math.ceil((game.end-t)/1000)+' s',400);
   }
   if(game.id==='burbujas') bubTick(t);
+  if(game.id==='golos') golTick(t);
   if(game.id==='cajas') boxTick(t);
   if(game.id==='polilla'){
     mothTick(t);
@@ -1784,10 +1804,12 @@ function runMouse(){
 }
 function endGame(silent){
   if(silent&&brush) endBrush(true);
+  if(silent&&bath) endBath(true);
   if(!game) return;
   const g=game;game=null;clearInterval(g.ivl);$('stage').classList.remove('playing');
   ['toy','ball','dot','mouse','bubbles','rope','boxes','moth'].forEach(i=>$(i).classList.remove('on'));$('ball').classList.remove('stick');$('bubbles').textContent='';
   if(cat.classList.contains('inbox')){cat.classList.remove('inbox','peek');cat.removeAttribute('clip-path')}
+  cat.classList.remove('catch');
   cat.classList.remove('run','walk');pose('');B='idle';
   if(silent||!C) return;
   if(g.id==='tira'){
@@ -1797,10 +1819,12 @@ function endGame(silent){
   const gain=Math.min(30,8+g.score*3);
   C.mood=clamp(C.mood+gain);C.energy=clamp(C.energy-10);C.food=clamp(C.food-4);C.water=clamp(C.water-4);
   const xp=2+Math.min(4,g.score);C.xp+=xp;
+  let gco=0;
+  if(g.id==='golos'){mission('golos');if(g.score>G.golB)G.golB=g.score;gco=Math.min(10,Math.floor(g.score/3));if(gco&&mgLeft()>0){G.mg.n++;G.coins+=gco;bumpCoins()}else gco=0}
   hearts(3);SND.trill();
-  const names={pluma:'la pluma',pelota:'la pelota',laser:'el láser',raton:'el ratón',palo:'el palo',burbujas:'burbujas',tira:'la cuerda',cajas:'las cajas sorpresa',polilla:'la polilla'};
+  const names={pluma:'la pluma',pelota:'la pelota',laser:'el láser',raton:'el ratón',palo:'el palo',burbujas:'burbujas',tira:'la cuerda',cajas:'las cajas sorpresa',polilla:'la polilla',golos:'atrapa golosinas'};
   note(g.id==='tira'?'Tira y afloja con '+C.name+': '+(g.score>3?'ganaste tú':'ganó '+C.name):'Jugaste con '+C.name+' con '+names[g.id]+(g.id==='pluma'?'':' ('+g.score+')'));
-  msg('¡Buen juego! Ánimo +'+gain+' y +'+xp+' de experiencia.');mission('play');
+  msg('¡Buen juego! Ánimo +'+gain+' y +'+xp+' de experiencia.'+(gco?' +'+gco+' monedas.':'')+(g.id==='golos'?' Puntaje: '+g.score+' (récord: '+G.golB+').':''));mission('play');
   moveTo(SITX,()=>{B='idle'});save();render();
 }
 /* --- perros: paseo --- */
@@ -2017,6 +2041,7 @@ function floatText(t,x,y,fill,stroke,size){
 }
 function sceneDown(e){
   if(brush){e.preventDefault();brushMove(e);return}
+  if(bath){e.preventDefault();bathMove(e);return}
   if(fut){
     e.preventDefault();
     if(fut.mode==='gk'){const q=scenePoint(e);if(q&&q.x>=GOAL.x0-20&&q.x<=GOAL.x1+20)futDive(zoneOf(q.x))}
@@ -2044,6 +2069,7 @@ function sceneDown(e){
     if(game.id==='tira'){e.preventDefault();tiraTap();return}
     if(game.id==='cajas'){e.preventDefault();boxTap(q);return}
     if(game.id==='polilla'){e.preventDefault();mothTap();return}
+    if(game.id==='golos'){e.preventDefault();game.tx=Math.max(30,Math.min(370,q.x));return}
     return;
   }
   if(e.target.closest&&e.target.closest('#cat')){e.preventDefault();pet()}
@@ -2805,6 +2831,8 @@ function tick(){
   if(w==='tormenta'&&performance.now()>nextBolt){nextBolt=performance.now()+rnd(7000,16000);lightning()}
   eggClock();pkgTick();
   if(brush&&performance.now()>brush.until) endBrush();
+  if(bath&&bath.ph!=='seca'&&performance.now()>bath.until) endBath();
+  birdTick();
   if(pendingCoin){pendingCoin=false;SND.coin();bumpCoins()}
   if(C&&!C.gone&&B!=='vet') liveCat(t,dt);
   saveT+=dt;if(saveT>5){saveT=0;save()}
@@ -2866,6 +2894,7 @@ function renderClock(){
   const t=now();$('clk').textContent=fmt(t);
   const ph=G?phase(t):(hourOf(t)>=22||hourOf(t)<7?'night':'day');
   const w=wxAt(t),sn=seasonOf(t),fe=festOf(t),sc=$('scene');sc.setAttribute('data-wx',w);
+  sc.classList.toggle('seeds',seedsOn());
   if(sc.getAttribute('data-season')!==sn) sc.setAttribute('data-season',sn);
   if(sc.getAttribute('data-deco')!==(fe||sn)) sc.setAttribute('data-deco',fe||sn);
   $('speed').title=SEASONS[sn]+(fe==='navidad'?' · Navidad':fe==='patrias'?' · Fiestas Patrias':'');
@@ -2887,6 +2916,7 @@ function renderStatus(){
   if(!C) m='Adopta un gato para empezar.';
   else if(C.gone) m=C.name+' se escapó por la ventana. Puedes buscarlo por '+RESCUE+' monedas o despedirte.';
   else if(Date.now()<flashUntil) m=flash;
+  else if(bath) m=bath.ph==='jabon'?'Enjabonando a '+C.name+': '+Math.round(bath.p)+'%. Pasa el dedo por su pelaje.':bath.ph==='agua'?'Enjuagando: '+Math.round(bath.p)+'%. Pasa la ducha por encima de '+C.name+'.':C.name+' se sacude el agua.';
   else if(brush) m='Cepillando a '+C.name+': '+Math.round(brush.p)+'%. Pasa el dedo por su pelaje.';
   else if(B==='vet') m=C.name+' está en el veterinario.';
   else if(battle) m=C.name+' pelea contra '+battle.name.toLowerCase()+'. Elige un superpoder.';
@@ -3105,7 +3135,7 @@ function photoSvg(p){
   const live=$('scene'),s=live.cloneNode(true),uid='ph'+(++photoSeq);
   const a=live.querySelectorAll('[style]'),b=s.querySelectorAll('[style]');
   for(let i=0;i<a.length&&i<b.length;i++) b[i].style.cssText=a[i].style.cssText;
-  for(const id of['fx','enemy','visitor','toy','ball','mouse','bubbles','rope','dot','moth','boxes','mounds','gone','arco','arcoF','fball','aim','bub','bolt','obra','pkg']){const e=s.querySelector('#'+id);if(e)e.remove()}
+  for(const id of['fx','enemy','visitor','toy','ball','mouse','bubbles','rope','dot','moth','boxes','mounds','gone','arco','arcoF','fball','aim','bub','bolt','obra','pkg','tubB','tubF','foam','shower','birds']){const e=s.querySelector('#'+id);if(e)e.remove()}
   s.setAttribute('class','photo');s.setAttribute('role','img');s.setAttribute('aria-label','Foto de '+p.n);
   s.setAttribute('data-room',p.r);s.setAttribute('data-wx',p.wx);s.setAttribute('data-season',p.sn);s.setAttribute('data-deco',p.fe||p.sn);s.classList.toggle('bday',p.b);
   s.setAttribute('preserveAspectRatio','xMidYMid slice');
@@ -3139,7 +3169,7 @@ function photoSvg(p){
 }
 function openAlbum(){
   if(!G){openAdopt();return}
-  openSheet('mAlbum');renderAlbum();
+  openSheet('mAlbum');renderAlbum();renderAves();
 }
 const fmtDate=t=>{const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)+' · '+fmt(t)};
 function renderAlbum(){
@@ -3334,6 +3364,10 @@ function ideas(){
   else if(w==='nieve'&&dog) out.push('¡Nieva! Si tienes jardín, a tu perro le encanta jugar en la nieve.');
   else if(w==='sol'&&TRIPS.some(T=>!tripDone(T.id))&&C.energy>40) out.push('Hace buen día: llévalo de salida a la playa, el cerro o la feria.');
   const sl=spinInfo().left;if(sl>0) out.unshift('Tienes '+(sl===1?'un giro':sl+' giros')+' en la Ruleta de la suerte.');
+  if(C.sick==='pulgas') out.unshift('Tiene pulgas: un Baño se las quita sin ir al veterinario.');
+  if(C.house.rooms.includes('jardin')){if(!seedsOn())out.push('Llena el comedero de pájaros del jardín: llevas '+G.aves.length+' de '+BIRDS.length+' aves.')}
+  else out.push('Con un jardín tendrás un comedero de pájaros: hay '+BIRDS.length+' aves por descubrir.');
+  if(bathLeft(C)===0&&C.health<90) out.push('Dale un baño: le sube la salud.');
   if(pkgShown) out.unshift('¡Hay un paquete sorpresa en el living! Tócalo para abrirlo.');
   if(brushLeft(C)===0&&C.mood<85) out.push('Cepíllalo: pasa el dedo por su pelaje y le sube el ánimo y la salud.');
   if(!radio&&C.house.room==='living') out.push('Toca la radio del living: '+C.name+' se pone a bailar.');
@@ -3372,13 +3406,17 @@ function renderPlay(){
     if(g.id==='paseo'&&C&&walkLeft(C)>0){const m=Math.ceil(walkLeft(C)/6e4);d='Ya salió. Próximo paseo en '+(m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min')+'.'}
     if(g.id==='ruleta') d+=' Hoy te quedan '+spinInfo().left+'.';
     if(g.id==='memo'||g.id==='vasos') d+=' Premios en monedas hoy: '+mgLeft()+' de '+MINI_PRIZES+'.';
+    if(g.id==='golos'&&G.golB) d+=' Récord: '+G.golB+' puntos.';
+    if(g.id==='bano'&&C&&bathLeft(C)>0) d='Ya está limpio. Próximo baño en '+fmtLeft(bathLeft(C))+'.';
+    if(g.id==='bano'&&C&&C.sick==='pulgas') d='¡Tiene pulgas! Un baño se las quita.';
     if(g.id==='cepillo'&&C&&brushLeft(C)>0) d='Ya está bien peinado. De nuevo en '+fmtLeft(brushLeft(C))+'.';
     if(g.id==='hueso'){const left=Math.max(0,MAXHUESO-(G.hDay===dayKey(now())?G.hWins:0));d+=' Premios hoy: '+left+' de '+MAXHUESO+'.'}
     s.textContent=ok?d:'Cómpralo en la tienda ('+ITEM[g.need].p+' monedas).';
     tx.append(b,s);bt.type='button';bt.className='bt';
     if(ok){bt.textContent=g.id==='snack'?'Dar':g.id==='paseo'?'Salir':'Jugar';bt.disabled=!!canPlay(g.id)||(g.id==='paseo'&&walkLeft(C)>0);bt.onclick=()=>startGame(g.id);
       if(g.id==='ruleta'){bt.textContent='Girar';bt.disabled=spinInfo().left<1}
-      if(g.id==='cepillo'&&C&&brushLeft(C)>0) bt.disabled=true}
+      if(g.id==='cepillo'&&C&&brushLeft(C)>0) bt.disabled=true;
+      if(g.id==='bano'&&C&&bathLeft(C)>0) bt.disabled=true}
     else{bt.textContent='Ir a tienda';bt.onclick=()=>{shopTab='things';renderShop();openSheet('mShop')}}
     li.append(gl,tx,bt);ul.appendChild(li);
   }
@@ -3615,7 +3653,7 @@ $('rcIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();
 $('buyCk').onclick=()=>{shopTab='things';renderShop();openSheet('mShop')};
 $('vCookie').onclick=giveCookie;$('vPlay').onclick=playTogether;$('vBye').onclick=()=>endVisit(false);
 const svg=$('scene');
-svg.addEventListener('pointerdown',sceneDown);svg.addEventListener('pointermove',brushMove);
+svg.addEventListener('pointerdown',sceneDown);svg.addEventListener('pointermove',brushMove);svg.addEventListener('pointermove',bathMove);svg.addEventListener('pointermove',golMove);
 svg.addEventListener('pointermove',e=>{
   const q=scenePoint(e);if(!q) return;
   if(game&&game.id==='laser'&&game.drag){game.idleAt=performance.now();setDot(Math.max(20,Math.min(380,q.x)),Math.max(244,Math.min(292,q.y)))}
@@ -4077,6 +4115,241 @@ function openPkg(){
   save();render();
 }
 let lampOff=false;
+
+/* ================= v13: baño, comedero de pájaros y atrapa golosinas ================= */
+/* --- atrapa golosinas: caen premios; lo tóxico (chocolate para perros, cebolla para gatos) resta --- */
+const GOL_MS=25000;
+function golDraw(k,dog){
+  const g=svgEl('g',{class:'gol'},$('bubbles'));
+  if(k==='t'){
+    if(dog){svgEl('rect',{x:-7,y:-2.6,width:14,height:5.2,fill:'#f4e6c8'},g);for(const[x,y]of[[-7,-2.6],[-7,2.6],[7,-2.6],[7,2.6]])svgEl('circle',{cx:x,cy:y,r:3,fill:'#f4e6c8',stroke:'#b89a6a','stroke-width':.8},g)}
+    else{svgEl('path',{d:'M-9 0 C-4 -6 4 -6 7 0 C4 6 -4 6 -9 0Z',fill:'#7fb0d8',stroke:'#4a7aa6','stroke-width':1},g);svgEl('path',{d:'M7 0 l6 -5 v10z',fill:'#7fb0d8',stroke:'#4a7aa6','stroke-width':1},g);svgEl('circle',{cx:-4,cy:-1,r:1,fill:'#1a120d'},g)}
+  } else if(k==='g'){
+    svgEl('path',{d:'M0 -10 L2.9 -3.6 L9.5 -3.1 L4.5 1.4 L6 8 L0 4.5 L-6 8 L-4.5 1.4 L-9.5 -3.1 L-2.9 -3.6Z',fill:'#f2c230',stroke:'#c9971a','stroke-width':1},g);
+  } else if(dog){
+    svgEl('rect',{x:-8,y:-6,width:16,height:12,rx:2,fill:'#6b3f22',stroke:'#4a2a14','stroke-width':1},g);svgEl('path',{d:'M-8 0 H8 M-2.7 -6 V6 M2.7 -6 V6',stroke:'#8a5a33','stroke-width':1},g);
+  } else {
+    svgEl('path',{d:'M0 -8 C6 -4 8 4 0 8 C-8 4 -6 -4 0 -8Z',fill:'#c9a0d8',stroke:'#8e5aa6','stroke-width':1},g);svgEl('path',{d:'M0 -8 l-2 -4 M0 -8 l2 -4',stroke:'#3aa35b','stroke-width':1.4,'stroke-linecap':'round'},g);
+  }
+  return g;
+}
+function golTick(t){
+  const g=game,dog=isDog(C),prog=1-Math.max(0,g.end-t)/GOL_MS;
+  if(t>g.next&&t<g.end-1200){
+    g.next=t+900-450*prog+rnd(-120,120);
+    const r=Math.random(),k=r<.12?'g':r<.3+.1*prog?'b':'t',x=rnd(30,370);
+    const it={el:golDraw(k,dog),k,x,y:-14,vy:(70+90*prog)*rnd(.85,1.15)};
+    it.el.style.transform='translate('+x.toFixed(1)+'px,-14px)';g.items.push(it);
+  }
+  if(t>g.stun){
+    const d=g.tx-catX,step=Math.min(Math.abs(d),40);
+    if(step>2){catX+=Math.sign(d)*step;place();cat.classList.add('walk');g.arrive=t+200}
+  }
+  for(const it of g.items.slice()){
+    it.y+=it.vy*.12;it.el.style.transform='translate('+it.x.toFixed(1)+'px,'+it.y.toFixed(1)+'px)';
+    if(it.y>=CATY-95&&it.y<=CATY-30&&Math.abs(it.x-catX)<36){golCatch(it);continue}
+    if(it.y>292){it.el.remove();g.items.splice(g.items.indexOf(it),1)}
+  }
+  msg('Golosinas: '+g.score+' puntos · quedan '+Math.max(0,Math.ceil((g.end-t)/1000))+' s',400);
+}
+function golCatch(it){
+  const g=game;it.el.remove();g.items.splice(g.items.indexOf(it),1);
+  if(it.k==='b'){
+    g.score=Math.max(0,g.score-2);g.stun=performance.now()+1200;pose('annoyed');SND.hiss();
+    if(!g.warned){g.warned=true;say(isDog(C)?'¡Chocolate no! Es tóxico para los perros':'¡Cebolla no! Es tóxica para los gatos',2200)}
+    floatText('-2',it.x,it.y-10,'#e84f6a','#fff',16);
+    setTimeout(()=>{if(game===g)pose('')},1100);return;
+  }
+  const n=it.k==='g'?3:1;g.score+=n;SND.chomp();
+  if(n===3){SND.coin();sparks(it.x,it.y,'#f2c230')}
+  floatText('+'+n,it.x,it.y-10,'#f2c230','#6d4a35',16);
+}
+function golMove(e){
+  if(!game||game.id!=='golos') return;
+  if(e.pointerType==='mouse'&&!(e.buttons&1)) return;
+  const q=scenePoint(e);if(q) game.tx=Math.max(30,Math.min(370,q.x));
+}
+/* --- baño: enjabonar, enjuagar con la ducha y sacudirse --- */
+const BATH_H=12;
+let bath=null,tubB=null,tubF=null,foamG=null,showerG=null;
+const bathLeft=c=>Math.max(0,(c.bathAt||0)+BATH_H*36e5-now());
+function buildTub(){
+  const par=cat.parentNode;
+  tubB=svgEl('g',{id:'tubB',class:'tub'});par.insertBefore(tubB,cat);
+  svgEl('ellipse',{cx:0,cy:-30,rx:62,ry:11,fill:'#dfe7ee',stroke:'#c9d3dc','stroke-width':2},tubB);
+  svgEl('ellipse',{cx:0,cy:-29,rx:55,ry:8,fill:'#a9d8f2'},tubB);
+  tubF=svgEl('g',{id:'tubF',class:'tub'});par.insertBefore(tubF,vis.nextSibling);
+  svgEl('path',{d:'M-62 -30 A62 11 0 0 0 62 -30 L58 -2 Q56 6 46 6 H-46 Q-56 6 -58 -2Z',fill:'#f4f6f9',stroke:'#c9d3dc','stroke-width':2},tubF);
+  svgEl('path',{d:'M-50 -12 Q0 -4 50 -12',fill:'none',stroke:'#ffffff','stroke-width':3,'stroke-linecap':'round',opacity:.8},tubF);
+  for(const x of[-44,44]) svgEl('circle',{cx:x,cy:8,r:4,fill:'#c4a35a'},tubF);
+  foamG=svgEl('g',{id:'foam'});par.insertBefore(foamG,tubF.nextSibling);
+  showerG=svgEl('g',{id:'shower'});par.insertBefore(showerG,foamG.nextSibling);
+  svgEl('path',{d:'M0 -300 V-158',stroke:'#9aa6b0','stroke-width':4},showerG);
+  svgEl('path',{d:'M-13 -150 Q0 -164 13 -150Z',fill:'#b8c2cb',stroke:'#7d8a96','stroke-width':1.5},showerG);
+}
+function startBath(){
+  const left=bathLeft(C);
+  if(left>0){msg(C.name+' ya está limpio. Próximo baño en '+fmtLeft(left)+'.');return}
+  if(!tubB) buildTub();
+  catX=SITX;place();B='bath';pose('');
+  bath={ph:'jabon',p:0,acc:0,last:null,ui:0,snd:0,f0:1,until:performance.now()+45000};
+  for(const e of[tubB,tubF,foamG,showerG]) e.setAttribute('transform','translate('+SITX+','+CATY+')');
+  foamG.textContent='';tubB.classList.add('on');tubF.classList.add('on');foamG.classList.add('on');showerG.classList.remove('on');
+  $('stage').classList.add('playing','brushing');
+  SND.pour();
+  if(isDog(C)){SND.bark('corto');say('¡Baño! ¡Wuf wuf!',1500);hearts(2)}
+  else{pose('annoyed');say('¿Agua? ¡Nooo!',1600);setTimeout(()=>{if(bath&&bath.ph==='jabon')pose('')},1500)}
+  msg('Paso 1 de 2: pasa el dedo sobre '+C.name+' para enjabonarlo.',4000);
+}
+function drip(x){
+  const l=svgEl('line',{x1:x.toFixed(1),y1:CATY-144,x2:(x-1).toFixed(1),y2:CATY-136,stroke:'#7cc7ef','stroke-width':2,'stroke-linecap':'round',class:'drip'},$('fx'));
+  setTimeout(()=>l.remove(),520);
+}
+function bathMove(e){
+  if(!bath||!C||bath.ph==='seca') return;
+  if(e.pointerType==='mouse'&&!(e.buttons&1)) return;
+  const q=scenePoint(e);if(!q) return;
+  if(bath.ph==='agua') showerG.setAttribute('transform','translate('+Math.max(30,Math.min(370,q.x)).toFixed(1)+','+CATY+')');
+  if(!(Math.abs(q.x-catX)<55&&q.y>CATY-130&&q.y<CATY+6)){bath.last=null;return}
+  if(bath.last){const d=Math.hypot(q.x-bath.last.x,q.y-bath.last.y);if(d<60){bath.p=Math.min(100,bath.p+d/7);bath.acc+=d}}
+  bath.last={x:q.x,y:q.y};
+  const t=performance.now();
+  if(bath.ph==='jabon'){
+    if(bath.acc>22){
+      bath.acc=0;
+      if(foamG.childNodes.length<34) svgEl('circle',{cx:(q.x-catX+rnd(-6,6)).toFixed(1),cy:(Math.min(-34,q.y-CATY)+rnd(-6,6)).toFixed(1),r:rnd(3.5,8).toFixed(1),fill:'#ffffff',stroke:'#bfe6ff','stroke-width':1,class:'suds'},foamG);
+      if(t>bath.snd){bath.snd=t+450;SND.pop()}
+    }
+    if(bath.p>=100){
+      bath.ph='agua';bath.p=0;bath.f0=Math.max(1,foamG.childNodes.length);
+      showerG.setAttribute('transform','translate('+catX+','+CATY+')');showerG.classList.add('on');SND.pour();
+      msg('Paso 2 de 2: pasa el dedo con la ducha para enjuagar la espuma.',4000);
+      if(!isDog(C)) say('Mrrr…',1000);
+    }
+  } else {
+    if(bath.acc>14){
+      bath.acc=0;drip(Math.max(30,Math.min(370,q.x)));
+      if(t>bath.snd){bath.snd=t+700;SND.pour()}
+      const keep=Math.ceil(bath.f0*(1-bath.p/100));
+      while(foamG.childNodes.length>keep){const c=foamG.childNodes[Math.floor(Math.random()*foamG.childNodes.length)];c.remove()}
+    }
+    if(bath.p>=100){foamG.textContent='';dryOff()}
+  }
+  if(bath&&t>bath.ui){bath.ui=t+250;renderStatus()}
+}
+function dryOff(){
+  bath.ph='seca';showerG.classList.remove('on');pose('');
+  cat.classList.add('shake');SND.whoosh();setTimeout(()=>SND.whoosh(),350);
+  for(let i=0;i<10;i++) setTimeout(()=>sparks(catX+rnd(-40,40),CATY-rnd(30,90),'#bfe6ff'),i*90);
+  say(isDog(C)?'¡Sacudón!':'¡Fff! Listo…',1200);
+  setTimeout(()=>endBath(),1300);
+}
+function endBath(cancel){
+  if(!bath) return;
+  const b=bath;bath=null;
+  for(const e of[tubB,tubF,foamG,showerG]) if(e) e.classList.remove('on');
+  if(foamG) foamG.textContent='';
+  $('stage').classList.remove('playing','brushing');cat.classList.remove('shake');
+  if(B==='bath'){B='idle';pose('')}
+  if(cancel||!C||C.gone) return;
+  if(b.ph!=='seca'){msg('El baño quedó a medias. Inténtalo de nuevo desde Jugar.');render();return}
+  const dog=isDog(C),fleas=C.sick==='pulgas',md=dog?12:3;
+  C.health=clamp(C.health+8);C.mood=clamp(C.mood+md);C.xp+=4;C.bathAt=now();
+  if(fleas){C.sick='';C.sickH=0;note('El baño le quitó las pulgas a '+C.name)}
+  mission('bano');hearts(3);
+  if(dog) SND.bark('corto');else SND.purr(1.5);
+  note('Bañaste a '+C.name);
+  msg('¡Quedó limpiecito! Salud +8 y ánimo +'+md+'.'+(fleas?' ¡Y se le fueron las pulgas!':'')+(dog?'':' A los gatos no les encanta el agua, pero quedó suave.'),6000);
+  save();render();
+}
+/* --- comedero de pájaros del jardín: aves chilenas (dibujo original) --- */
+const SEED_H=6;
+const BIRDS=[
+ {id:'chincol',n:'Chincol',a:'un',w:24,b:'#8a6a4a',h:'#8f8f8f',c:'#c7743a',k:'#3a2a22'},
+ {id:'zorzal',n:'Zorzal',a:'un',w:20,b:'#8a7a5a',h:'#7a6a4a',c:'#e7dcc0',k:'#f2c230'},
+ {id:'diuca',n:'Diuca',a:'una',w:16,b:'#8e98a4',h:'#7a8592',c:'#ffffff',k:'#5a5a5a'},
+ {id:'chercan',n:'Chercán',a:'un',w:14,b:'#a07850',h:'#8a6440',c:'#d8b88a',k:'#3a2a22',s:.8},
+ {id:'loica',n:'Loica',a:'una',w:10,b:'#6b5a48',h:'#5a4a3a',c:'#d52b1e',k:'#d8d0c0'},
+ {id:'tordo',n:'Tordo',a:'un',w:8,b:'#2a2a2a',h:'#1a1a1a',c:'#3a3a3a',k:'#111111'},
+ {id:'picaflor',n:'Picaflor',a:'un',w:8,b:'#2f9a5a',h:'#3aa35b',c:'#e8692b',k:'#222222',s:.7,hv:true}
+];
+const BIRD=Object.fromEntries(BIRDS.map(b=>[b.id,b]));
+const seedsOn=()=>!!(G&&G.seedAt&&now()-G.seedAt<SEED_H*36e5&&now()>=G.seedAt);
+let birdNext=0;const birdsOn=[];
+function fillSeeds(){
+  if(seedsOn()){
+    moveTo(214,()=>act('tilt',2000,()=>say(isDog(C)?'¿Pájaros? ¡Los espero!':'Espero a los pajaritos…',1500)));
+    msg('El comedero ya tiene semillas. Espera a que lleguen los pájaros.',3000);return;
+  }
+  G.seedAt=now();SND.kibble();$('scene').classList.add('seeds');
+  note('Llenaste el comedero de pájaros');
+  msg('Llenaste el comedero con semillas: ¡pronto llegarán pájaros! Duran '+SEED_H+' horas.',4500);
+  birdNext=performance.now()+rnd(3000,6000);save();
+}
+function drawBird(sp,par){
+  const s=svgEl('g',{transform:'scale('+(sp.s||1)+')'},par);
+  svgEl('path',{d:'M-7 -8 l-7 -3 1 5z',fill:sp.b},s);
+  svgEl('ellipse',{cx:0,cy:-7,rx:8,ry:5.5,fill:sp.b},s);
+  svgEl('ellipse',{cx:3,cy:-6,rx:4.5,ry:4,fill:sp.c},s);
+  svgEl('path',{d:'M-4 -9 q5 -6 9 -1 q-5 3 -9 1z',fill:sp.h,opacity:.9,class:'bw2'},s);
+  const h=svgEl('g',{class:'bh'},s);
+  svgEl('circle',{cx:6,cy:-13,r:4,fill:sp.h},h);
+  svgEl('circle',{cx:7.4,cy:-13.8,r:.9,fill:'#111'},h);
+  svgEl('path',{d:sp.hv?'M9.6 -13 l9 .8 -9 1z':'M9.6 -13.4 l4 1.2 -4 1.4z',fill:sp.k},h);
+  if(!sp.hv) svgEl('path',{d:'M-1 -2 v2.4 M2 -2 v2.4',stroke:'#6d4a35','stroke-width':.9},s);
+}
+function birdTick(){
+  const t=performance.now();
+  const ok=!!(G&&C&&!C.gone&&roomOf(C)==='jardin'&&seedsOn()&&phase(now())!=='night'&&!wetWx(wxNow())&&!game&&!battle&&!fut&&B!=='walk');
+  if(!ok){if(birdsOn.length)birdsOn.slice().forEach(b=>birdLeave(b,true));birdNext=Math.max(birdNext,t+rnd(3000,6000));return}
+  if(t>birdNext&&birdsOn.length<2){birdNext=t+rnd(12000,22000);birdCome()}
+}
+function birdCome(){
+  const sp=BIRDS[pickW(BIRDS)],fromL=Math.random()<.5,slot=birdsOn.some(b=>b.slot===0)?1:0;
+  const px=slot?272:250,py=sp.hv?124:138;
+  const g=svgEl('g',{class:'bird'+(sp.hv?' hover':'')},$('birds')),f=svgEl('g',{transform:fromL?'':'scale(-1,1)'},g);
+  drawBird(sp,f);
+  g.style.transform='translate('+(fromL?-30:430)+'px,'+rnd(20,70).toFixed(0)+'px)';
+  g.getBoundingClientRect();
+  g.style.transform='translate('+px+'px,'+py+'px)';
+  const b={g,f,sp,slot,id:0};b.id=setTimeout(()=>birdLand(b),1900);birdsOn.push(b);
+}
+function birdLand(b){
+  if(!birdsOn.includes(b)) return;
+  b.g.classList.add('peck');SND.chirp();
+  const sp=b.sp;
+  if(!G.aves.includes(sp.id)){
+    G.aves.push(sp.id);G.coins+=5;bumpCoins();setTimeout(()=>SND.coin(),300);
+    note('Ave nueva en el comedero: '+sp.n.toLowerCase()+' (+5 monedas)');
+    msg('¡Llegó '+sp.a+' '+sp.n.toLowerCase()+' al comedero! Ave nueva para el álbum: +5 monedas ('+G.aves.length+' de '+BIRDS.length+').',5000);
+    save();
+  } else if(Math.random()<.5) msg('Llegó '+sp.a+' '+sp.n.toLowerCase()+' a comer semillas.',3000);
+  mission('aves');
+  let stay=rnd(6000,11000);
+  if(C&&B==='idle'&&!asleepNow()){
+    if(isDog(C)){act('tilt',1500,()=>{SND.bark('corto');say('¡Guau! ¡Un pájaro!',1200)});stay=Math.min(stay,1800)}
+    else moveTo(222,()=>act('tilt',2200,()=>{SND.trill();say('¡Ek-ek-ek!',1400)}));
+  }
+  b.id=setTimeout(()=>birdLeave(b),stay);
+}
+function birdLeave(b,instant){
+  const i=birdsOn.indexOf(b);if(i<0) return;
+  birdsOn.splice(i,1);clearTimeout(b.id);
+  if(instant){b.g.remove();return}
+  const toL=Math.random()<.5;
+  b.f.setAttribute('transform',toL?'scale(-1,1)':'');
+  b.g.classList.remove('peck');b.g.classList.add('fly');
+  b.g.style.transform='translate('+(toL?-40:440)+'px,'+rnd(-10,40).toFixed(0)+'px)';
+  SND.chirp();setTimeout(()=>b.g.remove(),2000);
+}
+function renderAves(){
+  const box=$('aveList');box.textContent='';
+  for(const sp of BIRDS){
+    const s=document.createElement('span'),i=document.createElement('i'),seen=G.aves.includes(sp.id);
+    i.className='bdot';i.style.setProperty('--bc',sp.c==='#ffffff'?sp.b:sp.c);
+    s.className=seen?'':'no';s.append(i,document.createTextNode(seen?sp.n:'¿?'));box.appendChild(s);
+  }
+}
 
 /* ================= arranque ================= */
 // gotas y copos del clima (se dibujan una vez; el CSS los muestra según el clima)
