@@ -38,6 +38,15 @@ Mascota virtual para el celular. Adopta hasta 4 gatos, ponles nombre, elige su p
   - Sala de juegos (250): torre para trepar y piscina de pelotas, sube el ánimo.
   - Terraza (300): sol y vista a la ciudad, mejora la salud.
   - La mascota recorre los ambientes sola y hace cosas distintas en cada uno. Con los botones de arriba de la escena la llevas a otro ambiente. Cuando tiene hambre o sed vuelve al living a comer. La pintura se cambia gratis.
+- **Dormir / Despertar:** con el botón de la luna lo mandas a dormir cuando quieras (una siesta de al menos 1 hora). De noche puedes despertarlo: se queda despierto unas 2 horas y anda un poco enojado. Mientras duerme, a veces sueña (se ve una nube con lo que sueña).
+- **Ataques que se compran:** en la tienda, pestaña Ataques. Cada especie aprende los suyos y se compran por mascota, desde cierto nivel.
+  - Gatos: arañazo triple, bigotes eléctricos (paraliza), siesta exprés (cura) y ovillo bumerán (debilita).
+  - Perros: mordisco fuerte, aullido a la luna (cura y protege), excavación sorpresa (protege) y remolino de cola (marea).
+- **Intro de los rivales:** antes de cada pelea aparece "tu mascota VS rival", con su nivel, su rasgo y una frase propia.
+- **Paseo con minimapa:** al salir de paseo ves un mapa del parque y por dónde va (árbol, banca, laguna, flores, juegos). A veces encuentra una moneda.
+- **Popó:** después de comer, a veces va al arenero (o al jardín, si es perro y lo tiene) y hace popó con su animación. Los gatos la tapan. Ensucia el arenero o el patio.
+- **Interactúa con la casa:** toca la ventana, la lámpara, la alfombra, el cuadro, la cama, el árbol, las flores, el refri, la torre, las pelotas, la reposera o la planta, y tu mascota va a jugar con eso. También lo hace sola.
+- **Misiones del día:** 3 misiones al azar cada día (acariciar, jugar, ganar en la arena, limpiar, leer el diario...). +15 monedas cada una y +25 si haces las 3.
 - **Noticias del día:** el gato lee el diario. Cada día hay 10 noticias de economía y tecnología del mundo, con su imagen. Se actualizan a las 8:00 (hora de Chile). Al tocar una se abre el sitio del medio. La primera lectura del día da +10 de experiencia.
 - **Velocidad del tiempo:** toca el reloj para pasar de x1 a x10 y a x60. En Ajustes puedes volver a la hora real.
 - **Amigos:**

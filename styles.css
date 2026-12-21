@@ -327,7 +327,7 @@ button.clock:hover{background:var(--bg)}
 #cat.read #look{animation:readEyes 2.2s ease-in-out infinite}
 @keyframes readEyes{0%,100%{transform:translate(-1.6px,1.4px)}45%{transform:translate(1.6px,1.4px)}50%{transform:translate(-1.6px,2px)}}
 .visitor .v-paper{display:none}
-.acts .wide{grid-column:1/-1;flex-direction:row;gap:10px;min-height:52px}
+.acts .wide{grid-column:span 2;flex-direction:row;gap:10px;min-height:52px}
 .acts .wide span{position:relative}
 #newsDot{display:none;position:absolute;top:-3px;right:-12px;width:9px;height:9px;border-radius:50%;background:var(--low)}
 #newsDot.on{display:block}
@@ -501,3 +501,64 @@ button.clock:hover{background:var(--bg)}
 /* pintura de la casa (variables puestas desde app.js) */
 #wall stop:first-child{stop-color:var(--w1,#e9b6a0)}#wall stop:last-child{stop-color:var(--w2,#dfa48d)}
 #floor stop:first-child{stop-color:var(--f1,#a86f47)}#floor stop:last-child{stop-color:var(--f2,#8c5634)}
+
+/* ---- v8: dormir, popó, fondo interactivo, intro de rivales, paseo con mapa, misiones ---- */
+#aSleep.zz svg{stroke:#7d8fd6}
+#cat.poop #sit{transform:scale(1.07,.88)}
+#cat.poop #head{transform:translateY(10px)}
+#cat.poop #tail,#cat.poop #dtail{transform:translate(4px,-8px)}
+#cat.poop #bob{animation:strain .22s ease-in-out infinite}
+@keyframes strain{50%{transform:translateX(1.3px)}}
+#cat.poop #eyesO{display:none}#cat.poop #eyesC{display:inline}
+.poo .pooB{animation:pooIn .35s ease-out}
+@keyframes pooIn{from{transform:scale(.15)}}
+.poo .pooB{transition:transform 1s,opacity 1s}
+.poo.bury .pooB{transform:scale(1,.15);opacity:0}
+.poo .stink{transition:opacity .5s}.poo.bury .stink{opacity:0}
+.poo .stink path{animation:stink 1.4s ease-in-out infinite;opacity:0}
+@keyframes stink{0%{transform:translateY(4px);opacity:0}40%{opacity:.85}100%{transform:translateY(-9px);opacity:0}}
+.bird{transition:transform 2.4s linear}
+.bird path{animation:flap .25s ease-in-out infinite}
+@keyframes flap{50%{transform:scaleY(.4)}}
+[data-int]{cursor:pointer}
+[data-int].wob{animation:wob .6s ease-in-out;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wob{25%{rotate:-2.5deg}75%{rotate:2.5deg}}
+.dream{animation:dream 3.4s ease-in-out forwards}
+@keyframes dream{0%{opacity:0;translate:0 6px}15%,80%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -8px}}
+#intro{position:absolute;inset:0;z-index:3;display:none;place-content:center;padding:16px;text-align:center;color:#fff;background:linear-gradient(135deg,rgba(232,79,106,.9),rgba(43,35,80,.94))}
+#intro.on{display:grid;animation:inFade 2.5s ease forwards}
+@keyframes inFade{0%{opacity:0}10%,86%{opacity:1}100%{opacity:0}}
+#intro .ivs{display:flex;align-items:center;justify-content:center;gap:10px}
+#intro .side{flex:1;max-width:42%}
+#intro .side b{display:block;font:900 clamp(17px,4.6vw,24px) system-ui,"Segoe UI",Roboto,sans-serif;line-height:1.15}
+#intro .side small{display:block;margin-top:4px;font:700 12px system-ui,sans-serif;opacity:.88}
+#intro .me{animation:slL .5s ease-out both}
+#intro .en{animation:slR .5s ease-out both}
+#intro .vs{font:900 38px system-ui,sans-serif;color:#f2c230;text-shadow:0 3px 0 #6d2a1a;animation:vsPop .55s .25s both}
+#inQ{margin:16px auto 0;max-width:30ch;font:italic 700 16px system-ui,sans-serif;animation:upIn .5s .6s both}
+@keyframes slL{from{transform:translateX(-60px);opacity:0}}
+@keyframes slR{from{transform:translateX(60px);opacity:0}}
+@keyframes vsPop{from{transform:scale(2.6);opacity:0}}
+@keyframes upIn{from{transform:translateY(10px);opacity:0}}
+#walkMap{position:absolute;left:50%;top:50%;z-index:3;width:min(86%,330px);transform:translate(-50%,-50%);display:none;padding:8px 10px 10px;border-radius:16px;background:var(--panel);color:var(--ink);box-shadow:0 6px 24px rgba(0,0,0,.28)}
+#walkMap.on{display:block;animation:upIn .35s ease-out}
+#walkMap svg{display:block;width:100%;border-radius:10px}
+#walkMap .wmh{margin-bottom:6px;font:800 14px system-ui,sans-serif}
+#wmTxt{min-height:2.6em;margin:6px 0 0;font:700 13px system-ui,sans-serif;color:var(--mute)}
+#wmPet{transition:transform 1.6s ease-in-out}
+#wmPet.quick{transition:none}
+.mis{display:none;margin:2px 16px 6px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.mis.on{display:block}
+.mis .mh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13.5px}
+.mis .mh small{color:var(--mute);font-size:12px;font-weight:700;text-align:right}
+.mis ul{list-style:none;margin:6px 0 0;padding:0}
+.mis li{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:13px}
+.mis li i{flex:none;display:grid;place-items:center;width:18px;height:18px;border:2px solid var(--line);border-radius:50%;color:#fff;font:900 11px system-ui,sans-serif}
+.mis li.ok i{background:#3aa35b;border-color:#3aa35b}
+.mis li span{flex:1}
+.mis li.ok span{color:var(--mute);text-decoration:line-through}
+.mis li b{color:var(--mute);font-size:12px}
+.pw.mv{border-color:#9b6dd6}
+.list .mhead{display:block;padding-top:0}
+.list .mhead .note{margin:4px 0 2px}
+@media (prefers-reduced-motion:reduce){#cat.poop #bob,.poo .pooB,.poo .stink path,.bird path,[data-int].wob,.dream,#intro .side,#intro .vs,#inQ,#walkMap.on{animation:none}#intro.on{animation:none}.dream{opacity:1}#wmPet{transition:none}}
