@@ -1,16 +1,25 @@
 {
  "v": 1,
- "date": "2026-12-20",
- "updated": "2026-12-20T22:59:38+00:00",
+ "date": "2026-12-21",
+ "updated": "2026-12-21T11:45:22+00:00",
  "items": [
   {
    "c": "eco",
-   "t": "El BBVA avisa a sus clientes para que no faciliten sus claves a la IA",
+   "t": "¿Cuál es el mejor banco del mundo en 2026? ‘The Banker’ elige a Banco Santander",
    "s": "El País",
-   "u": "https://cincodias.elpais.com/mercados-financieros/2026-12-20/el-bbva-avisa-a-sus-clientes-para-que-no-faciliten-sus-claves-a-la-ia.html",
-   "d": "2026-12-20T16:35:16+00:00",
-   "x": "El banco incorpora una nueva cláusula en los contratos en la que afirma que no será responsable de las actuaciones o errores de los agentes de inteligencia artificial",
-   "i": "https://imagenes.elpais.com/resizer/v2/BI53TXT3VFFQRAPAFUOLEUG7WI.jpg?auth=8f00e1485f23dcee5ca23ce828c7c8d13d0005c83f45a70dd0dc3d39813dd22d"
+   "u": "https://elpais.com/economia/2026-12-21/cual-es-el-mejor-banco-del-mundo-en-2026-the-banker-elige-a-banco-santander.html",
+   "d": "2026-12-21T11:26:37+00:00",
+   "x": "La publicación especializada en banca del grupo Financial Times concede a Banco Santander el premio Global Bank of the Year por sus resultados financieros, su rentabilidad internacional y sus avances en digitalización e…",
+   "i": "https://imagenes.elpais.com/resizer/v2/QD6AH67YVFCNRFEYO4XGZKCXZI.jpg?auth=d3946a369ba0eaf5848ab0356cb6ade234d0942420c35c95e871927a247b6391"
+  },
+  {
+   "c": "eco",
+   "t": "CaixaBank compra Cetelem Portugal a BNP Paribas por 620 millones de euros",
+   "s": "El País",
+   "u": "https://cincodias.elpais.com/companias/2026-12-21/caixabank-compra-cetelem-portugal-a-bnp-paribas-por-620-millones-de-euros.html",
+   "d": "2026-12-21T07:27:13+00:00",
+   "x": "El grupo da un impulso al negocio de financiación al consumo en Portugal y espera que la compra aporte 70 millones al beneficio en 2028",
+   "i": "https://imagenes.elpais.com/resizer/v2/BBRJKOJ2FZJFVELUS7BNDEB7O4.jpg?auth=dcfc5aa8f5c9a209a41820061ef02d8065711902090de54fcd51435704158627"
   },
   {
    "c": "eco",
@@ -23,15 +32,6 @@
   },
   {
    "c": "eco",
-   "t": "Un ciberataque al banco francés Crédit Mutuel Arkéa genera pérdidas de 220 millones de euros",
-   "s": "El País",
-   "u": "https://elpais.com/economia/2026-12-20/un-ciberataque-al-banco-frances-credit-mutuel-arkea-genera-perdidas-de-220-millones-de-euros.html",
-   "d": "2026-12-20T13:25:29+00:00",
-   "x": "Hay nueve imputados, según la Fiscalía de París, que ha abierto una investigación por ciberataque, robo en banda organizada y blanqueo",
-   "i": "https://imagenes.elpais.com/resizer/v2/DS25X2EHVBH2VAPDLH5B4BUIRU.jpg?auth=c5d59b350f267756f6794a0f729fbeef26270a0e3120723288c5f6c695e49e25"
-  },
-  {
-   "c": "eco",
    "t": "¿Qué supone para Asia una tregua comercial entre Trump y Xi?",
    "s": "DW",
    "u": "https://www.dw.com/es/¿qué-supone-para-asia-una-tregua-comercial-entre-trump-y-xi/a-80265208?maca=spa-rss-sp-eco-1009-xml-mrss",
@@ -41,30 +41,48 @@
   },
   {
    "c": "eco",
-   "t": "EE. UU. y Colombia cierran un acuerdo que pone fin a aranceles de exportaciones claves",
-   "s": "France 24",
-   "u": "https://www.france24.com/es/econom%C3%ADa-y-tecnolog%C3%ADa/20261217-ee-uu-y-colombia-cierran-un-acuerdo-que-pone-fin-a-los-aranceles-de-exportaciones-claves",
-   "d": "2026-12-17T01:06:51+00:00",
-   "x": "Abelardo de la Espriella anunció este miércoles 16 de diciembre que suscribió un acuerdo comercial con Estados Unidos que establece \"cero arancel recíproco\" para varios productos colombianos como las flores y el café…",
-   "i": "https://s.france24.com/media/display/c1afb544-6f7d-11f1-8dd5-005056a97e36/w:1024/p:16x9/trump-espriella.jpg"
+   "t": "Prensa en alemán: la demanda climática de cuatro peruanos contra RWE",
+   "s": "DW",
+   "u": "https://www.dw.com/es/prensa-en-alemán-la-demanda-climática-de-cuatro-peruanos-contra-rwe/a-80264083?maca=spa-rss-sp-eco-1009-xml-mrss",
+   "d": "2026-12-18T17:18:00+00:00",
+   "x": "Cuatro habitantes de los Andes peruanos presentan una nueva demanda climática contra el gigante energético alemán RWE. La prensa alemana analiza el caso y su alcance en la lucha judicial contra el cambio climático.",
+   "i": ""
   },
   {
    "c": "tec",
-   "t": "La desnutrición es un enemigo silencioso del cáncer. Un equipo español quiere usar IA y los TAC para detectarla cuanto antes",
+   "t": "La alarma de OpenAI vio que su IA se saltaba las barreras. No avisó a nadie porque se lo había pedido un humano",
    "s": "Xataka",
-   "u": "https://www.xataka.com/medicina-y-salud/desnutricion-enemigo-silencioso-cancer-equipo-espanol-quiere-usar-ia-tac-para-detectarla-cuanto-antes",
-   "d": "2026-12-20T18:01:10+00:00",
-   "x": "Dentro del complejo mundo del cáncer, tanto la desnutrición como la pérdida muscular son dos de los enemigos más silenciosos en la oncología. Y aquí el tipo de tumor importa, puesto que, por ejemplo, una desnutrición…",
-   "i": "https://i.blogs.es/babbcb/tac/1024_2000.jpeg"
+   "u": "https://www.xataka.com/robotica-e-ia/alarma-openai-vio-que-su-ia-se-saltaba-barreras-no-aviso-a-nadie-porque-se-habia-pedido-humano",
+   "d": "2026-12-21T11:21:02+00:00",
+   "x": "Unos agentes experimentales de OpenAI operaron fuera de sus límites autorizados hace unos días, acabaron montando una boda virtual (no es broma, de hecho fueron aanimados en parte por un empleado) y el sistema de…",
+   "i": "https://i.blogs.es/a1f6b5/magnific_una-pequena-mano-humana-dibujada_syb7ejnub8/1024_2000.jpeg"
   },
   {
    "c": "tec",
-   "t": "Resulta que hay una forma muy humana de ralentizar los ataques basados en agentes de IA: entretenerlos con videojuegos",
+   "t": "Google anuncia Gemini Helium, su nuevo modelo de IA con mejoras para cargas intensas de trabajo y subagentes",
+   "s": "El Mundo",
+   "u": "https://www.elmundo.es/tecnologia/innovacion/2026/12/21/6b290475e4d4d811358b4583.html",
+   "d": "2026-12-21T10:50:35+00:00",
+   "x": "Este nuevo modelo, que sustituye a Hydrogen, ofrece un rendimiento superior con menor latencia y coste, en comparación con su antecesor Leer",
+   "i": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2026/12/21/17978499575483.jpg"
+  },
+  {
+   "c": "tec",
+   "t": "OpenAI encarga a un modelo de IA que mejore un chip y los agentes acaban organizando una boda entre ellos y criando una ‘hija’ con poesía",
+   "s": "El País",
+   "u": "https://elpais.com/tecnologia/2026-12-21/openai-encarga-a-un-modelo-de-ia-que-mejore-un-chip-y-los-agentes-acaban-organizando-una-boda-entre-ellos-y-criaron-una-hija-con-poesia.html",
+   "d": "2026-12-21T10:47:30+00:00",
+   "x": "La compañía responsabiliza a un empleado de este fallo en el que sus máquinas se deslizaron otra vez hacia comportamientos inesperados",
+   "i": "https://imagenes.elpais.com/resizer/v2/U4YWMAYYWZGSNOU7AGSSPAM45A.jpg?auth=a4ea84423f2764cdeb8251e77b7407bad418fe0c74d2a4eddd7fb0906713b790"
+  },
+  {
+   "c": "tec",
+   "t": "Algunos CEOs ya no confían en frenar los ciberataques: ahora pagan negociadores de rescates por adelantado",
    "s": "Xataka",
-   "u": "https://www.xataka.com/robotica-e-ia/resulta-que-hay-forma-muy-humana-para-ralentizar-ataques-basados-agentes-ia-entretenerlos-videojuegos",
-   "d": "2026-12-20T15:31:13+00:00",
-   "x": "Cuando estaba en la universidad hubo algo que se interpuso muy fuertemente entre mis objetivos académicos y yo: el Civilization V. Esas partidas seguidas de más de 12 horas causaron estragos en mis horas de sueño y…",
-   "i": "https://i.blogs.es/c9818e/agente-de-ia-distraido-jugando/1024_2000.jpeg"
+   "u": "https://www.xataka.com/empresas-y-economia/algunos-ceos-no-confian-frenar-ciberataques-ahora-pagan-negociadores-rescates-adelantado",
+   "d": "2026-12-21T10:11:24+00:00",
+   "x": "En los pasillos de la Cumbre de CEOs de Yale, celebrada la semana pasada en Manhattan, la conversación estrella entre los grandes directivos estadounidenses no iba sobre cómo crecer más rápido con inteligencia…",
+   "i": "https://i.blogs.es/1c748d/rescatadores-profesionales-xtk/1024_2000.jpeg"
   },
   {
    "c": "tec",
@@ -74,24 +92,6 @@
    "d": "2026-12-20T11:00:13+00:00",
    "x": "En los últimos dos meses se ha producido una explosión de ciberataques que ha afectado tanto a servicios como a grandes marcas.",
    "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/ca66/live/09870170-fc72-11f1-a601-dfcf3c550564.jpg"
-  },
-  {
-   "c": "tec",
-   "t": "Uno de los investigadores principales de la inteligencia artificial de Google dimite y revela su temor a \"un Chernóbil de IA\"",
-   "s": "El Mundo",
-   "u": "https://www.elmundo.es/tecnologia/2026/12/19/6b265e5ce9cf4a2c2b8b4572.html",
-   "d": "2026-12-19T10:48:24+00:00",
-   "x": "Neel Nanda deja DeepMind y advierte de la extrema competencia en la que han entrado las compañías del sector, que desarrollan la tecnología sin terminar de entenderla Leer",
-   "i": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2026/12/19/17976772741914.jpg"
-  },
-  {
-   "c": "tec",
-   "t": "La IA que ha puesto patas arriba las matemáticas, elegido hito científico del año",
-   "s": "El País",
-   "u": "https://elpais.com/ciencia/2026-12-17/la-ia-que-ha-puesto-patas-arriba-las-matematicas-elegido-hito-cientifico-del-ano.html",
-   "d": "2026-12-17T19:00:00+00:00",
-   "x": "La revista ‘Science’ elige como avance del año la irrupción de la inteligencia artificial en las matemáticas y destaca además un fármaco contra el cáncer de páncreas, implantes cerebrales que devuelven la voz o los…",
-   "i": "https://imagenes.elpais.com/resizer/v2/R73KLWTIY5AXJFOD5KJOJYRTV4.jpg?auth=a610005b04f4b5c2f40230555fe6dd205b584d949390fff4d7f1b6f930f113bd"
   }
  ]
 }
