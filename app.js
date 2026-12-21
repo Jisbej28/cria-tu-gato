@@ -40,7 +40,7 @@ const TEAMS=[
  {id:'uespanola',n:'Unión Española',i:'UE',a:'#c8102e',b:'#ffd100',s:'solid'},
  {id:'audax',n:'Audax Italiano',i:'AI',a:'#00843d',b:'#ffffff',c:'#c8102e',s:'band'},
  {id:'udeconce',n:'Universidad de Concepción',i:'UdeC',a:'#f5c400',b:'#123f8c',s:'solid'},
- {id:'colchagua',n:'Colchagua CD',i:'CCD',a:'#ffffff',b:'#14275e',s:'band'}
+ {id:'colchagua',n:'Colchagua CD',i:'CCD',a:'#ffffff',b:'#14275e',s:'solid',logo:'herradura'}
 ];
 const TEAM={};TEAMS.forEach(t=>TEAM[t.id]=t);
 const SHOP=[
@@ -62,7 +62,7 @@ const SHOP=[
  {id:'corona',t:'Corona',p:120,k:'head',d:'Para el rey o la reina de la casa.'}
 ];
 TEAMS.forEach(t=>{
-  SHOP.push({id:'cam-'+t.id,t:'Camiseta '+t.n,p:55,k:'body',d:'Con el 10 en el pecho.',team:t.id});
+  SHOP.push({id:'cam-'+t.id,t:'Camiseta '+t.n,p:55,k:'body',d:'Con el número que elijas en Ropa.',team:t.id});
   SHOP.push({id:'cua-'+t.id,t:'Cuadro '+t.n,p:35,k:'frame',d:'Para la pared. Puedes colgar hasta '+MAXFRAMES+'.',team:t.id});
 });
 const ITEM={};SHOP.forEach(x=>ITEM[x.id]=x);
@@ -75,6 +75,7 @@ const ILL={
 };
 /* Versiones publicadas (cada una es un release en GitHub). La primera es la más nueva. */
 const RELEASES=[
+ {v:'6.2',d:'2026-12-20',t:'Dorsales a elección',n:['Elige el número de la camiseta de cada mascota (0 a 99) en Ropa.','Colchagua CD: camiseta blanca con números azules e insignia con herradura.']},
  {v:'6.1',d:'2026-12-20',t:'Códigos de monedas',n:['En la tienda puedes canjear códigos de monedas. Cada código sirve una vez por partida.']},
  {v:'6.0',d:'2026-12-20',t:'Llegaron los perros',n:['Adopta perros: Golden, Manchester terrier toy, Cocker spaniel, Beagle, Quiltro café, Blanco peludito y Labrador negro.','Ladridos grabados de verdad (CC0) y cola que se mueve.','Juegos de perro: traer el palo, busca el hueso y salir de paseo.','Nuevos clubes: Universidad de Concepción y Colchagua CD (cuadros y camisetas).','Una dedicatoria para todos los peludos que nos enseñaron lo bueno de la vida.']},
  {v:'5.0',d:'2026-12-20',t:'Novedades a la vista',n:['Banner de novedades con el historial de versiones.','Las noticias del día se renuevan solas a las 8:00 (hora de Chile).']},
@@ -173,7 +174,7 @@ function cleanWear(w){
 }
 function newCat(name,coat,id){
   return {id,name,coat,born:Date.now(),food:75,water:75,mood:80,energy:70,health:100,litter:5,bowlF:60,bowlW:80,
-    nap:false,neglect:0,gone:false,goneAt:0,careH:0,winH:0,autoAt:0,nip:'',sick:'',sickH:0,xp:0,walkAt:0,wear:emptyWear()};
+    nap:false,neglect:0,gone:false,goneAt:0,careH:0,winH:0,autoAt:0,nip:'',sick:'',sickH:0,xp:0,walkAt:0,num:10,wear:emptyWear()};
 }
 function newGame(){
   return {v:2,pid:newId(),coins:DAILY,lastDaily:'',own:{},snacks:0,cookies:0,frames:[],portraits:[],friends:[],redeemed:[],
@@ -192,6 +193,7 @@ function fixCat(c,id){
   d.sick=has(ILL,c.sick)?c.sick:''; d.sickH=d.sick?num(c.sickH,0,0,1e5):0;
   d.xp=Math.floor(num(c.xp,0,0,1e6));
   d.walkAt=num(c.walkAt,0,0,t+864e8);
+  d.num=Math.round(num(c.num,10,0,99));
   d.wear=cleanWear(c.wear);
   return d;
 }
@@ -201,7 +203,7 @@ function fixLog(l,t){
 function fixFriend(o){
   if(!o||typeof o!=='object'||Array.isArray(o)) return null;
   const n=cleanName(o.n); if(!isId(o.p)||!n) return null;
-  const f={p:o.p,n,c:has(COATS,o.c)?o.c:'naranja',w:cleanWear(o.w),fs:{},at:num(o.at,Date.now(),0,Date.now()+864e8)};
+  const f={p:o.p,n,c:has(COATS,o.c)?o.c:'naranja',w:cleanWear(o.w),u:Math.round(num(o.u,10,0,99)),fs:{},at:num(o.at,Date.now(),0,Date.now()+864e8)};
   if(o.fs&&typeof o.fs==='object'&&!Array.isArray(o.fs)) for(const k of Object.keys(o.fs).slice(0,MAXCATS*3)) if(/^\d{1,7}$/.test(k)) f.fs[k]=num(o.fs[k],0,0,100);
   return f;
 }
@@ -680,7 +682,7 @@ function sparks(x,y,color){
     setTimeout(()=>g.remove(),1200);
   }
 }
-function drawJersey(g,id,sleep){
+function drawJersey(g,id,sleep,num){
   g.textContent='';const T=TEAM[id];if(!T) return;
   if(sleep){
     svgEl('rect',{x:-16,y:-56,width:52,height:60,fill:T.a},g);
@@ -698,19 +700,19 @@ function drawJersey(g,id,sleep){
   svgEl('rect',{x:-50,y:-37,width:100,height:3,fill:T.b},g);
   svgEl('path',{d:'M-13 -90 Q0 -78 13 -90',fill:'none',stroke:T.b,'stroke-width':3.5},g);
   const tx=svgEl('text',{x:0,y:-44,'text-anchor':'middle','font-size':14,'font-weight':800,'font-family':'system-ui,sans-serif',fill:T.s==='stripes'?'#ffffff':T.b},g);
-  tx.textContent='10';
+  tx.textContent=String(num==null?10:num);
   svgEl('path',{d:'M36 0 C46 -30 38 -66 18 -86 C30 -60 34 -30 22 0Z',fill:'#000',opacity:.13},g);
 }
-function dressUp(el,coat,wear,prefix){
+function dressUp(el,coat,wear,prefix,num){
   const c=COATS[coat];
   for(const k in c) if(k!=='n'&&k!=='dog'&&k!=='ear'&&k!=='big') el.style.setProperty('--'+k,String(c[k]));
   el.classList.toggle('dog',!!c.dog);el.classList.toggle('eup',c.ear==='up');el.classList.toggle('elong',c.ear==='long');
   for(const[s] of SLOTS) el.setAttribute('data-'+s,wear[s]||'');
   const team=wear.body?ITEM[wear.body].team:'';
-  drawJersey(el.querySelector(prefix+'jersey'),team,false);
+  drawJersey(el.querySelector(prefix+'jersey'),team,false,num);
   drawJersey(el.querySelector(prefix+'jersey2'),team,true);
 }
-function applyCoat(){dressUp(cat,C?C.coat:pickCoat,C?C.wear:emptyWear(),'#')}
+function applyCoat(){dressUp(cat,C?C.coat:pickCoat,C?C.wear:emptyWear(),'#',C?C.num:10)}
 function blink(){
   if(!cat.classList.contains('sleep')){cat.classList.add('blink');setTimeout(()=>cat.classList.remove('blink'),140)}
   setTimeout(blink,2500+Math.random()*5000);
@@ -1150,7 +1152,7 @@ function buildVisitor(){
 }
 function b64e(s){const b=new TextEncoder().encode(s);let t='';b.forEach(x=>{t+=String.fromCharCode(x)});return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64d(s){const t=atob(s.replace(/-/g,'+').replace(/_/g,'/'));return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(t,c=>c.charCodeAt(0)))}
-function myCode(){return 'GATO1.'+b64e(JSON.stringify({v:1,p:G.pid,n:C.name,c:C.coat,w:C.wear}))}
+function myCode(){return 'GATO1.'+b64e(JSON.stringify({v:1,p:G.pid,n:C.name,c:C.coat,w:C.wear,u:C.num}))}
 function giftCode(f){return 'REGALO1.'+b64e(JSON.stringify({v:1,p:G.pid,n:C.name,c:C.coat,w:C.wear,g:newId(),to:f.p}))}
 function shareLink(code){return location.origin+location.pathname+'#amigo='+code}
 function parseCode(raw){
@@ -1254,7 +1256,7 @@ function startVisit(f){
   endGame(true);endVisit(true);clearTimeout(mt);pose('');
   visit={f,until:performance.now()+120000,busy:false,bx:null};
   B='visit';
-  dressUp(vis,f.c,f.w,'.v-');
+  dressUp(vis,f.c,f.w,'.v-',f.u);
   vis.classList.remove('happy','bat','cookie','pounce');
   vis.style.transition='none';vis.style.transform='translate(430px,'+CATY+'px)';vis.getBoundingClientRect();vis.style.transition='';
   vis.classList.add('on');
@@ -1898,6 +1900,13 @@ function renderFrames(){
     if(T.s==='band') svgEl('rect',{x:9,y:19,width:22,height:6,fill:T.b},g);
     if(T.s==='stripes') for(let s=11;s<31;s+=6) svgEl('rect',{x:s,y:9,width:3,height:22,fill:T.b},g);
     if(T.s==='tri') svgEl('rect',{x:9,y:9,width:22,height:5,fill:T.c},g);
+    if(T.logo==='herradura'){
+      // insignia original: herradura (símbolo de Colchagua), no el escudo oficial
+      svgEl('path',{d:'M14.5 17.5 v6 a5.5 5.5 0 0 0 11 0 v-6',fill:'none',stroke:T.b,'stroke-width':3.2,'stroke-linecap':'round'},g);
+      for(const[cx,cy] of[[14.5,20],[14.8,24.5],[25.5,20],[25.2,24.5]]) svgEl('circle',{cx,cy,r:.7,fill:'#ffffff'},g);
+      const t2=svgEl('text',{x:20,y:15,'text-anchor':'middle','font-size':6.5,'font-weight':900,'font-family':'system-ui,sans-serif',fill:T.b},g);t2.textContent=T.i;
+      return;
+    }
     const tx=svgEl('text',{x:20,y:T.s==='band'?17:27,'text-anchor':'middle','font-size':T.i.length>3?6.5:T.i.length>2?7.5:T.i.length>1?9:12,'font-weight':900,'font-family':'system-ui,sans-serif',fill:T.s==='stripes'?'#ffffff':T.b},g);
     tx.textContent=T.i;
   });
@@ -2024,6 +2033,7 @@ function glyph(x){
   }
   if(x&&x.team){
     const T=TEAM[x.team];
+    if(x.k!=='body'&&T.logo==='herradura') return '<svg viewBox="0 0 24 24" aria-hidden="true" class="team"><path d="M5 3h14v8c0 6-4 8-7 10-3-2-7-4-7-10z" fill="'+T.a+'" stroke="'+T.b+'" stroke-width="1.6"/><path d="M9 8v3.5a3 3 0 0 0 6 0V8" fill="none" stroke="'+T.b+'" stroke-width="2" stroke-linecap="round"/></svg>';
     if(x.k==='body') return '<svg viewBox="0 0 24 24" aria-hidden="true" class="team"><path d="M8 3l-5 3 2 5 2-1v11h10V10l2 1 2-5-5-3c-1 2-2 3-4 3s-3-1-4-3z" fill="'+T.a+'" stroke="'+T.b+'"/></svg>';
     return '<svg viewBox="0 0 24 24" aria-hidden="true" class="team"><path d="M5 3h14v8c0 6-4 8-7 10-3-2-7-4-7-10z" fill="'+T.a+'" stroke="'+T.b+'" stroke-width="1.6"/></svg>';
   }
@@ -2138,6 +2148,24 @@ function renderWear(){
     });
     box.appendChild(d);
   }
+  if(C.wear.body){
+    // dorsal: cualquier número del 0 al 99
+    const d=document.createElement('div'),l=document.createElement('span'),row=document.createElement('div');
+    d.className='slot';l.className='lb';l.textContent='Número de la camiseta';row.className='rrow';
+    const inp=document.createElement('input'),b=document.createElement('button');
+    inp.type='number';inp.min='0';inp.max='99';inp.step='1';inp.inputMode='numeric';inp.value=String(C.num);inp.setAttribute('aria-label','Número de la camiseta (0 a 99)');
+    b.type='button';b.className='bt';b.textContent='Usar';
+    const setNum=v=>{
+      v=Math.round(Number(v));
+      if(!Number.isFinite(v)||v<0||v>99){inp.value=String(C.num);msg('Elige un número del 0 al 99.');return}
+      if(v===C.num) return;
+      C.num=v;applyCoat();save();SND.pop();note(C.name+' ahora usa la '+v);renderWear();
+    };
+    b.onclick=()=>setNum(inp.value);inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();setNum(inp.value)}};
+    row.append(inp,b);d.append(l,row);
+    optButtons(d,[1,7,9,10,11,23].map(n=>({id:n,t:String(n)})),x=>C.num===x.id,x=>setNum(x.id));
+    box.appendChild(d);
+  }
   const frames=G.portraits.map(id=>{const c=G.cats.find(k=>k.id===id);return {id:'ret-'+id,t:'Retrato de '+(c?c.name:'')}})
     .concat(SHOP.filter(x=>x.k==='frame'&&G.own[x.id]).map(x=>({id:x.id,t:TEAM[x.team].n})));
   if(frames.length){
@@ -2192,7 +2220,7 @@ function autoUse(code){
   setPending('');
   openFriends();useCode(code);
 }
-function friendLink(f){return shareLink('GATO1.'+b64e(JSON.stringify({v:1,p:f.p,n:f.n,c:f.c,w:f.w})))}
+function friendLink(f){return shareLink('GATO1.'+b64e(JSON.stringify({v:1,p:f.p,n:f.n,c:f.c,w:f.w,u:f.u})))}
 // copia de seguridad: toda la partida en un código, para pasarla a otro teléfono o navegador
 function backupCode(){save();return 'GATOSAVE1.'+b64e(JSON.stringify(G))}
 let bkPending=null;
