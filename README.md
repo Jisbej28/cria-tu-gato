@@ -19,12 +19,25 @@ Mascota virtual para el celular. Adopta hasta 4 gatos, ponles nombre, elige su p
 - **Juegos de gato:** pluma, pelota, puntero láser, ratón de juguete, hierba gatera y snack en la mano.
 - **Juegos de perro:** traer el palo, busca el hueso (3 rondas, con premio hasta 3 veces al día), salir de paseo (cada 3 horas), pelota y snack.
 - **Dedicatoria:** la primera vez aparece un mensaje para todos los peludos que nos enseñaron lo bueno de la vida. Se vuelve a abrir con el corazón de la escena.
-- **Arena de superpoderes:** batallas por turnos contra 10 criaturas originales: ovillo gigante, pepino sorpresa, rata robot, pato pirata, cuervo ladrón, aspiradora gruñona, secador furioso, mapache bandido, perro del vecino y gato fantasma.
+- **Arena de superpoderes:** batallas por turnos contra 18 criaturas originales: ovillo gigante, pepino sorpresa, rata robot, pato pirata, abeja zumbona, sapo saltarín, cuervo ladrón, aspiradora gruñona, cangrejo tenaza, tostadora loca, secador furioso, mapache bandido, perro del vecino, nube tormentosa, pulpo de tinta, gato fantasma, escoba voladora y dragoncito de peluche.
   - Cada rival sale con un nivel al azar cerca del tuyo, y a veces aparece un **jefe** más fuerte.
+  - Casi la mitad de las veces el rival trae un **rasgo**: con furia (pega más), con armadura (aguanta más), turbo (esquiva), gigante o mini. Los rasgos dan premios extra.
+  - Si gana el rival, tu mascota queda **herida**: no puede jugar hasta que la lleves al veterinario (30 monedas).
   - Premios: experiencia, monedas (hasta 5 veces al día), y a veces snacks, galletas, ropa o juguetes. Los jefes siempre sueltan algo.
   - Álbum: el primer triunfo contra cada rival da +20 monedas.
   - Poderes: zarpazo, bola de pelos, rayo láser de ojos, ronroneo sanador, maullido sónico y súper salto meteoro. Se aprenden al subir de nivel (hasta el 10).
-- **Tanda de penales:** 5 tiros contra un arquero rival. Una mira se mueve por el arco y tú eliges cuándo patear. Con 3 goles o más ganas la tanda. Hay premio en monedas hasta 3 veces al día y se guarda tu récord.
+- **Barra de experiencia:** bajo la escena se ve el nivel y cuánta experiencia falta para el siguiente (60 por nivel). Se gana en la arena, los penales, los juegos y leyendo el diario.
+- **Tanda de penales:** 5 penales y tú eliges el papel.
+  - **Patear:** una mira se mueve por el arco; al patear tu mascota toma distancia, corre con redoble de tambor y patea. Con 3 goles o más ganas.
+  - **Atajar:** tu mascota va al arco. El rival toma carrera y mira hacia un lado (a veces engaña). Elige izquierda, medio o derecha antes de que patee. Con 3 atajadas o más ganas.
+  - Hay premio en monedas hasta 3 veces al día y se guarda el récord de cada modo.
+- **Casa de cada mascota:** cada una tiene su casa con su propio color. Parte con el living (platos, cama, arenero y cuadros) y se amplía con monedas:
+  - Jardín (150): mariposas y flores, sube el ánimo.
+  - Cocina (180): siempre cae una miga, le baja menos el hambre.
+  - Dormitorio (200): de noche duerme en la cama grande y recupera más energía.
+  - Sala de juegos (250): torre para trepar y piscina de pelotas, sube el ánimo.
+  - Terraza (300): sol y vista a la ciudad, mejora la salud.
+  - La mascota recorre los ambientes sola y hace cosas distintas en cada uno. Con los botones de arriba de la escena la llevas a otro ambiente. Cuando tiene hambre o sed vuelve al living a comer. La pintura se cambia gratis.
 - **Noticias del día:** el gato lee el diario. Cada día hay 10 noticias de economía y tecnología del mundo, con su imagen. Se actualizan a las 8:00 (hora de Chile). Al tocar una se abre el sitio del medio. La primera lectura del día da +10 de experiencia.
 - **Velocidad del tiempo:** toca el reloj para pasar de x1 a x10 y a x60. En Ajustes puedes volver a la hora real.
 - **Amigos:**
