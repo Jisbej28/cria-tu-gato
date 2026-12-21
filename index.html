@@ -324,6 +324,8 @@
   <!-- juguetes de los juegos -->
   <g id="ball" class="toy"><g id="ballr"><g class="bl"><circle r="7" fill="#e84f6a"/><path d="M-7 0 h14 M0 -7 v14" stroke="#fff" stroke-width="1.6"/><circle r="7" fill="none" stroke="#000" stroke-opacity=".15"/></g><g class="stk"><path d="M-17 2 L17 -2" stroke="#8a5a2e" stroke-width="5" stroke-linecap="round"/><path d="M-4 0.5 L-9 -6 M6 -1 L10 5" stroke="#8a5a2e" stroke-width="2.4" stroke-linecap="round"/><path d="M-15 1 L15 -2" stroke="#b07a45" stroke-width="1.4" stroke-linecap="round"/></g></g></g>
   <g id="mouse" class="toy"><g id="mousef"><ellipse cx="0" cy="-5" rx="11" ry="6.5" fill="#9a9a9f"/><circle cx="-8" cy="-11" r="3.6" fill="#b5b5ba"/><circle cx="-8" cy="-11" r="2" fill="#e7a3a8"/><circle cx="-12" cy="-6" r="1.2" fill="#16181d"/><circle cx="-16" cy="-4" r="1.3" fill="#e7a3a8"/><path d="M10 -4 C20 -2 22 -12 30 -8" fill="none" stroke="#7d7d82" stroke-width="1.6" stroke-linecap="round"/></g></g>
+  <g id="bubbles" class="toy"></g>
+  <g id="rope" class="toy"><path id="ropeP" d="" fill="none" stroke="#b08a5a" stroke-width="5" stroke-linecap="round"/><path id="ropeL" d="" fill="none" stroke="#e3cfa8" stroke-width="1.6" stroke-dasharray="3 4"/><rect id="ropeK" x="-5" y="-7" width="10" height="14" rx="2" fill="#e84f6a"/></g>
   <g id="dot" class="toy"><circle r="9" fill="#ff2a2a" opacity=".25"/><circle r="3.4" fill="#ff3b3b"/><circle r="1.4" fill="#fff"/></g>
   <!-- se escapó -->
   <g id="gone" class="item"><path d="M80 44 L60 52 L60 130 L80 138Z" fill="#f6ede6" stroke="#d8c9bc"/><g fill="#5b4134" opacity=".55"><g transform="translate(150,282)"><ellipse rx="4" ry="2.6"/><circle cx="-4" cy="-4" r="1.3"/><circle cx="0" cy="-5" r="1.3"/><circle cx="4" cy="-4" r="1.3"/></g><g transform="translate(118,262) rotate(-20)"><ellipse rx="4" ry="2.6"/><circle cx="-4" cy="-4" r="1.3"/><circle cx="0" cy="-5" r="1.3"/><circle cx="4" cy="-4" r="1.3"/></g><g transform="translate(92,246) rotate(-30)"><ellipse rx="3.6" ry="2.4"/><circle cx="-3.6" cy="-3.6" r="1.2"/><circle cx="0" cy="-4.6" r="1.2"/><circle cx="3.6" cy="-3.6" r="1.2"/></g><g transform="translate(66,146)"><ellipse rx="3.4" ry="2.2"/><circle cx="-3.4" cy="-3.4" r="1.1"/><circle cx="0" cy="-4.2" r="1.1"/><circle cx="3.4" cy="-3.4" r="1.1"/></g></g></g>
@@ -514,6 +516,89 @@
       <path d="M11 -18 l7 2 M29 -12 l-6 0" stroke="#111" stroke-width="1.8" stroke-linecap="round"/>
       <circle cx="-8" cy="-4" r="5" fill="#c9b8a0" opacity=".6"/><circle cx="-18" cy="-9" r="3.5" fill="#c9b8a0" opacity=".5"/><circle cx="-26" cy="-3" r="2.5" fill="#c9b8a0" opacity=".45"/>
     </g>
+    <g class="en en-calcetin">
+      <path d="M-30 -10 C-34 -2 -20 4 -6 0 L18 -6 C26 -10 26 -20 20 -24 L14 -70 L-12 -70 L-8 -30 C-24 -30 -28 -18 -30 -10Z" fill="#f4f1ea" stroke="#9a948a" stroke-width="2"/>
+      <path d="M-11.5 -62 H14.5 M-11 -52 H15.5 M-10.5 -42 H16.5" stroke="#e84f6a" stroke-width="5"/>
+      <path d="M-30 -10 C-34 -2 -20 4 -14 2 C-16 -6 -22 -12 -30 -10Z" fill="#3d7dca"/>
+      <rect x="-15" y="-77" width="31" height="9" rx="3" fill="#3d7dca"/>
+      <ellipse cx="18" cy="-14" rx="3" ry="2" fill="#c9bfb0"/>
+      <circle cx="-3" cy="-30" r="4.4" fill="#fff" stroke="#333"/><circle cx="9" cy="-30" r="4.4" fill="#fff" stroke="#333"/><circle cx="-4.4" cy="-29" r="2.1" fill="#111"/><circle cx="7.6" cy="-29" r="2.1" fill="#111"/>
+      <path d="M-5 -19 q6 4 12 0" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M-40 -30 q-4 -6 0 -10 M-46 -22 q-4 -6 0 -10" stroke="#9aab5a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </g>
+    <g class="en en-lombriz">
+      <g fill="#f08a9a" stroke="#c45a6c" stroke-width="2"><circle cx="32" cy="-8" r="8"/><circle cx="20" cy="-10" r="9"/><circle cx="7" cy="-16" r="10"/><circle cx="-3" cy="-29" r="11"/><circle cx="-12" cy="-45" r="13"/></g>
+      <path d="M3 -24 q4 3 8 0 M14 -14 q3 3 6 0" stroke="#c45a6c" stroke-width="1.4" fill="none"/>
+      <circle cx="-20" cy="-48" r="4.6" fill="#fff"/><circle cx="-8" cy="-49" r="4.6" fill="#fff"/><circle cx="-21.4" cy="-47" r="2.3" fill="#111"/><circle cx="-9.4" cy="-48" r="2.3" fill="#111"/>
+      <path d="M-22 -38 q5 4 10 0" stroke="#7a2a3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <rect x="-21" y="-68" width="16" height="11" rx="2" fill="#2b2b2b"/><rect x="-25" y="-59" width="24" height="3.4" rx="1.7" fill="#2b2b2b"/><rect x="-21" y="-62" width="16" height="2.4" fill="#e84f6a"/>
+      <path d="M-40 -60 l-4 -4 M-42 -50 h-6 M30 -34 l5 -4" stroke="#f2c230" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g class="en en-despertador">
+      <path d="M-16 -8 l-8 8 M16 -8 l8 8" stroke="#555" stroke-width="4" stroke-linecap="round"/>
+      <path d="M0 -62 v-10 M-6 -74 h12" stroke="#555" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="-20" cy="-60" r="9" fill="#f2c230" stroke="#b88a12" stroke-width="2"/><circle cx="20" cy="-60" r="9" fill="#f2c230" stroke="#b88a12" stroke-width="2"/>
+      <circle cx="0" cy="-34" r="28" fill="#e84f6a" stroke="#a8344a" stroke-width="2"/>
+      <circle cx="0" cy="-34" r="21" fill="#fffaf0"/>
+      <path d="M0 -54v4M0 -18v4M-20 -34h4M16 -34h4" stroke="#bbb" stroke-width="2"/>
+      <circle cx="-9" cy="-39" r="3.4" fill="#111"/><circle cx="7" cy="-39" r="3.4" fill="#111"/>
+      <path d="M-15 -47 l8 3 M13 -47 l-8 3" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="-1" cy="-25" rx="6" ry="4.2" fill="#7a1d14"/>
+      <path d="M-36 -62 l-7 -4 M-38 -50 l-8 0 M36 -62 l7 -4 M38 -50 l8 0" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g class="en en-pinguino">
+      <path d="M-12 -2 l-12 2 h14z M10 -2 l-8 2 h14z" fill="#f2a23a"/>
+      <ellipse cx="0" cy="-34" rx="24" ry="32" fill="#2b2f3a"/>
+      <ellipse cx="-4" cy="-30" rx="16" ry="25" fill="#f4f1ea"/>
+      <path d="M18 -40 C30 -30 30 -18 24 -12" stroke="#2b2f3a" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <circle cx="-12" cy="-49" r="4" fill="#fff" stroke="#2b2f3a"/><circle cx="-1" cy="-50" r="4" fill="#fff" stroke="#2b2f3a"/><circle cx="-13" cy="-48" r="2" fill="#111"/><circle cx="-2" cy="-49" r="2" fill="#111"/>
+      <path d="M-11 -43 L-26 -40 L-11 -37Z" fill="#f2a23a"/>
+      <path d="M-20 -30 q20 8 40 0 v6 q-20 8 -40 0z" fill="#e84f6a"/><path d="M12 -26 l5 16 l6 -2 l-3 -15" fill="#e84f6a"/>
+      <path d="M-30 2 h50" stroke="#9fb2bf" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g class="en en-cactus">
+      <path d="M-22 0 h44 l-4 -16 h-36z" fill="#c4613b"/><rect x="-24" y="-20" width="48" height="6" rx="2" fill="#a8502f"/>
+      <path d="M-12 -46 h-10 a6 6 0 0 1 -6 -6 v-14" fill="none" stroke="#5fb24a" stroke-width="10" stroke-linecap="round"/>
+      <path d="M12 -38 h8 a6 6 0 0 0 6 -6 v-10" fill="none" stroke="#5fb24a" stroke-width="10" stroke-linecap="round"/>
+      <rect x="-12" y="-80" width="24" height="62" rx="12" fill="#5fb24a" stroke="#3a7a2a" stroke-width="2"/>
+      <path d="M-12 -70 l-5 -2 M-12 -40 l-5 0 M12 -64 l5 -2 M12 -28 l5 1 M-2 -80 v-5 M-28 -68 l-4 -3 M26 -56 l4 -3 M-33 -56 l-4 0" stroke="#f4f1ea" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="4" cy="-82" r="4.4" fill="#e84f6a"/><circle cx="4" cy="-82" r="1.6" fill="#f2c230"/>
+      <circle cx="-5" cy="-60" r="3.8" fill="#fff"/><circle cx="5" cy="-60" r="3.8" fill="#fff"/><circle cx="-6" cy="-59" r="1.9" fill="#111"/><circle cx="4" cy="-59" r="1.9" fill="#111"/>
+      <path d="M-10 -67 l6 2 M10 -67 l-6 2" stroke="#2c5e20" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M-5 -50 q5 3 9 0" stroke="#2c5e20" stroke-width="2" fill="none"/>
+    </g>
+    <g class="en en-paraguas">
+      <path d="M0 -40 V-10 a6 6 0 0 1 -12 0" fill="none" stroke="#6d4a35" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M-36 -40 C-34 -66 -16 -78 0 -78 C16 -78 34 -66 36 -40 C30 -46 24 -46 18 -40 C12 -46 6 -46 0 -40 C-6 -46 -12 -46 -18 -40 C-24 -46 -30 -46 -36 -40Z" fill="#9b6dd6" stroke="#6b44a6" stroke-width="2"/>
+      <path d="M0 -78 C-8 -66 -10 -54 -9 -43 M0 -78 C8 -66 10 -54 9 -43" stroke="#6b44a6" stroke-width="1.5" fill="none"/>
+      <path d="M0 -78 v-6" stroke="#6d4a35" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="-19" cy="-57" r="4" fill="#fff"/><circle cx="-7" cy="-60" r="4" fill="#fff"/><circle cx="-20.4" cy="-56" r="2" fill="#111"/><circle cx="-8.4" cy="-59" r="2" fill="#111"/>
+      <path d="M-20 -49 q5 3 10 0" stroke="#3a2a5a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M-44 -30 q-2.4 4 0 5 q2.4 -1 0 -5z M30 -24 q-2.4 4 0 5 q2.4 -1 0 -5z M-26 -18 q-2.4 4 0 5 q2.4 -1 0 -5z M14 -8 q-2.4 4 0 5 q2.4 -1 0 -5z" fill="#7cc7ef"/>
+    </g>
+    <g class="en en-buho">
+      <path d="M-8 -3 l-4 3 M-4 -3 v3 M6 -3 l4 3 M2 -3 v3" stroke="#f2a23a" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M-20 -52 L-18 -72 L-6 -58Z M20 -52 L18 -72 L6 -58Z" fill="#8a6a4a" stroke="#5c4330" stroke-width="2" stroke-linejoin="round"/>
+      <ellipse cx="0" cy="-32" rx="24" ry="30" fill="#8a6a4a" stroke="#5c4330" stroke-width="2"/>
+      <ellipse cx="0" cy="-20" rx="14" ry="15" fill="#d9c3a5"/><path d="M-8 -24 q2 2 4 0 M2 -18 q2 2 4 0 M-6 -12 q2 2 4 0" stroke="#a88a66" stroke-width="1.4" fill="none"/>
+      <path d="M22 -40 C30 -30 28 -14 20 -8" stroke="#6d5238" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <circle cx="-10" cy="-46" r="9" fill="#fff" stroke="#5c4330" stroke-width="1.5"/><circle cx="8" cy="-46" r="9" fill="#fff" stroke="#5c4330" stroke-width="1.5"/>
+      <circle cx="-12" cy="-45" r="4.2" fill="#111"/><circle cx="6" cy="-45" r="4.2" fill="#111"/><circle cx="-11" cy="-46.5" r="1.2" fill="#fff"/><circle cx="7" cy="-46.5" r="1.2" fill="#fff"/>
+      <path d="M-18 -36 q8 4 16 0 M0 -36 q8 4 16 0" stroke="#6b5a8a" stroke-width="2" fill="none"/>
+      <path d="M-4 -40 l2.4 6 l2.6 -6z" fill="#f2a23a"/>
+      <rect x="-36" y="-28" width="11" height="12" rx="2" fill="#f4f1ea" stroke="#999"/><path d="M-25 -24 q4 1 0 5" stroke="#999" stroke-width="1.4" fill="none"/><path d="M-31 -32 q2 -3 0 -6" stroke="#bbb" stroke-width="1.4" fill="none"/>
+    </g>
+    <g class="en en-yeti">
+      <ellipse cx="-14" cy="-3" rx="12" ry="5" fill="#cfe3ef"/><ellipse cx="16" cy="-3" rx="12" ry="5" fill="#cfe3ef"/>
+      <path d="M-30 -50 C-44 -40 -44 -24 -36 -16" stroke="#e6eef4" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <path d="M-30 -6 C-40 -40 -30 -84 0 -86 C30 -84 40 -40 30 -6Z" fill="#f4f8fb" stroke="#a9c3d6" stroke-width="2"/>
+      <path d="M30 -50 C42 -40 42 -26 36 -18" stroke="#e6eef4" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <path d="M-33 -36 l-6 4 l6 2 M33 -60 l6 4 l-6 2 M-10 -86 l2 -6 l4 5 l3 -6 l3 6" stroke="#a9c3d6" stroke-width="1.6" fill="none"/>
+      <ellipse cx="-6" cy="-60" rx="17" ry="14" fill="#9fc3dc"/>
+      <circle cx="-13" cy="-63" r="3.4" fill="#111"/><circle cx="1" cy="-63" r="3.4" fill="#111"/><circle cx="-12" cy="-64" r="1" fill="#fff"/><circle cx="2" cy="-64" r="1" fill="#fff"/>
+      <path d="M-14 -53 q8 6 16 0z" fill="#3a2a4a"/><path d="M-11 -52.4 l1.6 3 l1.2 -3 M-2 -52.4 l1.2 3 l1.6 -3" fill="#fff"/>
+      <g stroke="#bfe6ff" stroke-width="1.4" stroke-linecap="round"><path d="M-50 -78 v8 M-54 -74 h8 M42 -92 v6 M39 -89 h6"/></g>
+    </g>
     <g class="en en-dragon">
       <path d="M24 -14 C44 -10 50 -24 46 -36" fill="none" stroke="#3fa06a" stroke-width="7" stroke-linecap="round"/><path d="M42 -38 L54 -42 L48 -30Z" fill="#f2c230"/>
       <rect x="-16" y="-14" width="10" height="14" rx="4" fill="#358a5a"/><rect x="8" y="-14" width="10" height="14" rx="4" fill="#358a5a"/>
@@ -576,6 +661,11 @@
   <button class="primary" id="fShoot" type="button">¡Patear!</button>
   <div class="dives" id="fDives" role="group" aria-label="Hacia dónde tirarse"><button class="bt" id="fDL" type="button">← Izquierda</button><button class="bt" id="fDC" type="button">Al medio</button><button class="bt" id="fDR" type="button">Derecha →</button></div>
   <button class="bt ghost2" id="fQuit" type="button">Salir de la cancha</button>
+</div>
+<div id="trickBox" aria-live="polite">
+  <p id="tkT"></p>
+  <div class="tk" id="tkBtns" role="group" aria-label="Trucos"><button class="bt" type="button" data-k="echado">Échate</button><button class="bt" type="button" data-k="pata">La pata</button><button class="bt" type="button" data-k="giro">Giro</button><button class="bt" type="button" data-k="salto">Salto</button></div>
+  <button class="bt ghost2" id="tkQuit" type="button">Terminar</button>
 </div>
 <div id="goneBox"><button class="primary" id="rescue">Buscarlo (40 monedas)</button><button class="ghost" id="bye">Despedirse</button><div id="byeC"><p>Se irá para siempre de tu lista.</p><button class="primary danger" id="byeYes">Sí, despedirse</button></div></div>
 <div class="xpbar" id="xpBar"><div class="top"><span id="xpL">Nivel 1</span><b id="xpN">0 / 60 exp</b></div><div class="bar"><i id="xpI"></i></div><small id="xpH"></small></div>
@@ -697,6 +787,7 @@
  <div class="sheet">
   <h2 id="plH">Jugar</h2>
   <p id="plP">Elige un juego. Jugar sube el ánimo y cansa.</p>
+  <div class="ideas" id="plIdeas"></div>
   <ul class="list" id="playList"></ul>
   <button class="primary" data-close>Cerrar</button>
  </div>

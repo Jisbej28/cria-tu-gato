@@ -518,8 +518,8 @@ button.clock:hover{background:var(--bg)}
 .poo .stink path{animation:stink 1.4s ease-in-out infinite;opacity:0}
 @keyframes stink{0%{transform:translateY(4px);opacity:0}40%{opacity:.85}100%{transform:translateY(-9px);opacity:0}}
 .bird{transition:transform 2.4s linear}
-.bird path{animation:flap .25s ease-in-out infinite}
-@keyframes flap{50%{transform:scaleY(.4)}}
+.bird path{animation:bflap .25s ease-in-out infinite}
+@keyframes bflap{50%{transform:scaleY(.4)}}
 [data-int]{cursor:pointer}
 [data-int].wob{animation:wob .6s ease-in-out;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes wob{25%{rotate:-2.5deg}75%{rotate:2.5deg}}
@@ -562,3 +562,28 @@ button.clock:hover{background:var(--bg)}
 .list .mhead{display:block;padding-top:0}
 .list .mhead .note{margin:4px 0 2px}
 @media (prefers-reduced-motion:reduce){#cat.poop #bob,.poo .pooB,.poo .stink path,.bird path,[data-int].wob,.dream,#intro .side,#intro .vs,#inQ,#walkMap.on{animation:none}#intro.on{animation:none}.dream{opacity:1}#wmPet{transition:none}}
+/* ---- v9: rivales nuevos, juegos de perro, ideas ---- */
+#enemy[data-k=calcetin] .en-calcetin,#enemy[data-k=lombriz] .en-lombriz,#enemy[data-k=despertador] .en-despertador,#enemy[data-k=pinguino] .en-pinguino,#enemy[data-k=cactus] .en-cactus,#enemy[data-k=paraguas] .en-paraguas,#enemy[data-k=buho] .en-buho,#enemy[data-k=yeti] .en-yeti{display:inline}
+#enemy[data-k=paraguas] .eb{animation:enFloat 1.6s ease-in-out infinite}
+#enemy[data-k=lombriz] .eb{animation:enWiggle .9s ease-in-out infinite}
+#enemy[data-k=despertador] .eb{animation:enRing .16s linear infinite}
+#enemy[data-k=pinguino] .eb{animation:enSkate 1.8s ease-in-out infinite}
+@keyframes enWiggle{25%{transform:skewX(6deg)}75%{transform:skewX(-6deg)}}
+@keyframes enRing{25%{transform:rotate(2.5deg)}75%{transform:rotate(-2.5deg)}}
+@keyframes enSkate{50%{transform:translateX(-10px)}}
+.bub circle{animation:bubW 1.4s ease-in-out infinite}
+@keyframes bubW{50%{transform:scale(1.06,.95)}}
+#trickBox{display:none;padding:4px 16px 12px}
+#trickBox.on{display:block}
+#tkT{margin:2px 0 8px;font-weight:800;font-size:15px;min-height:2.6em}
+#tkBtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+#tkBtns .bt{min-height:52px;border-radius:14px;border:0;background:var(--acc);color:#fff;font:800 14px system-ui,sans-serif;cursor:pointer;transition:transform .15s,background .15s}
+#tkBtns .bt:disabled{opacity:.55;cursor:default}
+#tkBtns .bt.lit{background:#f2c230;color:#3a2a05;opacity:1;transform:scale(1.08)}
+#trickBox .ghost2{display:block;margin:0 auto}
+.ideas{display:none;margin:10px 0 4px;padding:10px 12px;border-radius:14px;background:var(--bg);border:1px dashed #f2c230}
+.ideas.on{display:block}
+.ideas b{font-size:14px}
+.ideas ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--ink)}
+.ideas li{margin:3px 0}
+@media (prefers-reduced-motion:reduce){#enemy[data-k=paraguas] .eb,#enemy[data-k=lombriz] .eb,#enemy[data-k=despertador] .eb,#enemy[data-k=pinguino] .eb,.bub circle{animation:none}}

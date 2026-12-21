@@ -17,9 +17,9 @@ Mascota virtual para el celular. Adopta hasta 4 gatos, ponles nombre, elige su p
   - Retratos: un cuadro con la cara de cada uno de tus gatos. Si lo tocas, maúlla.
 - **Gatos y perros:** al adoptar eliges especie. Perros: Golden, Manchester terrier toy, Cocker spaniel, Beagle, Quiltro café, Blanco peludito y Labrador negro. Ladran (grabaciones reales), mueven la cola y en vez de arenero tienen patio. Puedes tener hasta 4 mascotas, mezcladas.
 - **Juegos de gato:** pluma, pelota, puntero láser, ratón de juguete, hierba gatera y snack en la mano.
-- **Juegos de perro:** traer el palo, busca el hueso (3 rondas, con premio hasta 3 veces al día), salir de paseo (cada 3 horas), pelota y snack.
+- **Juegos de perro:** traer el palo, busca el hueso (3 rondas, con premio hasta 3 veces al día), salir de paseo (cada 3 horas), burbujas (tócalas y salta a reventarlas), tira y afloja (toca rápido para ganarle), trucos (repite la secuencia; 5 rondas dan 10 monedas), pelota y snack.
 - **Dedicatoria:** la primera vez aparece un mensaje para todos los peludos que nos enseñaron lo bueno de la vida. Se vuelve a abrir con el corazón de la escena.
-- **Arena de superpoderes:** batallas por turnos contra 18 criaturas originales: ovillo gigante, pepino sorpresa, rata robot, pato pirata, abeja zumbona, sapo saltarín, cuervo ladrón, aspiradora gruñona, cangrejo tenaza, tostadora loca, secador furioso, mapache bandido, perro del vecino, nube tormentosa, pulpo de tinta, gato fantasma, escoba voladora y dragoncito de peluche.
+- **Arena de superpoderes:** batallas por turnos contra 26 criaturas originales: ovillo gigante, pepino sorpresa, rata robot, pato pirata, abeja zumbona, sapo saltarín, calcetín perdido, lombriz bailarina, cuervo ladrón, aspiradora gruñona, cangrejo tenaza, tostadora loca, despertador furioso, pingüino patinador, secador furioso, mapache bandido, perro del vecino, nube tormentosa, pulpo de tinta, cactus pinchudo, paraguas travieso, gato fantasma, escoba voladora, búho trasnochado, dragoncito de peluche y el yeti peludo.
   - Cada rival sale con un nivel al azar cerca del tuyo, y a veces aparece un **jefe** más fuerte.
   - Casi la mitad de las veces el rival trae un **rasgo**: con furia (pega más), con armadura (aguanta más), turbo (esquiva), gigante o mini. Los rasgos dan premios extra.
   - Si gana el rival, tu mascota queda **herida**: no puede jugar hasta que la lleves al veterinario (30 monedas).
@@ -46,6 +46,7 @@ Mascota virtual para el celular. Adopta hasta 4 gatos, ponles nombre, elige su p
 - **Paseo con minimapa:** al salir de paseo ves un mapa del parque y por dónde va (árbol, banca, laguna, flores, juegos). A veces encuentra una moneda.
 - **Popó:** después de comer, a veces va al arenero (o al jardín, si es perro y lo tiene) y hace popó con su animación. Los gatos la tapan. Ensucia el arenero o el patio.
 - **Interactúa con la casa:** toca la ventana, la lámpara, la alfombra, el cuadro, la cama, el árbol, las flores, el refri, la torre, las pelotas, la reposera o la planta, y tu mascota va a jugar con eso. También lo hace sola.
+- **Ideas para hoy:** al abrir Jugar, el juego te propone cosas para hacer según cómo está tu mascota (pasear, aprender un ataque, completar el álbum, una misión pendiente...).
 - **Misiones del día:** 3 misiones al azar cada día (acariciar, jugar, ganar en la arena, limpiar, leer el diario...). +15 monedas cada una y +25 si haces las 3.
 - **Noticias del día:** el gato lee el diario. Cada día hay 10 noticias de economía y tecnología del mundo, con su imagen. Se actualizan a las 8:00 (hora de Chile). Al tocar una se abre el sitio del medio. La primera lectura del día da +10 de experiencia.
 - **Velocidad del tiempo:** toca el reloj para pasar de x1 a x10 y a x60. En Ajustes puedes volver a la hora real.

@@ -76,6 +76,7 @@ const ILL={
 };
 /* Versiones publicadas (cada una es un release en GitHub). La primera es la más nueva. */
 const RELEASES=[
+ {v:'9.0',d:'2026-12-20',t:'Más rivales y juegos de perro',n:['8 rivales nuevos: calcetín perdido, lombriz bailarina, despertador furioso, pingüino patinador, cactus pinchudo, paraguas travieso, búho trasnochado y el yeti peludo (26 en total).','Juegos nuevos para perros: Burbujas, Tira y afloja, y Trucos (repite la secuencia).','Ideas de qué hacer: el menú de juegos te propone actividades según cómo está tu mascota.']},
  {v:'8.0',d:'2026-12-20',t:'Siestas, ataques nuevos y paseos con mapa',n:['Botón Dormir / Despertar: manda a tu mascota a dormir cuando quieras, o despiértala de noche (se enoja un poco).','Ataques que se compran en la tienda: los gatos y los perros aprenden ataques distintos.','Cada rival entra con una presentación y una frase propia.','Paseo con minimapa del parque: ves si está en el árbol, la laguna, la banca o los juegos.','Ahora hace popó (con animación) y, si es gato, la tapa en el arenero.','Toca la ventana, la lámpara, la alfombra, la cama, el árbol, el refri y más: tu mascota va y juega con eso.','Extras: misiones del día con premio, y sueños mientras duerme.','Colchagua CD: la herradura de la insignia ahora mira hacia abajo.']},
  {v:'7.0',d:'2026-12-20',t:'Casas, arquero y más rivales',n:['Cada mascota tiene su propia casa: amplíala con monedas (jardín, dormitorio, cocina, sala de juegos y terraza) y elige la pintura.','Tu mascota recorre los ambientes sola y hace cosas distintas en cada uno.','Barra de experiencia: ves cuánto falta para el siguiente nivel.','8 rivales nuevos y rasgos al azar (con furia, con armadura, turbo, gigante o mini).','Si pierdes en la arena, tu mascota queda herida y hay que llevarla al veterinario.','Penales: elige patear o atajar, con carrera, redoble y animaciones.']},
  {v:'6.2',d:'2026-12-20',t:'Dorsales a elección',n:['Elige el número de la camiseta de cada mascota (0 a 99) en Ropa.','Colchagua CD: camiseta blanca con números azules e insignia con herradura.']},
@@ -125,7 +126,15 @@ const ENEMIES=[
  {id:'nube',n:'Nube tormentosa',lv:3,hp:58,atk:[7,11],m:['Rayo','Chaparrón']},
  {id:'pulpo',n:'Pulpo de tinta',lv:3,hp:64,atk:[7,11],m:['Chorro de tinta','Abrazo de ocho brazos']},
  {id:'escoba',n:'Escoba voladora',lv:4,hp:70,atk:[8,12],m:['Barrida','Polvareda']},
- {id:'dragon',n:'Dragoncito de peluche',lv:5,hp:88,atk:[9,13],m:['Llamarada','Coletazo']}
+ {id:'dragon',n:'Dragoncito de peluche',lv:5,hp:88,atk:[9,13],m:['Llamarada','Coletazo']},
+ {id:'calcetin',n:'Calcetín perdido',lv:1,hp:40,atk:[4,8],m:['Olor a pie','Latigazo de lana']},
+ {id:'lombriz',n:'Lombriz bailarina',lv:1,hp:42,atk:[4,9],m:['Baile hipnótico','Coletazo']},
+ {id:'despertador',n:'Despertador furioso',lv:2,hp:50,atk:[6,10],m:['¡RIIIING!','Campanazo']},
+ {id:'pinguino',n:'Pingüino patinador',lv:2,hp:54,atk:[6,10],m:['Deslizada','Bola de nieve']},
+ {id:'cactus',n:'Cactus pinchudo',lv:3,hp:62,atk:[7,11],m:['Espinas','Abrazo pinchudo']},
+ {id:'paraguas',n:'Paraguas travieso',lv:3,hp:56,atk:[7,11],m:['Chapuzón','Giro de varillas']},
+ {id:'buho',n:'Búho trasnochado',lv:4,hp:72,atk:[8,12],m:['Mirada fija','Ululato']},
+ {id:'yeti',n:'Yeti peludo',lv:6,hp:96,atk:[10,14],m:['Avalancha','Abrazo helado']}
 ];
 const ENEMY=Object.fromEntries(ENEMIES.map(e=>[e.id,e]));
 // frase de presentación de cada rival (la intro antes de pelear)
@@ -135,7 +144,10 @@ const ENEMY_Q={
  secador:'¡Te dejo los pelos de punta!',mapache:'Nadie me ha visto… hasta ahora.',perro:'¡Guau! Esta reja es mi territorio.',
  fantasma:'Uuuuh… ¿quién se comió mi atún?',abeja:'¡Bzzz! ¡Pica, pica, pica!',sapo:'¡Croac! Salto más alto que tú.',
  cangrejo:'Clic clac… ven si te atreves.',tostadora:'¡Pan caliente! ¡Cuidado que salto!',nube:'Se viene un chaparrón… sobre ti.',
- pulpo:'Ocho brazos, cero paciencia.',escoba:'¡Vengo a barrer contigo!',dragon:'Soy suavecito… ¡pero escupo fuego!'
+ pulpo:'Ocho brazos, cero paciencia.',escoba:'¡Vengo a barrer contigo!',dragon:'Soy suavecito… ¡pero escupo fuego!',
+ calcetin:'Me perdí en la lavadora… ¡y volví por venganza!',lombriz:'¡Uno, dos, cha-cha-chá!',despertador:'¡Son las 6 de la mañana! ¡ARRIBA!',
+ pinguino:'Patino, giro… ¡y te congelo!',cactus:'No me abraces. En serio.',paraguas:'¿Viene lluvia? No… ¡vengo yo!',
+ buho:'No he dormido en tres noches. Estoy de mal humor.',yeti:'Vengo de la cordillera. Hace frío… ¡para ti!'
 };
 /* Ataques que se compran en la tienda (además de los superpoderes por nivel). sp: 'c' gatos, 'd' perros. */
 const MOVES=[
@@ -216,6 +228,9 @@ const GLYPH={
  palo:'<path d="M3 18L20 6"/><path d="M11 12.5l-1-4M15 9.6l3 1"/>',
  hueso:'<path d="M7 9.5a2.2 2.2 0 1 1 1.6-3.6L16 13.4a2.2 2.2 0 1 1 1.2 3.5 2.2 2.2 0 1 1-3.6 1.6L6.2 11a2.2 2.2 0 0 1 .8-1.5z"/>',
  paseo:'<circle cx="7" cy="5" r="2"/><path d="M7 7v6l-2 7M7 13l3 7M7 9l4 2"/><path d="M11 11c3 0 5 2 6 5"/><ellipse cx="18.5" cy="17.5" rx="3" ry="2"/><path d="M20.5 15.8l.8-2"/>',
+ burbujas:'<circle cx="9" cy="14" r="5"/><circle cx="17" cy="7" r="3.5"/><circle cx="17" cy="17" r="2"/><path d="M7 12a2 2 0 0 1 2-2"/>',
+ tira:'<path d="M2 14c4-3 6 3 10 0s6 3 10 0"/><rect x="9.5" y="10" width="5" height="8" rx="1"/>',
+ trucos:'<path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.6L12 15.6 7.1 18.3l.9-5.6-4-3.9 5.6-.8z"/>',
  living:'<path d="M4 12v6h16v-6"/><path d="M6 12V8h12v4"/><path d="M4 18v2M20 18v2"/>',
  jardin:'<circle cx="12" cy="8" r="3"/><path d="M12 11v10M12 17c-3 0-5-2-5-4 3 0 5 2 5 4zM12 15c3 0 5-2 5-4-3 0-5 2-5 4z"/>',
  cocina:'<path d="M5 10h14v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M3 10h18M9 7c0-1 1-2 3-2s3 1 3 2"/>',
@@ -846,6 +861,7 @@ function canAct(){
   if(battle){msg(C.name+' está en plena batalla.');return false}
   if(fut){msg(C.name+' está pateando penales.');return false}
   if(hueso){msg(C.name+' está buscando el hueso.');return false}
+  if(tricks){msg(C.name+' está haciendo trucos.');return false}
   if(B==='walk'){msg(C.name+' está de paseo. Ya vuelve.');return false}
   return true;
 }
@@ -1251,6 +1267,9 @@ const GAMES=[
   {id:'palo',t:'Traer el palo',d:'Toca el suelo para lanzar el palo y mira cómo te lo trae. 20 segundos.',need:null,sp:'d'},
   {id:'hueso',t:'Busca el hueso',d:'3 rondas: toca el montículo donde crees que está enterrado. Su nariz a veces te da una pista.',need:null,sp:'d'},
   {id:'paseo',t:'Salir de paseo',d:'Una vuelta por el parque: mucho ánimo, pero cansa. Cada '+WALK_H+' horas.',need:null,sp:'d'},
+  {id:'burbujas',t:'Burbujas',d:'Salen burbujas: tócalas y tu perro salta a reventarlas antes de que se vayan. 20 segundos.',need:null,sp:'d'},
+  {id:'tira',t:'Tira y afloja',d:'Tu perro agarra la cuerda: toca la escena lo más rápido que puedas para ganarle. 10 segundos.',need:null,sp:'d'},
+  {id:'trucos',t:'Trucos',d:'Tu perro hace una serie de trucos y tú la repites con los botones. Cada ronda es más larga.',need:null,sp:'d'},
   {id:'pluma',t:'Pluma',d:'Agita la pluma y mira cómo la caza.',need:null,sp:'c'},
   {id:'pelota',t:'Pelota con cascabel',d:'Toca el suelo para lanzarla. 20 segundos.',need:'pelota'},
   {id:'laser',t:'Puntero láser',d:'Toca o arrastra en el suelo para mover el punto. 20 segundos.',need:'laser',sp:'c'},
@@ -1265,6 +1284,7 @@ function canPlay(g){
   if(battle) return C.name+' está en plena batalla.';
   if(fut) return C.name+' está pateando penales.';
   if(hueso) return C.name+' está buscando el hueso.';
+  if(tricks) return C.name+' está haciendo trucos.';
   if(B==='walk') return C.name+' está de paseo.';
   if(B==='roomgo') return C.name+' se está cambiando de pieza.';
   if(asleepNow()) return C.name+(C.nap?' toma una siesta.':' duerme. Es de noche.');
@@ -1296,7 +1316,8 @@ function startGame(id){
   }
   if(id==='paseo'){startWalk();return}
   if(id==='hueso'){startHueso();return}
-  game={id,score:0,end:t+(id==='pluma'?7000:20000),last:0,arrive:0,idleAt:t,ivl:0};
+  if(id==='trucos'){startTricks();return}
+  game={id,score:0,end:t+(id==='pluma'?7000:id==='tira'?10000:20000),last:0,arrive:0,idleAt:t,ivl:0};
   B='game';
   catX=SITX;place();
   if(id==='palo'){$('ball').classList.add('stick');setBall(SITX+80,true);msg('Toca el suelo para lanzar el palo.')}
@@ -1307,6 +1328,8 @@ function startGame(id){
   if(id==='pelota'){setBall(SITX+80,true);msg('Toca el suelo para lanzar la pelota.')}
   if(id==='laser'){setDot(SITX+90,268);$('dot').classList.add('on');msg('Toca o arrastra sobre el suelo para mover el punto rojo.')}
   if(id==='raton'){setMouse(330);$('mouse').classList.add('on');game.next=t+800;msg(C.name+' vio un ratón…')}
+  if(id==='burbujas'){game.bub=[];game.next=t+400;game.lost=0;$('bubbles').textContent='';$('bubbles').classList.add('on');msg('¡Burbujas! Tócalas para que '+C.name+' salte a reventarlas.')}
+  if(id==='tira'){game.pull=50;game.taps=0;catX=SITX-40;place();pose('stalk');$('rope').classList.add('on');drawRope();SND.bark('corto');say('¡Grrr!',1000);msg('¡Tira y afloja! Toca la escena muy rápido para ganarle a '+C.name+'.')}
   game.ivl=setInterval(gameTick,120);
   $('stage').classList.add('playing');
 }
@@ -1385,7 +1408,120 @@ function gameTick(){
     }
     msg('Ratón: lo atrapó '+game.score+' '+(game.score===1?'vez':'veces')+' · quedan '+Math.ceil((game.end-t)/1000)+' s',400);
   }
+  if(game.id==='burbujas') bubTick(t);
+  if(game.id==='tira'){
+    // el perro tira con fuerza; de vez en cuando da un tirón
+    game.pull-=1.05+(Math.random()<.06?rnd(3,6):0)+levelOf(C)*.04;
+    if(game.pull<=0||game.pull>=100){game.score=game.pull>=100?1:0;game.end=0}
+    game.pull=Math.max(0,Math.min(100,game.pull));
+    catX=SITX-40+(game.pull-50)*.5;place();drawRope();
+    const n=Math.round(game.pull/10);
+    msg('Tira y afloja: Tú '+'▮'.repeat(n)+'▯'.repeat(10-n)+' '+C.name+' · quedan '+Math.max(0,Math.ceil((game.end-t)/1000))+' s',400);
+    if(t>game.end) game.score=game.pull>=50?1:0;
+  }
   if(t>game.end) endGame();
+}
+/* --- perros: burbujas --- */
+function bubTick(t){
+  const g=game;
+  if(t>g.next&&t<g.end-1500){
+    g.next=t+rnd(650,1100);
+    const x=rnd(40,360),el=svgEl('g',{class:'bub'},$('bubbles')),r=rnd(9,15);
+    svgEl('circle',{r,fill:'#bfe6ff','fill-opacity':.35,stroke:'#7cc7ef','stroke-width':1.6},el);
+    svgEl('path',{d:'M'+(-r*.5)+' '+(-r*.2)+' a'+(r*.55)+' '+(r*.55)+' 0 0 1 '+(r*.45)+' '+(-r*.4),stroke:'#fff','stroke-width':1.6,fill:'none','stroke-linecap':'round'},el);
+    const b={el,x,y:262,vy:rnd(26,40),r,dx:rnd(-8,8)};el.style.transform='translate('+x+'px,262px)';g.bub.push(b);
+  }
+  for(const b of g.bub.slice()){
+    if(b.hit) continue;
+    b.y-=b.vy*.12;b.x=Math.max(20,Math.min(380,b.x+b.dx*.12));
+    b.el.style.transform='translate('+b.x.toFixed(1)+'px,'+b.y.toFixed(1)+'px)';
+    if(b.y<24){g.lost++;b.el.remove();g.bub.splice(g.bub.indexOf(b),1)}
+  }
+  msg('Burbujas: '+g.score+' reventadas · quedan '+Math.max(0,Math.ceil((g.end-t)/1000))+' s',400);
+}
+function bubTap(q){
+  const g=game;let best=null,bd=34;
+  for(const b of g.bub){if(b.hit)continue;const d=Math.hypot(q.x-b.x,q.y-b.y);if(d<bd){bd=d;best=b}}
+  if(!best) return;
+  best.hit=true;chaseTo(best.x);
+  const wait=Math.max(150,Math.min(620,Math.abs(catX-best.x)*3));
+  setTimeout(()=>{
+    if(game!==g) return;
+    cat.classList.remove('walk');pose('pounce');SND.pop();sparks(best.x,best.y,'#bfe6ff');sparks(best.x,best.y,'#ffffff');
+    best.el.remove();g.bub.splice(g.bub.indexOf(best),1);g.score++;
+    if(g.score%3===0) SND.bark('corto',1.15);
+    setTimeout(()=>{if(game===g)pose('')},450);
+  },wait);
+}
+/* --- perros: tira y afloja --- */
+function drawRope(){
+  const x0=catX-2,y0=CATY-74,x1=420,y1=CATY-96,mx=(x0+x1)/2,my=(y0+y1)/2+10+Math.random()*2;
+  const d='M'+x0+' '+y0+' Q'+mx+' '+my+' '+x1+' '+y1;
+  $('ropeP').setAttribute('d',d);$('ropeL').setAttribute('d',d);
+  $('ropeK').setAttribute('transform','translate('+(mx).toFixed(1)+','+(my-4).toFixed(1)+')');
+}
+function tiraTap(){
+  game.pull=Math.min(100,game.pull+4.6);game.taps++;
+  if(game.taps%4===0){SND.thump();sparks(catX+20,CATY-70,'#e3cfa8')}
+}
+/* --- perros: trucos (repite la secuencia) --- */
+let tricks=null;
+const TRICKS={echado:{n:'¡Échate!',p:'stalk'},pata:{n:'¡La pata!',p:'bat'},giro:{n:'¡Giro!',p:'roll'},salto:{n:'¡Salto!',p:'pounce'}};
+const TRICK_ROUNDS=5;
+function startTricks(){
+  tricks={seq:[],i:0,round:0,busy:true,tm:[]};
+  B='tricks';catX=SITX;place();pose('');
+  $('trickBox').classList.add('on');$('stage').classList.add('playing');
+  trickRound();render();
+  try{$('trickBox').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}
+}
+function tkT(fn,ms){const k=tricks;k.tm.push(setTimeout(()=>{if(tricks===k)fn()},ms))}
+function doTrick(k,lit){
+  const T=TRICKS[k];pose(T.p);floatText(T.n,catX,CATY-150,'#ffffff','#6d4a35',15);
+  if(k==='salto')SND.thump();else if(k==='giro')SND.whoosh();else if(k==='pata')SND.pop();else SND.pant(.6);
+  const btn=document.querySelector('#tkBtns [data-k="'+k+'"]');
+  if(btn&&lit){btn.classList.add('lit');setTimeout(()=>btn.classList.remove('lit'),600)}
+  setTimeout(()=>{if(cat.classList.contains(T.p))pose('')},650);
+}
+function trickRound(){
+  const k=tricks;k.busy=true;k.i=0;
+  const ks=Object.keys(TRICKS);
+  while(k.seq.length<k.round+2) k.seq.push(ks[Math.floor(Math.random()*ks.length)]);
+  renderTricks('Ronda '+(k.round+1)+' de '+TRICK_ROUNDS+': mira bien lo que hace '+C.name+'…');
+  k.seq.forEach((t,i)=>tkT(()=>doTrick(t,true),700+i*950));
+  tkT(()=>{k.busy=false;renderTricks('¡Tu turno! Repite los '+k.seq.length+' trucos en el mismo orden.')},700+k.seq.length*950);
+}
+function renderTricks(t){
+  if(!tricks) return;
+  if(t) $('tkT').textContent=t;
+  document.querySelectorAll('#tkBtns button').forEach(b=>{b.disabled=tricks.busy});
+  $('tkQuit').disabled=false;
+}
+function trickPress(k){
+  const g=tricks;if(!g||g.busy||!has(TRICKS,k)) return;
+  ac();doTrick(k,false);
+  if(k!==g.seq[g.i]){
+    g.busy=true;renderTricks('¡Ups! Era «'+TRICKS[g.seq[g.i]].n.replace(/[¡!]/g,'')+'». Lograste '+g.round+' '+(g.round===1?'ronda':'rondas')+'.');
+    SND.whine();tkT(()=>endTricks(false),1500);return;
+  }
+  g.i++;
+  if(g.i>=g.seq.length){
+    g.round++;g.busy=true;hearts(2);SND.trill();
+    if(g.round>=TRICK_ROUNDS){renderTricks('¡Perfecto! '+C.name+' es un genio de los trucos.');tkT(()=>endTricks(false),1400);return}
+    renderTricks('¡Muy bien! Viene una más larga…');tkT(trickRound,1300);
+  } else renderTricks('Bien: '+g.i+' de '+g.seq.length+'.');
+}
+function endTricks(silent){
+  if(!tricks) return;
+  const g=tricks;tricks=null;g.tm.forEach(clearTimeout);
+  $('trickBox').classList.remove('on');$('stage').classList.remove('playing');pose('');B='idle';
+  if(silent||!C) return;
+  const xp=2+g.round*2,gain=6+g.round*4;
+  C.xp+=xp;C.mood=clamp(C.mood+gain);C.energy=clamp(C.energy-6);C.food=clamp(C.food-2);
+  if(g.round>=TRICK_ROUNDS){G.coins+=10;bumpCoins();SND.coin()}
+  note(C.name+' hizo trucos: '+g.round+' de '+TRICK_ROUNDS+' rondas');
+  msg((g.round>=TRICK_ROUNDS?'¡5 de 5 rondas! +10 monedas. ':'Rondas logradas: '+g.round+'. ')+'Ánimo +'+gain+' y +'+xp+' de experiencia.',6000);
+  hearts(3);mission('play');save();render();
 }
 function runMouse(){
   if(!game) return;
@@ -1396,15 +1532,19 @@ function runMouse(){
 function endGame(silent){
   if(!game) return;
   const g=game;game=null;clearInterval(g.ivl);$('stage').classList.remove('playing');
-  ['toy','ball','dot','mouse'].forEach(i=>$(i).classList.remove('on'));$('ball').classList.remove('stick');
+  ['toy','ball','dot','mouse','bubbles','rope'].forEach(i=>$(i).classList.remove('on'));$('ball').classList.remove('stick');$('bubbles').textContent='';
   cat.classList.remove('run','walk');pose('');B='idle';
   if(silent||!C) return;
+  if(g.id==='tira'){
+    if(g.score){say('¡Ganaste tú!',1400);SND.cheer()}else{SND.bark('corto');say('¡Gané yo! ¡Wuf!',1400)}
+    g.score=g.score?6:3;
+  }
   const gain=Math.min(30,8+g.score*3);
   C.mood=clamp(C.mood+gain);C.energy=clamp(C.energy-10);C.food=clamp(C.food-4);C.water=clamp(C.water-4);
   const xp=2+Math.min(4,g.score);C.xp+=xp;
   hearts(3);SND.trill();
-  const names={pluma:'la pluma',pelota:'la pelota',laser:'el láser',raton:'el ratón',palo:'el palo'};
-  note('Jugaste con '+C.name+' con '+names[g.id]+(g.id==='pluma'?'':' ('+g.score+')'));
+  const names={pluma:'la pluma',pelota:'la pelota',laser:'el láser',raton:'el ratón',palo:'el palo',burbujas:'burbujas',tira:'la cuerda'};
+  note(g.id==='tira'?'Tira y afloja con '+C.name+': '+(g.score>3?'ganaste tú':'ganó '+C.name):'Jugaste con '+C.name+' con '+names[g.id]+(g.id==='pluma'?'':' ('+g.score+')'));
   msg('¡Buen juego! Ánimo +'+gain+' y +'+xp+' de experiencia.');mission('play');
   moveTo(SITX,()=>{B='idle'});save();render();
 }
@@ -1564,6 +1704,8 @@ function sceneDown(e){
     if(game.id==='pelota'){e.preventDefault();setBall(Math.max(20,Math.min(380,q.x)));SND.bell(2,.05);return}
     if(game.id==='palo'){e.preventDefault();if(game.thrown)return;game.thrown=true;setBall(Math.max(20,Math.min(380,q.x)));SND.whoosh();return}
     if(game.id==='raton'&&Math.abs(q.x-game.mx)<30&&q.y>240){runMouse();return}
+    if(game.id==='burbujas'){e.preventDefault();bubTap(q);return}
+    if(game.id==='tira'){e.preventDefault();tiraTap();return}
     return;
   }
   if(e.target.closest&&e.target.closest('#cat')){e.preventDefault();pet()}
@@ -2328,6 +2470,7 @@ function liveCat(t,dt){
   if(fut){if(asleep)endFutbol(true);return}
   if(B==='walk') return;
   if(hueso){if(asleep)endHueso(true);else return}
+  if(tricks){if(asleep)endTricks(true);else return}
   if(B==='roomgo') return;
   if(B==='busy'&&t>busyUntil+3000){pose('');B='idle';if(catY!==CATY){catY=CATY;place()}}
   if(asleep&&B!=='sleep'&&B!=='going'){
@@ -2407,6 +2550,7 @@ function renderStatus(){
   else if(C.water<30&&C.bowlW<2) m='Tiene sed y no queda agua.';
   else if(C.litter>70) m=(isDog(C)?'El patio está sucio: ':'El arenero está sucio: ')+C.name+' no está contento.';
   else if(C.mood<30) m=C.name+' se siente solo. Acarícialo o juega con él.';
+  else if(tricks) m=C.name+' está haciendo trucos: mira la secuencia y repítela con los botones.';
   else if(cat.classList.contains('poop')) m=C.name+' está haciendo popó… dale un poco de privacidad.';
   else if(B==='walk'&&$('walkMap').classList.contains('on')) m='De paseo: mira en el mapa por dónde va '+C.name+'.';
   else if(cat.classList.contains('groom')) m=C.name+' se está lamiendo la pata.';
@@ -2556,7 +2700,7 @@ function bumpCoins(){const c=$('coins');c.classList.remove('bump');void c.offset
 function showActive(){
   if(battle){battle=null;clearBattleUI();$('enemy').classList.remove('on','ko','hit','lunge')}
   if(fut){clearFut();$('enemy').classList.remove('on')}
-  endHueso(true);
+  endHueso(true);endTricks(true);
   C=G?G.cats.find(c=>c.id===G.active)||null:null;
   endGame(true);endVisit(true);clearTimeout(mt);clearTimeout(roomT);pets=[];
   $('stage').classList.remove('fade');catY=CATY;pooAt=0;nextDream=0;
@@ -2714,10 +2858,33 @@ function buy(x){
   if(x.team) SND.goal();else SND.buy();
   note('Compraste: '+x.t);save();render();renderShop();bumpCoins();
 }
+// propuestas de qué hacer según cómo está la mascota
+function ideas(){
+  if(!C||C.gone) return [];
+  const dog=isDog(C),out=[],lv=levelOf(C),k=dayKey(now());
+  if(C.mood<50) out.push('Está aburrido: '+(dog?'una tanda de Burbujas':'el puntero láser o la pluma')+' le sube el ánimo.');
+  if(dog&&walkLeft(C)===0&&C.energy>30) out.push('Hace rato que no sale: llévalo de paseo y mira el mapa.');
+  if(dog&&C.energy>70) out.push('Tiene energía de sobra: ¡gánale en Tira y afloja!');
+  if(dog&&lv>=2) out.push('Prueba Trucos: si llegas a 5 rondas ganas 10 monedas.');
+  if(!dog&&!G.own.rascador) out.push('Un rascador en la tienda lo pone feliz (y salva tus muebles).');
+  const mv=MOVES.find(m=>moveFits(m,C)&&lv>=m.lv&&!C.moves.includes(m.id));
+  if(mv) out.push('Ya puede aprender '+mv.t+' en la tienda (pestaña Ataques).');
+  const seen=ENEMIES.filter(e=>G.dex[e.id]).length;
+  if(C.energy>=20&&!C.sick&&seen<ENEMIES.length) out.push('Faltan '+(ENEMIES.length-seen)+' rivales en tu álbum: el primer triunfo contra cada uno da 20 monedas.');
+  const M=ensureMis(),left=M?M.l.filter(x=>x.n<MIS[x.k].n):[];
+  if(left.length) out.push('Misión pendiente: '+MIS[left[0].k].t.toLowerCase()+'.');
+  if(C.house.rooms.length<ROOMS.length) out.push('Amplía su casa: cada ambiente nuevo trae cosas para hacer.');
+  if(G.nDay!==k) out.push('Todavía no lee el diario de hoy: +10 de experiencia.');
+  return out;
+}
 function renderPlay(){
   const ul=$('playList');ul.textContent='';
   const why=C?canPlay('x'):'';
   $('plP').textContent=why||'Elige un juego. Jugar sube el ánimo y cansa.';
+  const box=$('plIdeas');box.textContent='';
+  const id=why?[]:ideas().slice(0,3);box.classList.toggle('on',id.length>0);
+  if(id.length){const h=document.createElement('b');h.textContent='Ideas para hoy';box.appendChild(h);
+    const l=document.createElement('ul');for(const t of id){const li=document.createElement('li');li.textContent=t;l.appendChild(li)}box.appendChild(l)}
   for(const g of GAMES){
     if(!gameFits(g)) continue;
     const ok=!g.need||(g.need==='snack'?G.snacks>0:G.own[g.need]);
@@ -2946,6 +3113,8 @@ $('relAll').href=REL_URL;
 for(const k of['all','eco','tec']) $('nt-'+k).onclick=()=>{newsTab=k;renderNews()};
 $('fShoot').onclick=futShoot;
 for(const z of['L','C','R']) $('fD'+z).onclick=()=>futDive(z);
+document.querySelectorAll('#tkBtns button').forEach(b=>{b.onclick=()=>trickPress(b.getAttribute('data-k'))});
+$('tkQuit').onclick=()=>{if(tricks)endTricks(false)};
 $('fQuit').onclick=()=>{if(fut&&!fut.busy)endFutbol(true)};
 $('bFlee').onclick=()=>{if(battle&&!battle.busy)endBattle(false,true)};
 $('fAdd').onclick=()=>useCode($('fIn').value);
