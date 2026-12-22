@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },
-  "scripts": { "test": "node --test servidor/" },
+  "scripts": { "test": "node --test servidor/api.test.mjs" },
   "dependencies": { "jose": "^6.0.0", "pg": "^8.13.0" }
 }
