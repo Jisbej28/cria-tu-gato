@@ -26,6 +26,7 @@ Mascota virtual para el celular. Adopta hasta 4 gatos, ponles nombre, elige su p
   - Premios: experiencia, monedas (hasta 5 veces al día), y a veces snacks, galletas, ropa o juguetes. Los jefes siempre sueltan algo.
   - Álbum: el primer triunfo contra cada rival da +20 monedas.
   - Poderes: zarpazo, bola de pelos, rayo láser de ojos, ronroneo sanador, maullido sónico y súper salto meteoro. Se aprenden al subir de nivel (hasta el 10).
+- **Modo aventura:** 100 niveles de pelea en 10 mundos con una historia, El Sol de Lana. Cada 10 niveles hay un jefe con dibujo y ataque especial propios. Cada jefe vencido devuelve un hilo que hace más fuerte a tu mascota en la aventura. Hasta 3 estrellas por nivel; las monedas se ganan solo la primera vez. Si pierde, no queda herida.
 - **Barra de experiencia:** bajo la escena se ve el nivel y cuánta experiencia falta para el siguiente (60 por nivel). Se gana en la arena, los penales, los juegos y leyendo el diario.
 - **Tanda de penales:** 5 penales y tú eliges el papel.
   - **Patear:** una mira se mueve por el arco; al patear tu mascota toma distancia, corre con redoble de tambor y patea. Con 3 goles o más ganas.

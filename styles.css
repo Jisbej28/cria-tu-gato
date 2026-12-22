@@ -845,3 +845,24 @@ header{padding-top:8px;gap:8px;flex-wrap:wrap}h1{font-size:22px}
 .gwait[hidden],#gAlt[hidden],#gP[hidden]{display:none}
 #lgH:focus{outline:none}
 #mLogin .note{margin-top:10px}#gMsg3:empty{display:none}
+/* ---- v16: modo aventura ---- */
+#advBg{display:none}#stage.adv #advBg{display:inline}
+#stage.adv #advBg~*:not(#cat):not(#enemy):not(#fx){display:none}
+#enemy[data-k=jefe1] .en-jefe1,#enemy[data-k=jefe2] .en-jefe2,#enemy[data-k=jefe3] .en-jefe3,#enemy[data-k=jefe4] .en-jefe4,#enemy[data-k=jefe5] .en-jefe5,#enemy[data-k=jefe6] .en-jefe6,#enemy[data-k=jefe7] .en-jefe7,#enemy[data-k=jefe8] .en-jefe8,#enemy[data-k=jefe9] .en-jefe9,#enemy[data-k=jefe10] .en-jefe10{display:inline}
+#enemy[data-k=jefe3] .eb,#enemy[data-k=jefe6] .eb,#enemy[data-k=jefe9] .eb{animation:enFloat 2s ease-in-out infinite}
+#enemy.on.carga .en{filter:drop-shadow(0 0 7px #ff3b3b) brightness(1.2)}
+#cat[data-head=coronasol] .w-coronasol,.visitor[data-head=coronasol] .w-coronasol{display:inline}
+#aAdv{border-color:var(--acc)}#aAdv span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}#aAdv small{font-weight:600;font-size:12px;color:var(--mute)}
+#avTh{display:flex;gap:6px;margin:12px 0}#avTh i{flex:1;height:8px;border-radius:9px;background:var(--track)}#avTh i.on{background:var(--h);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.avn{display:flex;align-items:center;gap:8px}.avn b{flex:1;text-align:center;font-size:17px}.avn .icon{font-size:24px;line-height:1}.avn .icon:disabled{opacity:.3}
+.avs{margin:8px 0 12px;color:var(--mute)}.avs summary{cursor:pointer;font-weight:700;min-height:32px;padding:4px 0}.avs p{line-height:1.5}
+#avG{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#avG button{min-height:58px;padding:4px 2px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#avG b{font:800 18px system-ui,"Segoe UI",Roboto,sans-serif}#avG small{font-size:11px;font-weight:800;min-height:14px;color:light-dark(#a86400,#f2c230)}
+#avG button.now{border:2px solid var(--acc)}#avG button.jefe{background:light-dark(#fbe3d6,#4a2418)}#avG button:disabled{opacity:.45;cursor:default}
+#avG button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:1px}
+.sheet p.avd{margin-top:14px;color:var(--ink);font-weight:700;line-height:1.4}#avWhy:empty{display:none}#mAdv .note{margin-top:6px}
+#asH:focus{outline:none}#mAdvS #asT{margin-top:10px;color:var(--ink);line-height:1.55;font-size:17px}#mAdvS #asX{margin-top:12px}
+.sheet p#asSt{font-size:26px;letter-spacing:4px;color:light-dark(#a86400,#f2c230);line-height:1}#asSt:empty,#asX:empty{display:none}
+.primary:disabled{opacity:.5;cursor:default}
+@media (prefers-reduced-motion:reduce){#enemy[data-k=jefe3] .eb,#enemy[data-k=jefe6] .eb,#enemy[data-k=jefe9] .eb{animation:none}}

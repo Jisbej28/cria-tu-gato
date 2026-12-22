@@ -59,6 +59,7 @@ const SHOP=[
  {id:'mono',t:'Corbatín',p:50,k:'neck',d:'Para ocasiones elegantes.'},
  {id:'gorro',t:'Gorro de lana',p:60,k:'head',d:'Abrigado para el invierno.'},
  {id:'lentes',t:'Lentes de sol',p:70,k:'eyes',d:'Muy a la moda.'},
+ {id:'coronasol',t:'Corona del Sol de Lana',p:0,k:'head',adv:1,d:'Premio por salvar al mundo en la aventura.'},
  {id:'corona',t:'Corona',p:120,k:'head',d:'Para el rey o la reina de la casa.'},
  {id:'bufanda',t:'Bufanda',p:50,k:'neck',d:'Abriga: con lluvia o nieve no le baja tanto el ánimo.'},
  {id:'jockey',t:'Jockey',p:55,k:'head',d:'Gorra con visera para las salidas.'}
@@ -90,6 +91,7 @@ const ILL={
 };
 /* Versiones publicadas (cada una es un release en GitHub). La primera es la más nueva. */
 const RELEASES=[
+ {v:'16.0',d:'2026-12-22',t:'Modo aventura: El Sol de Lana',n:['100 niveles de pelea en 10 mundos, con una historia: Grisón, el Emperador Gris, deshizo el Sol de Lana y el mundo pierde el color. Tu mascota tiene que recuperar sus diez hilos.','Cada 10 niveles hay un jefe final con su propio dibujo y un ataque especial que avisa un turno antes.','Cada hilo que recuperas te hace más fuerte en la aventura. Gana hasta 3 estrellas por nivel y repítelos cuando quieras.','Si pierdes en la aventura, tu mascota no queda herida.']},
  {v:'15.1',d:'2026-12-22',t:'Entrar con Google, más fácil',n:['Al abrir el juego aparece un menú para iniciar sesión con Google. También puedes jugar sin cuenta.','Si aún no has entrado, un aviso en la pantalla principal te lleva directo al botón de Google. Puedes ocultarlo.','Si el botón de Google no carga, el juego te avisa y te deja reintentar.']},
  {v:'15.0',d:'2026-12-22',t:'Tu partida en tu cuenta',n:['Entra con Google desde Ajustes para guardar tu partida y seguirla en otro teléfono o computador. Es opcional y funciona en gatoworld.netlify.app.','Si tienes dos partidas distintas, el juego te pregunta cuál seguir. Nunca reemplaza una sin avisar.','No guardamos tu correo ni tu nombre, y puedes borrar la partida de tu cuenta cuando quieras.']},
  {v:'14.0',d:'2026-12-22',t:'Huerto, disfraces, retos y pantalla completa',n:['Se adapta a tu pantalla: celular vertical y horizontal (iPhone y Android), tablet y computador, donde la escena ocupa toda la altura. Hay un botón de pantalla completa donde el navegador lo permite.','Huerto en el jardín: planta hierba gatera, zanahorias, frutillas y girasoles, riégalos (la lluvia también riega) y cosecha. La cosecha se la das a tu mascota.','Disfraces de temporada: flotador en verano, reno en diciembre, hongo en otoño, oso polar en invierno, abeja en primavera, chupalla y manta para el 18 y calabaza para Halloween. Se compran solo en su temporada y después los usa cuando quieras.','Retos entre amigos: crea un código de reto con el nivel y los ataques de tu mascota. Tu amigo lo pega en Amigos y pelea contra ella en su teléfono. Es amistoso: nadie queda herido.','Tres misiones nuevas: regar, cosechar y pelear un reto.']},
@@ -275,6 +277,7 @@ const GLYPH={
  mono:'<path d="M12 12L4 7v10zM12 12l8-5v10z"/><circle cx="12" cy="12" r="1.6"/>',
  gorro:'<path d="M5 16c0-6 3-9 7-9s7 3 7 9z"/><path d="M4 16h16v3H4z"/><circle cx="12" cy="5" r="2"/>',
  lentes:'<rect x="3" y="9" width="7" height="6" rx="2.5"/><rect x="14" y="9" width="7" height="6" rx="2.5"/><path d="M10 11h4"/>',
+ coronasol:'<circle cx="12" cy="13" r="5"/><path d="M12 5V2M5 8L3 6M19 8l2-2M4 14H1M23 14h-3M8 13c2-2 6-2 8 0M9 16c2-2 4-2 6 0"/>',
  corona:'<path d="M4 18l-1-11 5 4 4-7 4 7 5-4-1 11z"/>',
  pluma:'<path d="M5 19c6-1 12-7 14-15-8 2-14 8-14 15z"/><path d="M5 19l8-8"/>',
  palo:'<path d="M3 18L20 6"/><path d="M11 12.5l-1-4M15 9.6l3 1"/>',
@@ -398,7 +401,7 @@ function fixHouse(h,id){
 }
 function newGame(){
   return {v:2,pid:newId(),coins:DAILY,lastDaily:'',own:{},snacks:0,cookies:0,frames:[],portraits:[],friends:[],redeemed:[],
-    cats:[],active:0,nextId:1,sleepFrom:22,sleepTo:7,sound:true,speed:1,offset:0,bDay:'',bWins:0,dex:{},fDay:'',fWins:0,fBest:0,gBest:0,hDay:'',hWins:0,mis:null,cc:[],photos:[],trips:null,souv:[],eggs:[],spin:null,mg:null,pkg:null,seedAt:0,aves:[],golB:0,huerto:hNew(),rDay:'',rWins:0,nDay:'',nSeen:'',relSeen:APP_VERSION,log:[],saved:Date.now()};
+    cats:[],active:0,nextId:1,sleepFrom:22,sleepTo:7,sound:true,speed:1,offset:0,bDay:'',bWins:0,dex:{},fDay:'',fWins:0,fBest:0,gBest:0,hDay:'',hWins:0,mis:null,cc:[],photos:[],trips:null,souv:[],eggs:[],spin:null,mg:null,pkg:null,seedAt:0,aves:[],golB:0,huerto:hNew(),adv:'',rDay:'',rWins:0,nDay:'',nSeen:'',relSeen:APP_VERSION,log:[],saved:Date.now()};
 }
 function fixCat(c,id){
   if(!c||typeof c!=='object'||Array.isArray(c)) return null;
@@ -475,6 +478,7 @@ function fixGame(g){
   n.seedAt=num(g.seedAt,0,0,t+864e8);n.golB=Math.floor(num(g.golB,0,0,999));
   n.aves=(Array.isArray(g.aves)?g.aves:[]).filter((s,i,a)=>has(BIRD,s)&&a.indexOf(s)===i);
   n.huerto=fixHuerto(g.huerto,t);
+  n.adv=typeof g.adv==='string'&&/^[1-3]{0,100}$/.test(g.adv)?g.adv:''; // una estrella (1 a 3) por nivel superado
   n.rDay=okD(g.rDay)?g.rDay:'';n.rWins=Math.floor(num(g.rWins,0,0,MAXRETO));
   if(g.mg&&okD(g.mg.d)) n.mg={d:g.mg.d,n:Math.floor(num(g.mg.n,0,0,99))};
   if(g.pkg&&okD(g.pkg.d)) n.pkg={d:g.pkg.d,at:num(g.pkg.at,0,0,t+864e8),o:g.pkg.o===true};
@@ -2353,8 +2357,8 @@ function blog(t){$('bLog').textContent=t}
 function showIntro(b){
   const el=$('intro');
   $('inMe').textContent=C.name;$('inMeL').textContent='Nivel '+b.lv;
-  $('inEn').textContent=b.name;$('inEnL').textContent=(b.boss?'Jefe · ':'')+'Nivel '+b.elv+(b.T?' · '+b.T.d:'');
-  $('inQ').textContent='«'+(b.F?'¡Que gane el mejor, '+C.name+'!':(ENEMY_Q[b.E.id]||'¡A pelear!'))+'»';
+  $('inEn').textContent=b.name;$('inEnL').textContent=(b.boss?'Jefe · ':'')+(b.A?'Aventura '+b.elv+' de 100':'Nivel '+b.elv)+(b.T?' · '+b.T.d:'');
+  $('inQ').textContent='«'+(b.F?'¡Que gane el mejor, '+C.name+'!':(b.E.q||ENEMY_Q[b.E.id]||'¡A pelear!'))+'»';
   el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
   SND.drum(.9);setTimeout(()=>{if(battle===b)SND.whoosh()},900);
   clearTimeout(showIntro.t);showIntro.t=setTimeout(()=>el.classList.remove('on'),2500);
@@ -2364,7 +2368,7 @@ function battleMoves(){return POWERS.concat((C.moves||[]).map(id=>MOVE[id]).filt
 function renderBattle(){
   if(!battle) return;
   const b=battle;
-  $('bEn').textContent=(b.boss?'Jefe · ':'')+b.name+' · nivel '+b.elv;$('bMe').textContent=C.name+' · nivel '+b.lv;
+  $('bEn').textContent=(b.boss?'Jefe · ':'')+b.name+(b.A?' · aventura ':' · nivel ')+b.elv;$('bMe').textContent=C.name+' · nivel '+b.lv;
   $('bEnHp').style.width=(b.ehp/b.emax*100)+'%';$('bMeHp').style.width=(b.php/b.pmax*100)+'%';
   $('bEnN').textContent=Math.ceil(b.ehp)+' / '+b.emax;$('bMeN').textContent=Math.ceil(b.php)+' / '+b.pmax;
   const box=$('bPowers');box.textContent='';
@@ -2422,6 +2426,7 @@ function usePower(p){
     }
     if(dmg) dmg+=Math.floor((b.lv-1)*1.2);
     if(heal) heal+=b.lv-1;
+    if(b.A){dmg=Math.round(dmg*b.pw);heal=Math.round(heal*b.pw)}
     if(dmg&&Math.random()<.1){dmg=Math.round(dmg*1.5);t='¡Golpe crítico! '}
     if(dmg){b.ehp=Math.max(0,b.ehp-dmg);hitEnemy();t+=C.name+' usó '+pwName(p)+': '+dmg+' de daño.'}
     if(heal){b.php=Math.min(b.pmax,b.php+heal);t+=C.name+' usó '+pwName(p)+' y recuperó '+heal+'.'}
@@ -2445,16 +2450,24 @@ function enemyTurn(){
     if(Math.random()<.5){b.ehp=Math.max(0,b.ehp-3);hitEnemy();blog('¡Confusión! '+b.name+' chocó contra un mueble.');finishTurn();return}
   }
   if(b.F){friendTurn();return}
+  // jefes de la aventura: cada 4 turnos juntan energía (avisan) y luego usan su ataque especial
+  let sp=0;
+  if(b.A&&b.boss){
+    b.tn++;
+    if(b.tn%4===3){en.classList.add('carga');SND.zap();blog('¡Cuidado! '+b.name+' está juntando energía para '+b.E.sp+'.');finishTurn();return}
+    if(b.tn%4===0){sp=1;en.classList.remove('carga');$('stage').classList.add('shake');setTimeout(()=>$('stage').classList.remove('shake'),700)}
+  }
   en.classList.add('lunge');SND.whoosh();
   setTimeout(()=>{
     en.classList.remove('lunge');
-    if(Math.random()<.12){blog(b.name+' usó '+mv+', pero '+C.name+' saltó a tiempo.');finishTurn();return}
-    let d=Math.round((ri(b.E.atk[0],b.E.atk[1])+(b.elv-1)*.9)*(b.boss?1.15:1)*(b.T?b.T.atk:1));
+    if(Math.random()<.12){blog(b.name+' usó '+(sp?b.E.sp:mv)+', pero '+C.name+' saltó a tiempo.');finishTurn();return}
+    const atk=ri(b.E.atk[0],b.E.atk[1]);
+    let d=Math.round(b.A?atk*(sp?1.8:1)*(b.boss&&b.ehp<b.emax*.4?1.15:1)*(b.T?Math.min(1.12,b.T.atk):1):(atk+(b.elv-1)*.9)*(b.boss?1.15:1)*(b.T?b.T.atk:1));
     if(b.weak>0){d=Math.round(d*.6);b.weak--}
     let gd='';
     if(b.guard>0){b.guard--;d=Math.round(d*.35);gd=' (se protegió)'}
     b.php=Math.max(0,b.php-d);cat.classList.add('hurt');SND.hit();setTimeout(()=>cat.classList.remove('hurt'),450);
-    blog(b.name+' usó '+mv+': '+C.name+' recibió '+d+' de daño'+gd+'.');
+    blog((sp?'¡':'')+b.name+' usó '+(sp?b.E.sp:mv)+(sp?'! ':': ')+C.name+' recibió '+d+' de daño'+gd+'.');
     finishTurn();
   },420);
 }
@@ -2466,7 +2479,7 @@ function finishTurn(){
 }
 function hitEnemy(){const en=battle&&battle.F?vis:$('enemy');en.classList.remove('hit');void en.getBoundingClientRect();en.classList.add('hit');SND.hit();setTimeout(()=>en.classList.remove('hit'),420)}
 function clearBattleUI(){
-  $('battleBox').classList.remove('on');$('stage').classList.remove('fight','shake');$('intro').classList.remove('on');
+  $('battleBox').classList.remove('on');$('stage').classList.remove('fight','shake','adv');$('intro').classList.remove('on');
   cat.classList.remove('run','walk','meteor','hurt','glow');
 }
 function enemyLeave(){const en=$('enemy');en.style.transform='translate(440px,'+CATY+'px)';setTimeout(()=>{if(!battle)en.classList.remove('on')},1300)}
@@ -2474,6 +2487,7 @@ function endBattle(won,fled){
   const b=battle;if(!b) return;battle=null;
   clearBattleUI();pose('');
   if(b.F){endReto(b,won,fled);return}
+  if(b.A){endAdv(b,won,fled);return}
   if(fled){
     enemyLeave();C.energy=clamp(C.energy-5);note(C.name+' huyó de '+b.name.toLowerCase());msg('Huyeron a tiempo.');
   } else if(won){
@@ -2508,7 +2522,7 @@ function lootDrop(b){
   if(!b.boss&&Math.random()>.35+.03*b.elv) return '';
   const r=Math.random();
   if(r<.25+.03*b.elv){
-    const max=30+15*b.elv,pool=SHOP.filter(x=>['neck','head','eyes','toy'].includes(x.k)&&!G.own[x.id]&&x.p<=max);
+    const max=30+15*b.elv,pool=SHOP.filter(x=>['neck','head','eyes','toy'].includes(x.k)&&!x.adv&&!G.own[x.id]&&x.p<=max);
     if(pool.length){
       const x=pool[Math.floor(Math.random()*pool.length)];G.own[x.id]=true;
       if(SLOTS.some(([s])=>s===x.k)&&!C.wear[x.k]){C.wear[x.k]=x.id;applyCoat()}
@@ -2546,6 +2560,218 @@ function rings(x,y){
     setTimeout(()=>g.remove(),1300);
   }
 }
+
+/* ================= modo aventura: El Sol de Lana ================= */
+// 10 mundos de 10 niveles; el último de cada mundo es un jefe. {m} = nombre de tu mascota.
+// f: rivales de los niveles 1 a 9; l: una línea de historia por nivel; c: cielo arriba, cielo abajo, cerros, suelo; h: color del hilo
+const ADV=[
+ {n:'El barrio dormido',h:'#ff8a5c',c:['#7d86a8','#d9c7bf','#8b8494','#8f9a86'],
+  f:['calcetin','ovillo','lombriz','pepino','abeja','sapo','cuervo','rata','aspiradora'],
+  s:'En lo alto del cielo flotaba el Sol de Lana, un ovillo dorado que les daba color y calor a todas las cosas. Una noche, Grisón, el Emperador Gris, lo deshizo de un zarpazo. Sus diez hilos cayeron en diez rincones del mundo, y el mundo empezó a perder el color. Doña Hebra, una vieja tejedora, tocó a tu puerta: «{m}, alguien tiene que traerlos de vuelta».',
+  e:'El tarro cae de lado y de adentro sale brillando el Hilo Naranja. Las tejas, las frutas y las mejillas del barrio recuperan su color. «Quedan nueve», dice Doña Hebra. «El siguiente cayó en el bosque».',
+  l:['Algo se arrastra bajo la reja: un calcetín que ya no recuerda su color.','La lana del vecindario rueda sola por la calle.','La lombriz de la plaza baila sin música. Está hechizada.','En la feria, los pepinos se pusieron de mal genio.','Las flores están grises y la abeja culpa a quien pase.','El charco de la esquina tiene dueño nuevo.','El cuervo vio caer el hilo, pero no lo dirá gratis.','Una rata robot vigila el callejón de los tarros.','Un rugido sale del callejón. Hay que pasar sin temblar.','El hilo está en el fondo del tarro más grande. Y el tarro despertó.'],
+  b:{n:'Basurón, rey de los tarros',q:'¡Todo lo que cae en mi callejón es MÍO!',m:['Tapazo','Lluvia de cáscaras'],sp:'Avalancha de basura'}},
+ {n:'El bosque de los susurros',h:'#5fbf6a',c:['#5f7f8c','#c9d9c4','#5c7a63','#6f8a5c'],
+  f:['lombriz','abeja','sapo','ovillo','cuervo','mapache','abeja','mapache','buho'],
+  s:'Los árboles hablan bajito porque olvidaron el verde. Dicen que el segundo hilo quedó enredado en las ramas del árbol más viejo, y que desde entonces está de muy mal humor.',
+  e:'El viejo tronco bosteza, sonríe y suelta el Hilo Verde. Las hojas brotan de golpe. «Perdona, {m}. Sin mi verde no me reconocía». Entre las raíces se oye el mar.',
+  l:['El sendero se mueve. No es el sendero: es una lombriz.','Un enjambre perdió su panal y busca con quién enojarse.','El estanque repite todo lo que dices, pero más feo.','Lana entre las ramas: el hilo pasó por aquí.','El cuervo volvió, y trajo una deuda que cobrarte.','El bandido del bosque pide peaje en croquetas.','La reina de las abejas quiere revancha.','El mapache tiene un mapa. No lo quiere prestar.','El búho sabe el camino, pero no ha dormido y no está de humor.','El árbol más viejo abre los ojos. El hilo brilla entre sus ramas.'],
+  b:{n:'Don Tronco, el árbol gruñón',q:'¿Quién pisa mis raíces sin permiso?',m:['Ramazo','Lluvia de piñas'],sp:'Abrazo de raíces'}},
+ {n:'La playa sin olas',h:'#3fa9dc',c:['#6f94b5','#e3ddd0','#7f9fb0','#cdbf9f'],
+  f:['cangrejo','pato','sapo','cangrejo','pinguino','pulpo','pato','cangrejo','pulpo'],
+  s:'El mar está quieto como un plato de sopa fría. Sin el azul, las olas no saben hacia dónde ir. Una luz tiembla en el fondo: allá abajo está el tercer hilo.',
+  e:'La reina abre sus tentáculos y deja ir el Hilo Azul. La primera ola llega y te moja las patas. «Solo quería una lámpara para no estar a oscuras», dice. Le prometes que pronto habrá sol.',
+  l:['Un cangrejo cuida la entrada de la playa.','El pirata encalló y busca tripulación, por las malas.','Un sapo perdido jura que esto es un charco enorme.','Las tenazas marcan el ritmo de la marea que no llega.','El pingüino se equivocó de playa y culpa a la tuya.','La tinta oscurece el agua. Alguien esconde algo.','El capitán vuelve con más migas en el cañón.','Último guardia de la orilla. Desde aquí se nada.','Ocho brazos cierran la puerta de la gruta.','En la gruta, una corona transparente se enciende.'],
+  b:{n:'Medusina, reina del abismo',q:'La luz se queda conmigo, en lo profundo.',m:['Latigazo eléctrico','Burbuja pesada'],sp:'Tormenta de tentáculos'}},
+ {n:'El desierto florido',h:'#e85fa8',c:['#a77f8c','#f0d6b0','#b98a6a','#cfa873'],
+  f:['cactus','lombriz','secador','cuervo','cactus','cangrejo','rata','secador','cactus'],
+  s:'Cada cierto tiempo este desierto se llena de flores. Este año no salió ninguna. El hilo de las flores está enterrado, y algo con aguijón camina en círculos sobre él.',
+  e:'La arena se abre y sale el Hilo Fucsia. En un minuto el desierto entero florece. Hasta el escorpión se pone una flor en el aguijón. Más allá, una cueva canta.',
+  l:['El primer cactus del camino no cree en los abrazos.','Algo baila bajo la duna.','Un viento caliente con enchufe.','El cuervo encontró un espejo y ahora son dos los enojados.','El cactus mayor protege una semilla.','Este cangrejo busca el mar hace tres años.','Una rata robot excava. Grisón también busca el hilo.','La tormenta de aire caliente no deja ver.','La última espina antes del cráter.','La arena se hunde. Dos pinzas salen primero.'],
+  b:{n:'Escorpio, señor de las dunas',q:'Una flor más en mi desierto y te pincho.',m:['Pinzas de arena','Coletazo'],sp:'Aguijón del mediodía'}},
+ {n:'Las cuevas de cristal',h:'#a06be8',c:['#2f2a55','#6a5c98','#4a4180','#5a5078'],
+  f:['fantasma','rata','sapo','fantasma','buho','ovillo','rata','fantasma','dragon'],
+  s:'Aquí los cristales guardan las voces de quienes pasan. Hoy repiten una sola: la de un gatito que pregunta si hay alguien. Nadie sabe de quién es.',
+  e:'El gigante se queda quieto y te entrega el Hilo Violeta. Un cristal repite aquella voz: «¿Hay alguien?». Doña Hebra baja la mirada. «Yo conozco esa voz», dice, y no quiere decir más.',
+  l:['Un maullido helado sale de la pared.','Unas luces rojas te siguen en la oscuridad.','El eco del sapo croa antes que el sapo.','El fantasma quiere saber quién se comió su atún.','Dos ojos enormes, y no son cristales.','Un ovillo rodó hasta aquí y se volvió piedra.','Las máquinas de Grisón pican el cristal.','El fantasma pide revancha. Esta vez trajo frío.','Un dragoncito cuida la última puerta.','Las paredes se juntan y se ponen de pie.'],
+  b:{n:'Cuarzón, el gigante de cristal',q:'Aquí… nadie… hace… ruido.',m:['Puño de cuarzo','Lluvia de esquirlas'],sp:'Derrumbe'}},
+ {n:'La cordillera helada',h:'#8fe3f0',c:['#7f9cc0','#e4edf5','#a9bfd4','#e6eef4'],
+  f:['pinguino','nube','buho','pinguino','yeti','nube','paraguas','buho','yeti'],
+  s:'Arriba, donde el aire es delgado, el frío se quedó sin su celeste y se volvió pena. Un cóndor de hielo da vueltas sobre la cumbre y no deja pasar a nadie.',
+  e:'El cóndor abre las alas y el Hilo Celeste baja flotando. El hielo cruje, corre el agua y los valles vuelven a beber. Desde la cumbre ves humo: es una ciudad de puras máquinas.',
+  l:['El camino es una pista de patinaje con dueño.','Una nube te sigue solo a ti.','El búho no duerme: vigila la nieve.','El patinador trajo a su entrenador. Es él mismo.','Huellas gigantes. Y quien las hizo.','Viento blanco: no se ve ni la nariz.','Un paraguas vuela cerro abajo, furioso.','Queda poco. El búho dice que no vale la pena.','El guardián de la cumbre no quiere visitas.','Una sombra enorme tapa el cielo. Baja la temperatura.'],
+  b:{n:'Cóndor Escarcha',q:'Nadie vuela más alto que mi invierno.',m:['Garras de hielo','Viento blanco'],sp:'Caída en picada'}},
+ {n:'La ciudad de las máquinas',h:'#f2c230',c:['#56606e','#b9b4a8','#5d6672','#7d828a'],
+  f:['despertador','tostadora','aspiradora','rata','secador','tostadora','despertador','aspiradora','rata'],
+  s:'Grisón construyó esta ciudad para no tener que hablar con nadie. Las máquinas trabajan día y noche tejiendo una manta gris que quiere cubrir el cielo. El hilo amarillo alimenta la caldera.',
+  e:'La máquina se apaga con un pitido contento. Recuperas el Hilo Amarillo y las ampolletas de la ciudad brillan. En la caldera hay un dibujo viejo: dos gatos junto a un ovillo dorado.',
+  l:['Son las seis de la mañana. Siempre son las seis.','El desayuno ataca.','Limpieza general, y tú eres la mugre.','Control de seguridad: bip, bop, no pasas.','El sistema de ventilación perdió la paciencia.','Turno de noche en la fábrica de tostadas.','Suena la alarma. Ya saben que llegaste.','La última escoba… no, es la aspiradora jefa.','La guardia personal de la caldera.','La fábrica entera se levanta sobre dos ruedas.'],
+  b:{n:'Mega Tostón 3000',q:'ERROR: MASCOTA DETECTADA. INICIANDO TOSTADO.',m:['Tostada láser','Martillo hidráulico'],sp:'Tostado máximo'}},
+ {n:'El volcán de las siestas',h:'#e8413a',c:['#4a2a35','#d98a5c','#6b3a3a','#5a4040'],
+  f:['dragon','secador','tostadora','dragon','cactus','rata','dragon','secador','dragon'],
+  s:'El volcán dormía feliz hasta que le cayó encima un hilo rojo ardiendo. Ahora tiene pesadillas y cada ronquido tira piedras. Dentro vive una salamandra que no quiere despertar.',
+  e:'La salamandra bosteza una llamita y te da el Hilo Rojo. El volcán vuelve a roncar suave. «Grisón pasó por aquí de chico», recuerda. «Tenía frío. Nadie le abrió la puerta».',
+  l:['Un dragoncito de peluche cuida la ladera.','El aire quema y tiene mal carácter.','Alguien dejó una tostadora en la lava. No le gustó.','El hermano mayor del peluche.','Hasta los cactus sudan por aquí.','Una rata robot a punto de derretirse.','La familia completa de dragoncitos hace fila.','Una ráfaga del cráter te empuja hacia atrás.','El último guardián del cráter.','La lava se mueve, tiene ojos y tiene sueño.'],
+  b:{n:'Brasalina, la salamandra de lava',q:'Shhh… ¡QUE ESTOY DURMIENDO!',m:['Escupo de lava','Coletazo ardiente'],sp:'Erupción'}},
+ {n:'El castillo de las nubes',h:'#4f63d9',c:['#3b4470','#a9a7cf','#7c80ae','#c5c9e2'],
+  f:['nube','paraguas','escoba','cuervo','nube','fantasma','paraguas','escoba','nube'],
+  s:'Una escalera de nubes sube hasta el castillo donde vive la tormenta. Es la guardiana del último hilo antes de la luna. Doña Hebra teje un puente detrás de ti. Ya casi no le quedan fuerzas.',
+  e:'La tormenta se deshace en llovizna y aparece el Hilo Añil. Doña Hebra por fin lo cuenta: «Grisón era mi gato. Una noche se perdió, me buscó y no lo encontré. Creyó que lo había olvidado». Sobre el castillo espera la luna gris.',
+  l:['El primer peldaño truena.','Llueve hacia arriba.','El personal de aseo del castillo no perdona las huellas.','El cuervo eligió su bando. Eligió mal.','Los pasillos cambian de forma cuando no miras.','Un fantasma toca el órgano. Muy fuerte.','El guardarropa del castillo también pelea.','La escoba real, con corona y todo.','La antesala del trono huele a lluvia.','El trono es un relámpago. Está ocupado.'],
+  b:{n:'Titán Tormenta',q:'¡Arrodíllate ante el trueno!',m:['Puño de trueno','Granizada'],sp:'Relámpago real'}},
+ {n:'La luna gris',h:'#ffffff',c:['#15151f','#4a4a5a','#5e5e6c','#8a8a94'],
+  f:['rata','fantasma','buho','yeti','dragon','nube','aspiradora','fantasma','yeti'],
+  s:'Aquí arriba no hay color, ni ruido, ni olor a pan. Solo un castillo pequeño con una sola cama. Con nueve hilos en el lomo, {m} brilla como una brasa. Grisón ya sabe que vienes.',
+  e:'Grisón cae sentado. No ruge: llora. {m} se acerca y le toca la nariz. Doña Hebra llega sin aliento: «Te busqué todas las noches». El Hilo Blanco se suelta de su capa y los diez se enredan solos. El Sol de Lana vuelve a subir al cielo. El mundo tiene color, Grisón tiene casa, y {m} tiene una corona tejida con luz. ¡Salvaste al mundo!',
+  l:['La primera patrulla de la luna.','Aquí hasta los fantasmas se sienten solos.','El vigía ve todo, menos lo que importa.','Un yeti lejos de casa, bajo el hechizo gris.','El dragón de peluche era el juguete de alguien.','La niebla cubre los cráteres.','El silencio de Grisón se traga los sonidos.','Un fantasma susurra: «No es malo. Está triste».','La puerta del castillo. No hay vuelta atrás.','Grisón se levanta del trono. Por el mundo, {m}.'],
+  b:{n:'Grisón, el Emperador Gris',q:'Si nadie me recordó, que nadie recuerde los colores.',m:['Zarpazo gris','Capa de sombras'],sp:'Noche sin fin'}}
+];
+const ADV_ATK=[[1,8.5],[10,11.5],[20,21],[30,29],[40,35],[100,39.5]];
+const advAt=L=>{const w=ADV[Math.floor((L-1)/10)],i=(L-1)%10;return {L,w,wi:Math.floor((L-1)/10),i,boss:i===9}};
+const advN=()=>G?G.adv.length:0,advThreads=()=>Math.floor(advN()/10);
+// nivel sugerido de la mascota para cada etapa
+const advRec=L=>Math.min(10,Math.max(1,Math.ceil(L/4)));
+const advTxt=t=>t.split('{m}').join(C?C.name:'tu mascota');
+// rival de la etapa L. La fuerza se ajustó simulando miles de peleas.
+function advFoe(L){
+  const a=advAt(L);let k=0;while(ADV_ATK[k+1][0]<L)k++;
+  const[p,q]=[ADV_ATK[k],ADV_ATK[k+1]],atk=p[1]+(q[1]-p[1])*(L-p[0])/(q[0]-p[0]);
+  const T=!a.boss&&(a.i===4||a.i===7)?TRAITS[(a.wi+a.i)%3]:null;
+  const base=a.boss?{id:'jefe'+(a.wi+1),...a.w.b}:ENEMY[a.w.f[a.i]];
+  const hp=Math.round((42+3*L+.008*L*L)*(a.boss?1.3:1)*(T?Math.min(1.15,T.hp):1));
+  return {E:{id:base.id,n:base.n,m:base.m,sp:base.sp,q:base.q||ENEMY_Q[base.id],atk:[Math.round(atk*.78),Math.round(atk*1.22)]},T,hp,name:base.n+(T?' '+T.s:'')};
+}
+let advSel=0,advSeen=0;
+function openAdv(){
+  if(!G||!C){openAdopt();return}
+  advSel=Math.min(100,advN()+1);renderAdv();openSheet('mAdv');
+}
+function advWhy(){
+  const w=canPlay('arena');if(w) return w;
+  return C.energy<15?C.name+' necesita al menos 15 de energía. Que duerma un rato.':'';
+}
+function renderAdv(){
+  const n=advN(),a=advAt(advSel),w=a.w;
+  $('avP').textContent=n>=100?'¡Salvaron al mundo! Puedes repetir cualquier nivel para mejorar tus estrellas.':n+' de 100 niveles · '+advThreads()+' de 10 hilos del Sol de Lana.';
+  const th=$('avTh');th.textContent='';
+  ADV.forEach((x,i)=>{const s=document.createElement('i');if(i<advThreads()){s.className='on';s.style.setProperty('--h',x.h)}th.appendChild(s)});
+  $('avW').textContent='Mundo '+(a.wi+1)+': '+w.n;
+  $('avPrev').disabled=a.wi===0;$('avNext').disabled=a.wi>=9||(a.wi+1)*10>n;
+  $('avS').textContent=advTxt(w.s);
+  const g=$('avG');g.textContent='';
+  for(let i=0;i<10;i++){
+    const L=a.wi*10+i+1,bt=document.createElement('button'),st=+(G.adv[L-1]||0),b=document.createElement('b'),s=document.createElement('small');
+    bt.type='button';bt.disabled=L>n+1;bt.className=(i===9?'jefe':'')+(st?' ok':'')+(L===n+1?' now':'');
+    bt.setAttribute('aria-pressed',String(L===advSel));
+    bt.setAttribute('aria-label','Nivel '+L+(i===9?', jefe final':'')+(st?', superado con '+st+' de 3 estrellas':L>n+1?', bloqueado':''));
+    b.textContent=L;s.textContent=st?'★'.repeat(st)+'☆'.repeat(3-st):i===9?'JEFE':L>n+1?'—':'';
+    bt.append(b,s);bt.onclick=()=>{advSel=L;SND.pop();renderAdv()};g.appendChild(bt);
+  }
+  const f=advFoe(advSel),rec=advRec(advSel);
+  $('avD').textContent=advTxt(w.l[a.i]);
+  $('avR').textContent=(a.boss?'Jefe: ':'Rival: ')+f.name+' · '+f.hp+' de vida'+(f.T?' · '+f.T.d:'')+'. Nivel sugerido: '+rec+' ('+C.name+' es nivel '+levelOf(C)+').';
+  const why=advWhy();
+  $('avWhy').textContent=why||(levelOf(C)<rec?'Te conviene subir de nivel o comprar un ataque antes de esta pelea. Aquí nadie queda herido si pierde.':'');
+  $('avGo').textContent=(advSel<=n?'Repetir nivel ':'Pelear nivel ')+advSel;$('avGo').disabled=!!why;
+}
+function advMove(d){const wi=advAt(advSel).wi+d;if(wi<0||wi>9||wi*10>advN())return;advSel=Math.min(wi*10+10,Math.max(wi*10+1,Math.min(100,advN()+1)));SND.pop();renderAdv()}
+// ventana de historia y resultados: título, texto y hasta dos botones
+function advStory(o){
+  $('asH').textContent=o.h;$('asSt').textContent=o.st||'';$('asT').textContent=o.t;$('asX').textContent=o.x||'';
+  $('asSt').style.setProperty('--h',o.c||'#f2c230');
+  $('asGo').textContent=o.go;$('asGo').onclick=o.fn;$('asGo').disabled=!!o.off;
+  openSheet('mAdvS');$('asH').focus();
+}
+function goAdv(L){
+  if(!G||!C||L<1||L>100||L>advN()+1) return;
+  const why=advWhy();if(why){closeAll();msg(why);return}
+  const a=advAt(L);
+  // la historia del mundo se cuenta al entrar por primera vez
+  if(a.i===0&&L===advN()+1&&advSeen!==L){advSeen=L;advStory({h:'Mundo '+(a.wi+1)+': '+a.w.n,t:advTxt(a.w.s),c:a.w.h,go:'¡A la aventura!',fn:()=>goAdv(L)});return}
+  startAdv(a);
+}
+function startAdv(a){
+  closeAll();endGame(true);endVisit(true);clearTimeout(mt);pose('');catY=CATY;
+  const L=a.L,lv=levelOf(C),f=advFoe(L),th=advThreads(),pmax=40+lv*8+14*th,en=$('enemy');
+  const b=battle={A:a,pw:1+.1*th,tn:0,E:f.E,T:f.T,name:f.name,elv:L,boss:a.boss,ehp:f.hp,emax:f.hp,php:pmax,pmax,cd:{},conf:0,weak:0,stun:0,guard:0,busy:true,lv};
+  drawAdvBg(a.wi);$('stage').classList.add('adv');
+  showIntro(b);
+  B='battle';catX=BATX;cat.classList.add('run','walk');place();setTimeout(()=>cat.classList.remove('walk'),650);
+  en.classList.toggle('boss',a.boss);en.setAttribute('data-k',f.E.id);en.setAttribute('data-t',f.T?f.T.id:'');en.style.setProperty('--es',a.boss?'1.3':'1');
+  en.classList.remove('hit','lunge','ko','dL','dR','dC','tL','tR','kickE','ready','carga');
+  en.style.transition='none';en.style.transform='translate(440px,'+CATY+'px)';en.getBoundingClientRect();en.style.transition='';en.classList.add('on');
+  setTimeout(()=>{if(battle===b)en.style.transform='translate('+ENX+'px,'+CATY+'px)'},30);
+  $('battleBox').classList.add('on');$('stage').classList.add('fight');
+  SND.whoosh();blog(advTxt(a.w.l[a.i])+(a.boss?' ¡Es el jefe! Cuando junte energía, protégete, debilítalo o paralízalo.':' Elige un superpoder.'));
+  setTimeout(()=>{if(battle===b){b.busy=false;renderBattle()}},2600);
+  renderBattle();
+  try{$('battleBox').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}
+}
+function endAdv(b,won,fled){
+  const L=b.A.L,w=b.A.w,en=$('enemy'),st=$('stage'),c=C;
+  st.classList.add('adv');en.classList.remove('carga');
+  setTimeout(()=>{if(!(battle&&battle.A))st.classList.remove('adv')},1400);
+  let o=null;
+  if(fled){enemyLeave();C.energy=clamp(C.energy-3);note(C.name+' se retiró del nivel '+L+' de la aventura');msg('Se retiraron a tiempo. El nivel '+L+' los espera.')}
+  else if(won){
+    en.classList.add('ko');setTimeout(()=>{if(!battle)en.classList.remove('on','ko')},1200);
+    const p=b.php/b.pmax,s=p>.6?3:p>.25?2:1,first=L===advN()+1,old=+(G.adv[L-1]||0),lv0=levelOf(C);
+    let xp=10+Math.floor(L/4)+(b.boss?20:0),coins=0;
+    if(first){G.adv+=s;coins=b.boss?60+15*(b.A.wi+1):8+Math.floor(L/5)}
+    else{xp=Math.ceil(xp/2);if(s>old)G.adv=G.adv.slice(0,L-1)+s+G.adv.slice(L)}
+    C.xp+=xp;C.mood=clamp(C.mood+8);C.energy=clamp(C.energy-6);
+    if(coins){G.coins+=coins;bumpCoins();floatText('+'+coins,catX,CATY-150,'#f2c230','#6d4a35',18)}
+    if(L===100&&first)G.own.coronasol=true;
+    SND.win();setTimeout(()=>SND.cheer(),500);hearts(4);mission('win');
+    const lv1=levelOf(C),np=lv1>lv0&&POWERS.find(x=>x.lv===lv1);
+    note(C.name+' superó el nivel '+L+' de la aventura'+(b.boss?' y venció a '+b.name:''));
+    const x='+'+xp+' de experiencia'+(coins?' · +'+coins+' monedas':'')+(lv1>lv0?' · ¡Subió a nivel '+lv1+'!'+(np?' Aprendió '+pwName(np)+'.':''):'')+(b.boss&&first?' · Hilo recuperado: +14 de vida y +10 % de fuerza en la aventura.':'')+(L===100&&first?' · Ganaste la Corona del Sol de Lana (está en Ropa).':'');
+    const nx=L<100;
+    o={h:b.boss?(L===100?'¡El mundo está a salvo!':'¡Venciste al jefe!'):'¡Nivel '+L+' superado!',st:'★'.repeat(s)+'☆'.repeat(3-s),c:b.boss?w.h:'',t:b.boss?advTxt(w.e):b.name+' se rinde y se aparta del camino.',x,go:nx?'Seguir: nivel '+(L+1):'Ver el mapa',fn:()=>nx?goAdv(L+1):openAdv()};
+  } else {
+    enemyLeave();C.xp+=4;C.mood=clamp(C.mood-3);C.energy=clamp(C.energy-5);
+    SND.sad();note(C.name+' no pudo superar el nivel '+L+' de la aventura');
+    const rec=advRec(L);
+    o={h:'Esta vez no se pudo',t:b.name+' ganó, pero '+C.name+' salió sin heridas y puede volver a intentarlo.',x:'+4 de experiencia. '+(levelOf(C)<rec?'Consejo: el nivel sugerido es '+rec+'. Sube en la arena o repite niveles anteriores.':b.boss?'Consejo: cuando el jefe junte energía, usa un poder que debilite, paralice o proteja.':'Consejo: compra un ataque nuevo en la tienda (pestaña Ataques).'),go:'Intentar de nuevo',fn:()=>goAdv(L)};
+  }
+  B='idle';moveTo(SITX,()=>{B='idle'});save();render();
+  if(o) setTimeout(()=>{
+    // si ya abriste otra cosa, el resultado sale como mensaje y no interrumpe
+    if(battle||C!==c||document.querySelector('.modal.on')){msg(o.h+' '+o.x,7000);return}
+    if(advWhy()&&o.go!=='Ver el mapa'){o.x+=' '+advWhy();o.off=true}
+    advStory(o);
+  },1500);
+}
+/* paisajes: dibujos fijos del juego, uno por mundo */
+const ADV_DECO=[
+ '<path d="M-34 0V-46L0 -72L34 -46V0Z" fill="#a79a9c"/><path d="M-40 -44L0 -76L40 -44" fill="none" stroke="#6f6670" stroke-width="7"/><path d="M-8 0V-24H8V0Z" fill="#6f6670"/><path d="M-26 -38h12v12h-12zM14 -38h12v12h-12z" fill="#ffe2a0"/>',
+ '<path d="M-6 0L-4 -50H4L6 0Z" fill="#5e4a3c"/><path d="M0 -128L30 -76H14L36 -40H-36L-14 -76H-30Z" fill="#456b50"/>',
+ '<path d="M0 0L5 -70" stroke="#8a6d4e" stroke-width="5"/><path d="M-36 -62A42 40 0 0 1 46 -62Z" fill="#c9857a"/><path d="M-8 -64A20 40 0 0 1 18 -64L5 -101Z" fill="#efe6d8"/>',
+ '<path d="M-8 0V-78a8 8 0 0 1 16 0V0ZM-8 -30H-22V-54M8 -42H22V-64" fill="#7f8f62" stroke="#7f8f62" stroke-width="9" stroke-linecap="round"/><circle cx="0" cy="-88" r="6" fill="#d98aa8"/>',
+ '<path d="M-22 0L-30 -58L-14 -84L-4 -50L6 -110L22 -70L18 0Z" fill="#8a7cc4"/><path d="M-14 -84L-10 0M6 -110L4 0" stroke="#c9bff0" stroke-width="2.5"/>',
+ '<path d="M-80 0L-20 -112L4 -76L22 -100L84 0Z" fill="#8fa6be"/><path d="M-20 -112L-42 -70L-26 -78L-14 -66L-4 -80L4 -76ZM22 -100L4 -76L14 -72L24 -80L38 -72Z" fill="#fff"/>',
+ '<path d="M-30 0V-96H4V-66H32V0Z" fill="#4c5562"/><path d="M-22 -86h8v9h-8zM-8 -86h8v9h-8zM-22 -66h8v9h-8zM-8 -46h8v9h-8zM12 -54h8v9h-8zM-22 -26h8v9h-8zM12 -30h8v9h-8z" fill="#f0cf72"/><path d="M-20 -96V-116" stroke="#4c5562" stroke-width="7"/>',
+ '<path d="M-78 0L-22 -100H22L78 0Z" fill="#5a3034"/><path d="M-22 -100H22L12 -84L18 -52L4 -72L-2 -30L-10 -74L-18 -84Z" fill="#f08a3c"/>',
+ '<path d="M-28 -18V-84h10v10h9v-10h18v10h9v-10h10V-18Z" fill="#8f93c4"/><path d="M-6 -18V-42a6 6 0 0 1 12 0V-18Z" fill="#4a4f80"/><g fill="#e6e8f6"><ellipse cx="0" cy="-12" rx="52" ry="14"/><circle cx="-22" cy="-20" r="15"/><circle cx="20" cy="-22" r="18"/></g>',
+ '<ellipse cx="0" cy="-2" rx="44" ry="9" fill="#6e6e7a"/><ellipse cx="0" cy="1" rx="34" ry="6" fill="#50505c"/><path d="M-58 -2L-50 -30L-36 -22L-28 -2Z" fill="#74747f"/>'
+];
+let advBg=-1;
+function drawAdvBg(i){
+  if(advBg===i) return;advBg=i;
+  const g=$('advBg'),c=ADV[i].c;g.textContent='';
+  const gr=svgEl('linearGradient',{id:'advSky',gradientUnits:'userSpaceOnUse',x1:0,y1:-140,x2:0,y2:170},g);
+  svgEl('stop',{offset:0,'stop-color':c[0]},gr);svgEl('stop',{offset:1,'stop-color':c[1]},gr);
+  svgEl('rect',{x:-500,y:-300,width:1400,height:580,fill:'url(#advSky)'},g);
+  if(i===9||i===4) for(let k=0;k<46;k++) svgEl('circle',{cx:(k*197)%1400-500,cy:(k*83)%400-250,r:k%3?1.2:2,fill:'#fff',opacity:.7},g);
+  else svgEl('circle',{cx:200,cy:46,r:26,fill:ADV[i].h,opacity:.45},g);
+  let d='M-500 300V170';for(let x=-500;x<900;x+=140)d+=' Q'+(x+70)+' '+(110+(x/140&1)*22)+' '+(x+140)+' 172';
+  svgEl('path',{d:d+' V300Z',fill:c[2]},g);
+  svgEl('rect',{x:-500,y:212,width:1400,height:600,fill:c[3]},g);
+  svgEl('path',{d:'M-500 212H900V222H-500Z',fill:'#000',opacity:.1},g);
+  const step=i===5||i===7?190:128;
+  for(let x=-460,k=0;x<900;x+=step,k++){const e=svgEl('g',{transform:'translate('+x+','+(k%2?224:217)+') scale('+(k%2?1:.82)+')'},g);e.innerHTML=ADV_DECO[i]} // dibujo fijo del juego
+}
+$('aAdv').onclick=openAdv;$('avPrev').onclick=()=>advMove(-1);$('avNext').onclick=()=>advMove(1);$('avGo').onclick=()=>goAdv(advSel);$('asMap').onclick=openAdv;
 
 /* ================= penales (minijuego de fútbol) ================= */
 let fut=null;
@@ -2976,7 +3202,7 @@ function renderStatus(){
   else if(bath) m=bath.ph==='jabon'?'Enjabonando a '+C.name+': '+Math.round(bath.p)+'%. Pasa el dedo por su pelaje.':bath.ph==='agua'?'Enjuagando: '+Math.round(bath.p)+'%. Pasa la ducha por encima de '+C.name+'.':C.name+' se sacude el agua.';
   else if(brush) m='Cepillando a '+C.name+': '+Math.round(brush.p)+'%. Pasa el dedo por su pelaje.';
   else if(B==='vet') m=C.name+' está en el veterinario.';
-  else if(battle) m=C.name+' pelea contra '+battle.name.toLowerCase()+'. Elige un superpoder.';
+  else if(battle) m=C.name+' pelea contra '+(battle.F||battle.A&&battle.boss?battle.name:battle.name.toLowerCase())+'. Elige un superpoder.';
   else if(fut) m=fut.mode==='gk'?'Elige un lado (botones o tocando el arco) antes de que '+fut.E.n.toLowerCase()+' patee.':'Toca la cancha o «¡Patear!» cuando la mira esté donde quieres el tiro.';
   else if(B==='roomgo') m=C.name+' se cambia de pieza…';
   else if(visit) m=C.name+' y '+visit.f.n+' están juntos. Toca a '+visit.f.n+' para acariciarlo.';
@@ -3084,6 +3310,7 @@ function render(full){
   renderClock();
   if(!G) return;
   $('coinN').textContent=String(G.coins);
+  $('advL').textContent=advN()>=100?'¡Salvaron al mundo!':'Nivel '+(advN()+1)+' de 100 · '+ADV[advThreads()].n;
   renderChips();renderFrames();
   for(const x of SHOP) if(x.k==='room') $(x.id==='camaP'?'bedB':x.id==='rascador'?'iRasc':x.id==='fuente'?'iFuente':'iCom').classList.toggle('on',!!G.own[x.id]);
   $('bedA').style.display=G.own.camaP?'none':'';$('bowlW').style.display=G.own.fuente?'none':'';
@@ -3331,7 +3558,7 @@ function renderShop(){
   for(const k in TABS) $('tab-'+k).setAttribute('aria-selected',String(shopTab===k));
   const ul=$('shopList');ul.textContent='';
   if(shopTab==='moves'){renderMoves(ul);return}
-  const list=SHOP.filter(x=>TABS[shopTab].includes(x.k));
+  const list=SHOP.filter(x=>!x.adv&&TABS[shopTab].includes(x.k));
   if(shopTab==='things') list.unshift(...G.cats.map(c=>({id:'ret-'+c.id,cat:c.id,t:'Retrato de '+c.name,p:25,k:'portrait',d:'Un cuadro con su cara para la pared. Tócalo y te saluda.'})));
   if(shopTab==='cost'){
     const head=document.createElement('li'),p=document.createElement('p');
