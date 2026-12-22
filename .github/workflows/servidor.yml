@@ -1,0 +1,28 @@
+name: Pruebas del servidor
+on:
+  push:
+    paths: ['servidor/**', 'netlify/**', 'package*.json', 'netlify.toml', '.github/workflows/servidor.yml']
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_PASSWORD: solo-prueba }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Dependencias
+        run: |
+          node --version
+          if [ -f package-lock.json ]; then npm ci --ignore-scripts; else npm install --ignore-scripts; echo LOCK-INI; cat package-lock.json; echo LOCK-FIN; fi
+          npm audit --audit-level=high
+      - name: Pruebas
+        run: npm test
+        env: { TEST_DATABASE_URL: 'postgres://postgres:solo-prueba@localhost:5432/postgres' }
+      - name: La función se puede empaquetar
+        run: node -e "import('./netlify/functions/partida.mjs').then(async m=>{const r=await m.default(new Request('https://x.test/api/partida'));if(r.status!==503)process.exit(1);console.log('sin configurar:',r.status)})"

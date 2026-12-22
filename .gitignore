@@ -11,3 +11,5 @@ desktop.ini
 *.pem
 *.key
 .netlify/
+node_modules/
+dist/
