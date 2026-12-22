@@ -1,6 +1,6 @@
 # Netlify publica solo la rama "produccion" (cada publicación gasta créditos).
 [build]
-  command = "mkdir -p dist && cp -r index.html app.js styles.css icon.svg icon-180.png icon-192.png icon-512.png icon-mask.png manifest.webmanifest _headers sounds dist/"
+  command = "mkdir -p dist && cp -r index.html privacidad.html app.js styles.css icon.svg icon-180.png icon-192.png icon-512.png icon-mask.png manifest.webmanifest _headers sounds dist/"
   publish = "dist"
 [build.environment]
   NODE_VERSION = "22"

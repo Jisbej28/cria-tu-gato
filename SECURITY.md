@@ -2,7 +2,7 @@
 
 ## Modelo
 
-Es un sitio 100 % estático: el juego funciona sin cuenta y guarda el estado del gato en el `localStorage` del navegador de cada persona. Quien quiera puede entrar con Google para guardar su partida en una base de datos; está desactivado mientras `GOOGLE_ID` esté vacío. Las noticias son un archivo estático (`news.json`) que un robot de GitHub Actions regenera cada mañana.
+Es un sitio 100 % estático: el juego funciona sin cuenta y guarda el estado del gato en el `localStorage` del navegador de cada persona. Quien quiera puede entrar con Google para guardar su partida en una base de datos. Las noticias son un archivo estático (`news.json`) que un robot de GitHub Actions regenera cada mañana.
 
 ## Medidas aplicadas
 

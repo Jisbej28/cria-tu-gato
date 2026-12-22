@@ -832,3 +832,7 @@ header{padding-top:8px;gap:8px;flex-wrap:wrap}h1{font-size:22px}
 .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.acts{grid-template-columns:repeat(3,minmax(0,1fr))}
 .modal{padding:6px}.sheet{padding-top:14px}
 }
+/* pagina de privacidad */
+.doc{padding:24px 20px max(32px,env(safe-area-inset-bottom));display:block;max-width:680px}.doc h2{font-size:19px;margin:24px 0 6px}.doc p,.doc li{line-height:1.55}.doc a{color:inherit;text-underline-offset:3px}
+/* boton de Google: se oculta el provisorio, que nuestra CSP deja sin estilos, hasta que llega el definitivo */
+#gBtn,#gBtn2{min-height:44px;margin-top:12px;overflow:hidden}#gBtn[hidden],#gBtn2[hidden]{display:none}#gBtn>div>div,#gBtn2>div>div{display:none}#gBtn iframe,#gBtn2 iframe{color-scheme:light}
