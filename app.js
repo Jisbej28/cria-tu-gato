@@ -4740,7 +4740,9 @@ $('shReto').onclick=()=>shareText('retoTxt','¡Te reto a una batalla en Gatoworl
    El ID de cliente es público, no es un secreto. Sin ID, el ingreso no aparece y no se carga nada de Google.
    El comprobante de Google (dura 1 hora) vive solo en memoria. */
 const GOOGLE_ID='';
-const G_API='https://gatoworld.netlify.app/api/partida',G_MARK='criaGato.g',G_MAX=400000,G_EACH=300000;
+// solo en el sitio principal: el servidor vive ahí y no se aceptan otros orígenes
+const G_ON=!!GOOGLE_ID&&/^(gatoworld\.netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname);
+const G_API='/api/partida',G_MARK='criaGato.g',G_MAX=400000,G_EACH=300000;
 let gReady=false,gLoading=false,gTok='',gExp=0,gRev=0,gSync=false,gBusy=false,gPend=null,gDelAt=0,gLast='';
 // marca: última versión que este dispositivo guardó o cargó
 const gMark=v=>{try{if(v===undefined)return Math.floor(num(+localStorage.getItem(G_MARK),0,0,2e9));if(v)localStorage.setItem(G_MARK,String(v));else localStorage.removeItem(G_MARK)}catch(e){}return 0};
@@ -4748,14 +4750,14 @@ const gAlive=()=>!!gTok&&Date.now()<gExp;
 function gSay(t){$('gMsg').textContent=t;$('gMsg2').textContent=t}
 function gUI(){
   const a=gAlive();
-  for(const i of['gBox','gBox2']) $(i).classList.toggle('on',!!GOOGLE_ID);
+  for(const i of['gBox','gBox2']) $(i).classList.toggle('on',G_ON);
   for(const i of['gBtn','gBtn2']) $(i).hidden=a;
   $('gIn').hidden=!a||!!gPend;$('gIn').disabled=gBusy;
   $('gOn').classList.toggle('on',a);$('gAsk').classList.toggle('on',!!gPend);
 }
 // la biblioteca oficial de Google se carga recién al abrir Ajustes o la adopción
 function gLoad(){
-  if(!GOOGLE_ID||gReady||gLoading) return;
+  if(!G_ON||gReady||gLoading) return;
   gLoading=true;gSay('Conectando con Google…');
   const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
   s.onload=()=>{

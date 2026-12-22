@@ -3,7 +3,7 @@
 import {jwtVerify} from 'jose';
 
 export const MAX_BYTES=400000;
-const ORIGENES=['https://gatoworld.netlify.app','https://jisbej28.github.io'];
+const ORIGENES=['https://gatoworld.netlify.app'];
 const TABLA=`CREATE TABLE IF NOT EXISTS partidas(
   sub text PRIMARY KEY CHECK (length(sub) BETWEEN 1 AND 255),
   datos jsonb NOT NULL,

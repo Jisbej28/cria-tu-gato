@@ -54,8 +54,9 @@ test('rechaza cuerpos malos',async()=>{
 test('origen y CORS',async()=>{
   const a=await tok('5');
   assert.equal((await ped('GET',a,undefined,{origin:'https://malo.example'})).status,403);
-  const p=await ped('OPTIONS',null,undefined,{origin:'https://jisbej28.github.io'});
-  assert.equal(p.status,204);assert.equal(p.headers.get('access-control-allow-origin'),'https://jisbej28.github.io');
+  for(const o of['https://jisbej28.github.io','null','https://gatoworld.netlify.app.malo.example']) assert.equal((await ped('OPTIONS',null,undefined,{origin:o})).status,403);
+  const p=await ped('OPTIONS',null);
+  assert.equal(p.status,204);assert.equal(p.headers.get('access-control-allow-origin'),O);
 });
 test('la base no guarda correo ni nombre, y los errores no filtran nada',async()=>{
   const c=(await db.query("SELECT column_name c FROM information_schema.columns WHERE table_name='partidas' ORDER BY 1")).rows.map(x=>x.c);
