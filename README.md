@@ -62,6 +62,11 @@ Mascota virtual para el celular. Adopta hasta 4 gatos, ponles nombre, elige su p
 - **Baño:** una tina aparece en la escena. Enjabona pasando el dedo, enjuaga con la ducha y tu mascota se sacude. Sube la salud y quita las pulgas sin ir al veterinario. Cada 12 horas.
 - **Comedero de pájaros (jardín):** llénalo de semillas y llegan aves chilenas: chincol, zorzal, diuca, chercán, loica, tordo y picaflor. Cada ave nueva da 5 monedas y queda en el álbum. No llegan de noche ni con lluvia.
 - **Atrapa golosinas:** caen premios y mueves a tu mascota tocando o arrastrando. Esquiva lo tóxico: chocolate para los perros y cebolla para los gatos. Guarda tu récord.
+- **Huerto (jardín):** 3 parcelas para plantar hierba gatera, zanahorias, frutillas y girasoles. Crecen solo con la tierra húmeda: riégalas (cada riego dura 8 horas) o espera la lluvia. La cosecha se la das a tu mascota; el girasol llena el comedero de pájaros y da 20 monedas.
+- **Disfraces de temporada:** flotador (verano), reno (diciembre), hongo (otoño), oso polar (invierno), abeja (primavera), chupalla y manta (Fiestas Patrias) y calabaza (Halloween). Se compran solo en su temporada y después se usan cuando quieras. Usarlo en su temporada le sube el ánimo una vez al día.
+- **Retos entre amigos:** en Amigos, crea un código de reto con el nivel y los ataques de tu mascota. Tu amigo lo pega y pelea contra ella en su teléfono, sin servidor. Es amistoso: nadie queda herido. Hasta 3 premios en monedas al día.
+- **Todas las pantallas:** se adapta a iPhone, Android, tablet y computador, en vertical y horizontal. En pantallas anchas la escena queda grande a un lado y los botones al otro. El botón de la escena abre la pantalla completa (en iPhone, agrégalo a la pantalla de inicio).
+- **Cuenta de Google (opcional, aún desactivada):** el código ya permite guardar la partida en la carpeta privada de la app en el Drive de cada persona. Se activa poniendo un ID de cliente de OAuth en `GOOGLE_ID` (`app.js`): tipo *Aplicación web*, orígenes `https://jisbej28.github.io` y `https://gatoworld.netlify.app`, permiso `drive.appdata` y la API de Drive habilitada. El ID es público; nunca pongas aquí el secreto del cliente.
 - **Secretos:** hay 6 secretos escondidos. Cada uno da 10 monedas la primera vez. En Ajustes ves cuántos llevas y una pista para el siguiente. Las palabras secretas, igual que los códigos de monedas, solo se guardan como huella SHA-256.
 - **Ideas para hoy:** al abrir Jugar, el juego te propone cosas para hacer según cómo está tu mascota (pasear, aprender un ataque, completar el álbum, una misión pendiente...).
 - **Misiones del día:** 3 misiones al azar cada día (acariciar, jugar, ganar en la arena, limpiar, leer el diario...). +15 monedas cada una y +25 si haces las 3.
@@ -92,7 +97,7 @@ Abre el sitio en el celular. Para tenerlo como app: menú del navegador → **Ag
 | `news.json` | Noticias del día (lo actualiza GitHub Actions) |
 | `tools/news.py` | Arma `news.json` desde feeds RSS públicos (solo biblioteca estándar de Python) |
 | `.github/workflows/noticias.yml` | Ejecuta `tools/news.py` cada mañana |
-| `manifest.webmanifest`, `icon.svg` | Instalar en la pantalla de inicio |
+| `manifest.webmanifest`, `icon.svg`, `icon-*.png` | Instalar en la pantalla de inicio |
 | `_headers` | Cabeceras de seguridad para Netlify |
 
 No hay dependencias, build ni servidor: son archivos estáticos.

@@ -1,15 +1,19 @@
 {
-  "name": "Cría tu gato",
-  "short_name": "Mi gato",
-  "description": "Adopta un gato virtual y cuídalo: comida, agua, cariño y sueño de noche.",
+  "id": "./",
+  "name": "Gatoworld: cría tu gato",
+  "short_name": "Gatoworld",
+  "description": "Adopta un gato o un perro virtual y cuídalo: comida, agua, cariño y sueño de noche.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#16110f",
   "theme_color": "#e8692b",
   "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }

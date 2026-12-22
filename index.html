@@ -4,16 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cría tu gato</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://imagenes.elpais.com https://s.france24.com https://e00-elmundo.uecdn.es https://i.blogs.es https://ichef.bbci.co.uk; font-src 'self'; connect-src 'self' https://jisbej28.github.io; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self'; img-src 'self' data: https://imagenes.elpais.com https://s.france24.com https://e00-elmundo.uecdn.es https://i.blogs.es https://ichef.bbci.co.uk; font-src 'self'; connect-src 'self' https://jisbej28.github.io https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Mascota virtual: adopta un gato o un perro, ponle nombre y cuídalo dándole comida, agua y cariño. Duerme de noche según tu hora real.">
-<meta name="theme-color" content="#e8692b">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#211916" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gatoworld">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div id="app">
+<div id="top">
 <header>
   <div>
     <h1 id="title">Tu gato</h1>
@@ -26,10 +33,12 @@
 <button type="button" class="rel" id="relBanner" aria-label="Ver novedades de Gatoworld"><span class="relv" id="relV">v5.0</span><span class="relt" id="relT">Novedades</span><b id="relNew">Nuevo</b><span class="rela" aria-hidden="true">›</span></button>
 <nav class="chips scroll" id="chips" aria-label="Tus mascotas"></nav>
 <nav class="chips rooms scroll" id="roomChips" aria-label="Ambientes de la casa"></nav>
+</div>
 
 <div id="stage">
 <button class="icon hibtn" id="hiBtn" type="button" aria-label="Ver la dedicatoria"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
 <button class="icon cambtn" id="camBtn" type="button" aria-label="Sacar una foto para el álbum"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg></button>
+<button class="icon fsbtn" id="fsBtn" type="button" aria-label="Pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 <svg id="scene" data-room="living" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Habitación con tu gato">
   <defs>
     <linearGradient id="skyD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fc0ef"/><stop offset="1" stop-color="#d4efff"/></linearGradient>
@@ -83,6 +92,8 @@
      <g fill="#9b6dd6"><circle cx="18" cy="-26" r="5"/></g>
      <g fill="#fff"><circle cx="-14" cy="-20" r="1.6"/><circle cx="18" cy="-26" r="1.6"/><circle cx="32" cy="-13" r="1.4"/></g>
     </g>
+    <!-- huerto (lo dibuja el juego) -->
+    <g id="huerto"></g>
     <!-- comedero de pájaros -->
     <g data-int="aves"><path d="M262 236 V146" stroke="#6d4a35" stroke-width="4" stroke-linecap="round"/><path d="M244 124 L262 110 L280 124Z" fill="#c4613b"/><rect x="249" y="124" width="26" height="14" rx="2" fill="#f4e6c8" stroke="#8a5a2e" stroke-width="1.2"/><path d="M255 124 V138 M269 124 V138" stroke="#8a5a2e" stroke-width="1"/><rect x="242" y="138" width="40" height="5" rx="2" fill="#8a5a2e"/><g class="seedg" fill="#d9a441"><circle cx="248" cy="137.4" r="1.3"/><circle cx="252" cy="137" r="1.2"/><circle cx="258" cy="137.5" r="1.3"/><circle cx="265" cy="137.2" r="1.2"/><circle cx="271" cy="137.5" r="1.3"/><circle cx="277" cy="137.1" r="1.2"/><circle cx="262" cy="136.6" r="1.1"/></g></g>
     <g id="birds"></g>
@@ -237,12 +248,20 @@
      </g>
      <g id="dtail" class="dg"><path d="M28 -10 C48 -12 60 -28 63 -52" fill="none" stroke="var(--tail)" stroke-width="11" stroke-linecap="round"/><path d="M48 -18 C56 -26 60 -36 62 -46" fill="none" stroke="var(--bel)" stroke-width="3" stroke-linecap="round" opacity=".35"/></g>
      <g id="sit">
+       <g class="cz cz-abeja"><ellipse cx="-42" cy="-68" rx="16" ry="9" transform="rotate(-28 -42 -68)" fill="#e6f3ff" stroke="#9fc3d9" stroke-width="1.2" opacity=".92"/><ellipse cx="42" cy="-68" rx="16" ry="9" transform="rotate(28 42 -68)" fill="#e6f3ff" stroke="#9fc3d9" stroke-width="1.2" opacity=".92"/></g>
        <path class="fur" d="M-36 0 C-48 -34 -36 -74 -16 -88 L16 -88 C36 -74 48 -34 36 0Z"/>
        <g class="st" stroke-width="4"><path d="M-37 -26 q9 -5 13 4"/><path d="M-38 -44 q9 -5 13 4"/><path d="M-33 -62 q8 -4 11 4"/><path d="M37 -26 q-9 -5 -13 4"/><path d="M38 -44 q-9 -5 -13 4"/><path d="M33 -62 q-8 -4 -11 4"/></g>
        <ellipse class="bel" cx="0" cy="-42" rx="15" ry="32"/>
        <ellipse class="fur" cx="-33" cy="-15" rx="16" ry="16"/><ellipse class="fur" cx="33" cy="-15" rx="16" ry="16"/>
        <path d="M36 0 C46 -30 38 -66 18 -86 C30 -60 34 -30 22 0Z" fill="#000" opacity=".12"/>
        <g id="jersey" clip-path="url(#shirtClip)"></g>
+       <!-- disfraces de temporada (cuerpo) -->
+       <g class="cz cz-flotador"><ellipse cx="0" cy="-20" rx="43" ry="11" fill="none" stroke="#f2c230" stroke-width="10"/><path d="M-30 -29 l5 17 M0 -31 v22 M30 -29 l-5 17" stroke="#e8692b" stroke-width="5"/><g transform="translate(42,-30)"><circle r="8" fill="#f2c230"/><path d="M6 -1 l8 2 -8 3z" fill="#e8692b"/><circle cx="2" cy="-2" r="1.3" fill="#222"/></g></g>
+       <g class="cz cz-hongo"><rect x="-27" y="-84" width="54" height="62" rx="16" fill="#f4efe2" stroke="#d8cfbc" stroke-width="1.2"/><path d="M-26 -62 h52" stroke="#d8cfbc" stroke-width="1.2"/></g>
+       <g class="cz cz-oso"><path d="M-37 -4 C-47 -34 -36 -72 -17 -86 L17 -86 C36 -72 47 -34 37 -4Z" fill="#f3f6f9" stroke="#cdd6de" stroke-width="1.4"/><ellipse cx="0" cy="-40" rx="16" ry="27" fill="#ffffff"/><g fill="#cdd6de"><circle cx="0" cy="-62" r="2"/><circle cx="0" cy="-49" r="2"/></g></g>
+       <g class="cz cz-abeja" clip-path="url(#shirtClip)"><rect x="-50" y="-92" width="100" height="92" fill="#f2c230"/><g fill="#2a2422"><rect x="-50" y="-74" width="100" height="9"/><rect x="-50" y="-52" width="100" height="9"/><rect x="-50" y="-30" width="100" height="9"/></g></g>
+       <g class="cz cz-huaso"><path d="M-36 -84 Q0 -70 36 -84 L44 -34 Q0 -24 -44 -34Z" fill="#b22a2a"/><path d="M-41 -52 Q0 -42 41 -52" stroke="#f2c230" stroke-width="3" fill="none"/><path d="M-42 -46 Q0 -36 42 -46" stroke="#2c5f9e" stroke-width="3" fill="none"/><path d="M-43 -40 Q0 -30 43 -40" stroke="#ffffff" stroke-width="2" fill="none"/></g>
+       <g class="cz cz-calabaza"><ellipse cx="0" cy="-40" rx="40" ry="36" fill="#e8752b"/><path d="M-20 -74 C-30 -52 -30 -26 -20 -6 M0 -76 V-4 M20 -74 C30 -52 30 -26 20 -6" stroke="#c4561c" stroke-width="2.2" fill="none"/><g fill="#5a2a0a"><path d="M-17 -60 l6 -9 6 9z"/><path d="M5 -60 l6 -9 6 9z"/></g></g>
        <rect class="fur" x="-21" y="-56" width="14" height="54" rx="7"/><rect class="fur" x="7" y="-56" width="14" height="54" rx="7"/>
        <g class="st" stroke-width="3"><path d="M-21 -30 h14"/><path d="M-21 -20 h14"/><path d="M7 -30 h14"/><path d="M7 -20 h14"/></g>
        <ellipse class="paw" cx="-14" cy="-3" rx="9.5" ry="5.5"/><ellipse class="paw" cx="14" cy="-3" rx="9.5" ry="5.5"/>
@@ -286,6 +305,13 @@
        <g class="w w-corona"><path d="M-17 -125 L-20 -147 L-9 -137 L0 -153 L9 -137 L20 -147 L17 -125Z" fill="#f2c230" stroke="#b88a12" stroke-width="1.2" stroke-linejoin="round"/><circle cx="0" cy="-133" r="2.6" fill="#e84f6a"/><circle cx="-10" cy="-131" r="1.8" fill="#3d7dca"/><circle cx="10" cy="-131" r="1.8" fill="#3d7dca"/></g>
        <g class="w w-bufanda"><path d="M8 -73 l9 27 l-10 2 l-6 -26z" fill="#d63a3a"/><path d="M11 -58 l8 -2 M13 -52 l8 -2" stroke="#fff" stroke-width="2"/><path d="M-24 -79 Q0 -64 24 -79" fill="none" stroke="#d63a3a" stroke-width="10" stroke-linecap="round"/><path d="M-17 -74 Q0 -66 17 -74" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="4 5"/></g>
        <g class="w w-jockey"><path d="M-28 -117 C-28 -141 -14 -150 0 -150 C14 -150 28 -141 28 -117Z" fill="#e8692b"/><path d="M0 -150 V-117 M-14 -146 C-17 -136 -18 -126 -18 -117 M14 -146 C17 -136 18 -126 18 -117" stroke="#c4501c" stroke-width="1.4" fill="none"/><path d="M14 -121 Q42 -124 52 -114 Q38 -110 14 -115Z" fill="#c4501c"/><circle cx="0" cy="-150" r="3" fill="#c4501c"/></g>
+       <!-- disfraces de temporada (cabeza) -->
+       <g class="cz cz-hongo"><path d="M-44 -114 C-44 -154 44 -154 44 -114 Q0 -106 -44 -114Z" fill="#d63a3a" stroke="#a82a2a" stroke-width="1.2"/><g fill="#ffffff"><circle cx="-22" cy="-131" r="5"/><circle cx="6" cy="-141" r="6"/><circle cx="26" cy="-126" r="4.5"/><circle cx="-5" cy="-121" r="3.5"/></g></g>
+       <g class="cz cz-oso"><circle cx="-30" cy="-138" r="11" fill="#f3f6f9" stroke="#cdd6de" stroke-width="1.2"/><circle cx="30" cy="-138" r="11" fill="#f3f6f9" stroke="#cdd6de" stroke-width="1.2"/><circle cx="-30" cy="-138" r="5" fill="#e3c9c9"/><circle cx="30" cy="-138" r="5" fill="#e3c9c9"/><path d="M-46 -84 C-50 -130 -26 -148 0 -148 C26 -148 50 -130 46 -84 L38 -84 C40 -112 26 -126 0 -126 C-26 -126 -40 -112 -38 -84Z" fill="#f3f6f9" stroke="#cdd6de" stroke-width="1.2"/></g>
+       <g class="cz cz-abeja" fill="none" stroke="#2a2422" stroke-width="2.4" stroke-linecap="round"><path d="M-8 -129 Q-14 -146 -22 -154"/><path d="M8 -129 Q14 -146 22 -154"/><circle cx="-22" cy="-155" r="3.6" fill="#2a2422"/><circle cx="22" cy="-155" r="3.6" fill="#2a2422"/></g>
+       <g class="cz cz-reno"><g fill="none" stroke="#8a5a2e" stroke-width="4" stroke-linecap="round"><path d="M-16 -128 Q-22 -148 -34 -164 M-24 -150 l-12 -2 M-28 -158 l-2 -10"/><path d="M16 -128 Q22 -148 34 -164 M24 -150 l12 -2 M28 -158 l2 -10"/></g><circle cx="0" cy="-90" r="5.5" fill="#e0302a"/><circle cx="-1.6" cy="-91.8" r="1.5" fill="#fff" opacity=".6"/><path d="M-24 -79 Q0 -64 24 -79" fill="none" stroke="#2e7d32" stroke-width="7" stroke-linecap="round"/><g fill="#f2c230" stroke="#a37b12" stroke-width=".8"><circle cx="-12" cy="-71" r="3.6"/><circle cx="0" cy="-68" r="3.6"/><circle cx="12" cy="-71" r="3.6"/></g></g>
+       <g class="cz cz-huaso"><path d="M-22 -124 C-22 -148 22 -148 22 -124Z" fill="#e8c983" stroke="#b8964a" stroke-width="1.2"/><rect x="-22" y="-131" width="44" height="5" fill="#2a2422"/><ellipse cx="0" cy="-124" rx="44" ry="7" fill="#e3c27a" stroke="#b8964a" stroke-width="1.2"/><path d="M-36 -124 h72" stroke="#b8964a" stroke-width=".8" stroke-dasharray="3 3"/></g>
+       <g class="cz cz-calabaza"><path d="M0 -130 q-2 -12 4 -20" stroke="#3f7a2e" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M4 -146 q14 -8 20 2 q-12 6 -20 -2z" fill="#5fb24a"/></g>
        <g class="party"><path d="M-13 -126 L4 -176 L16 -124Z" fill="#9b6dd6"/><path d="M-9 -137 L13 -134 M-4 -151 L11 -148 M1 -164 L8 -162" stroke="#f2c230" stroke-width="3" stroke-linecap="round"/><path d="M-14 -126 Q1 -120 17 -124" stroke="#e84f6a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="4" cy="-177" r="4.4" fill="#f2c230"/></g>
        <g id="cookie"><circle cx="-2" cy="-70" r="8" fill="#c98a4b" stroke="#9b6532" stroke-width="1"/><circle cx="-5" cy="-73" r="1.4" fill="#4a2c17"/><circle cx="1" cy="-68" r="1.4" fill="#4a2c17"/><circle cx="-1" cy="-74" r="1" fill="#4a2c17"/><path d="M5 -66 l3 3 -4 1z" fill="#f4e6c8"/></g>
        <g id="fish"><path d="M-14 -70 q10 -8 20 0 q-10 8 -20 0Z" fill="#9fb2bf"/><path d="M6 -70 l7 -5 v10Z" fill="#7d93a3"/><circle cx="-9" cy="-71" r="1.2" fill="#16181d"/></g>
@@ -722,6 +748,7 @@
 <div id="flashFx" aria-hidden="true"></div>
 </div>
 
+<div id="side">
 <div id="status" aria-live="polite">Adopta a tu gato para empezar.</div>
 <div id="visitBox"><p id="vName"></p><p class="note" id="vFs"></p><div class="row3"><button class="bt" id="vCookie">Dar galleta</button><button class="bt" id="vPlay">Jugar juntos</button><button class="bt ghost2" id="vBye">Despedir</button></div></div>
 <div id="battleBox" aria-live="polite">
@@ -744,8 +771,6 @@
   <button class="bt ghost2" id="tkQuit" type="button">Terminar</button>
 </div>
 <div id="goneBox"><button class="primary" id="rescue">Buscarlo (40 monedas)</button><button class="ghost" id="bye">Despedirse</button><div id="byeC"><p>Se irá para siempre de tu lista.</p><button class="primary danger" id="byeYes">Sí, despedirse</button></div></div>
-<div class="xpbar" id="xpBar"><div class="top"><span id="xpL">Nivel 1</span><b id="xpN">0 / 60 exp</b></div><div class="bar"><i id="xpI"></i></div><small id="xpH"></small></div>
-<div class="mis" id="mis"><div class="mh"><b>Misiones de hoy</b><small id="misS"></small></div><ul id="misL"></ul></div>
 <div class="stats" id="stats"></div>
 <div class="stip" id="statTip" role="status" aria-live="polite"><button type="button" class="x" id="stipX" aria-label="Cerrar ayuda">×</button><b id="stipT"></b><p id="stipUp"></p><p id="stipDn"></p><p id="stipNow"></p></div>
 <div class="acts">
@@ -763,8 +788,11 @@
   <button id="aAlbum"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Álbum</button>
   <button id="aNews" class="wide"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="15" height="16" rx="1.5"/><path d="M18 8h3v10a2 2 0 0 1-4 0V8"/><path d="M6 8h9M6 12h4M6 16h4M12 12h3v4h-3z"/></svg><span>Noticias del día<b id="newsDot" aria-label="hay noticias nuevas"></b></span></button>
 </div>
+<div class="xpbar" id="xpBar"><div class="top"><span id="xpL">Nivel 1</span><b id="xpN">0 / 60 exp</b></div><div class="bar"><i id="xpI"></i></div><small id="xpH"></small></div>
+<div class="mis" id="mis"><div class="mh"><b>Misiones de hoy</b><small id="misS"></small></div><ul id="misL"></ul></div>
 <h3>Diario</h3>
 <ul id="log"></ul>
+</div>
 </div>
 
 <div class="modal" id="mAdopt" role="dialog" aria-modal="true" aria-labelledby="adH">
@@ -777,6 +805,7 @@
   <span class="lb">Pelaje</span>
   <div class="coats" id="coats1"></div>
   <button class="primary" id="adopt">Adoptar</button>
+  <div class="gbox" id="gBox2"><button class="gbtn" id="gIn2" type="button">Ya tengo una mascota: entrar con Google</button><p class="note" id="gMsg2" role="status" aria-live="polite"></p></div>
   <button class="ghost plain" id="adClose">Cancelar</button>
  </div>
 </div>
@@ -837,7 +866,7 @@
   <div class="sh"><h2 id="shH">Tienda</h2><span class="pill" id="shCoins">0</span></div>
   <p>Cada día recibes 100 monedas. Cada 12 horas de buen cuidado, +30 por mascota.</p>
   <div class="redeem"><label for="rcIn">¿Tienes un código de monedas?</label><div class="rrow"><input type="text" id="rcIn" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="GATO-…"><button class="bt" id="rcGo" type="button">Canjear</button></div><p class="note" id="rcMsg" aria-live="polite"></p></div>
-  <div class="tabs" role="tablist"><button id="tab-things" role="tab" aria-selected="true">Cosas</button><button id="tab-clothes" role="tab" aria-selected="false">Ropa</button><button id="tab-futbol" role="tab" aria-selected="false">Fútbol</button><button id="tab-moves" role="tab" aria-selected="false">Ataques</button></div>
+  <div class="tabs" role="tablist"><button id="tab-things" role="tab" aria-selected="true">Cosas</button><button id="tab-clothes" role="tab" aria-selected="false">Ropa</button><button id="tab-cost" role="tab" aria-selected="false">Disfraces</button><button id="tab-futbol" role="tab" aria-selected="false">Fútbol</button><button id="tab-moves" role="tab" aria-selected="false">Ataques</button></div>
   <ul class="list" id="shopList"></ul>
   <button class="primary" data-close>Cerrar</button>
  </div>
@@ -888,7 +917,9 @@
   <label for="myCode">Tu código</label>
   <textarea id="myCode" rows="3" readonly></textarea>
   <div class="row"><button class="bt" id="cpMy" type="button">Copiar</button><button class="bt alt" id="shMy" type="button">Compartir</button></div>
-  <label for="fIn">Código de un amigo o regalo</label>
+  <div class="reto"><span class="lb">Reto de batalla</span><p class="note">Crea un código con el nivel y los ataques de tu mascota. Tu amigo lo pega aquí abajo y pelea contra ella en su teléfono. Es amistoso: nadie queda herido.</p><button class="bt" id="mkReto" type="button">Crear código de reto</button>
+  <div id="retoOut"><textarea id="retoTxt" rows="3" readonly aria-label="Código de reto"></textarea><div class="row"><button class="bt" id="cpReto" type="button">Copiar</button><button class="bt alt" id="shReto" type="button">Compartir</button></div></div></div>
+  <label for="fIn">Código de un amigo, regalo o reto</label>
   <textarea id="fIn" rows="3" placeholder="Pega aquí el código o el enlace" autocomplete="off" spellcheck="false"></textarea>
   <button class="primary" id="fAdd" type="button">Agregar</button>
   <p class="fmsg" id="fMsg" aria-live="polite"></p>
@@ -896,7 +927,7 @@
   <div class="sh"><span class="lb">Tus amigos</span><button class="bt ghost2" id="buyCk" type="button">Comprar galletas</button></div>
   <p class="note" id="ckN"></p>
   <ul class="list friends" id="friendList"></ul>
-  <p class="note">Los códigos solo llevan el nombre, pelaje y ropa del gato. No se envía nada a ningún servidor.</p>
+  <p class="note">Los códigos solo llevan el nombre, pelaje y ropa de tu mascota (y, en los retos, su nivel y ataques). No se envía nada a ningún servidor.</p>
   <button class="primary" data-close>Cerrar</button>
  </div>
 </div>
@@ -916,6 +947,14 @@
   <p class="note">Velocidad del tiempo: toca el reloj de arriba (x1 → x10 → x60).</p>
   <button class="ghost" id="syncT" type="button">Volver a la hora real</button>
   <p class="note" id="eggN"></p>
+  <div class="bk gbox" id="gBox">
+    <h3>Cuenta de Google</h3>
+    <p class="note" id="gP">Entra con Google para guardar tu partida y seguirla en otro teléfono o computador. Se guarda en un espacio privado de tu propio Google Drive: Gatoworld no ve tu correo ni tus otros archivos.</p>
+    <button class="gbtn" id="gIn" type="button">Entrar con Google</button>
+    <p class="note" id="gMsg" role="status" aria-live="polite"></p>
+    <div id="gAsk"><p id="gAskP"></p><button class="primary" id="gUse" type="button">Usar la partida de Google</button><button class="ghost" id="gKeep" type="button">Quedarme con la de este dispositivo y reemplazar la de Google</button></div>
+    <div id="gOn"><button class="ghost plain" id="gOut" type="button">Cerrar sesión</button><button class="ghost" id="gDel" type="button">Borrar mi partida de Google</button></div>
+  </div>
   <div class="bk">
     <h3>Copia de seguridad</h3>
     <p class="note">Guarda tu partida en un código para pasarla a otro teléfono o navegador. Guárdalo en tus notas: quien tenga el código puede cargar tu partida.</p>
@@ -939,6 +978,18 @@
   <div class="mini" id="miBox"></div>
   <p class="mres" id="miRes" role="status" aria-live="polite"></p>
   <div class="mrow"><button class="bt" id="miGo" type="button">Girar</button><button class="ghost" id="miClose" type="button">Cerrar</button></div>
+ </div>
+</div>
+
+<div class="modal" id="mHuerto" role="dialog" aria-modal="true" aria-labelledby="huH">
+ <div class="sheet">
+  <div class="sh"><h2 id="huH">Huerto</h2><span class="pill" id="huCoins">0</span></div>
+  <p id="huP"></p>
+  <ul class="list" id="hoList"></ul>
+  <span class="lb" id="hoCL">Tu cosecha</span>
+  <ul class="list" id="hoCrop"></ul>
+  <p class="mres" id="hoRes" role="status" aria-live="polite"></p>
+  <button class="primary" data-close>Cerrar</button>
  </div>
 </div>
 
