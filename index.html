@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cría tu gato</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self'; img-src 'self' data: https://imagenes.elpais.com https://s.france24.com https://e00-elmundo.uecdn.es https://i.blogs.es https://ichef.bbci.co.uk; font-src 'self'; connect-src 'self' https://jisbej28.github.io https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; img-src 'self' data: https://imagenes.elpais.com https://s.france24.com https://e00-elmundo.uecdn.es https://i.blogs.es https://ichef.bbci.co.uk; font-src 'self'; connect-src 'self' https://jisbej28.github.io https://gatoworld.netlify.app https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin">
 <meta name="description" content="Mascota virtual: adopta un gato o un perro, ponle nombre y cuídalo dándole comida, agua y cariño. Duerme de noche según tu hora real.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#211916" media="(prefers-color-scheme: dark)">
@@ -805,7 +805,7 @@
   <span class="lb">Pelaje</span>
   <div class="coats" id="coats1"></div>
   <button class="primary" id="adopt">Adoptar</button>
-  <div class="gbox" id="gBox2"><button class="gbtn" id="gIn2" type="button">Ya tengo una mascota: entrar con Google</button><p class="note" id="gMsg2" role="status" aria-live="polite"></p></div>
+  <div class="gbox" id="gBox2"><p class="note">¿Ya tienes una mascota? Entra con tu cuenta:</p><div id="gBtn2"></div><p class="note" id="gMsg2" role="status" aria-live="polite"></p></div>
   <button class="ghost plain" id="adClose">Cancelar</button>
  </div>
 </div>
@@ -949,11 +949,11 @@
   <p class="note" id="eggN"></p>
   <div class="bk gbox" id="gBox">
     <h3>Cuenta de Google</h3>
-    <p class="note" id="gP">Entra con Google para guardar tu partida y seguirla en otro teléfono o computador. Se guarda en un espacio privado de tu propio Google Drive: Gatoworld no ve tu correo ni tus otros archivos.</p>
-    <button class="gbtn" id="gIn" type="button">Entrar con Google</button>
+    <p class="note" id="gP">Entra con Google para guardar tu partida y seguirla en otro teléfono o computador. Guardamos solo tu partida y un número que te identifica en Google: ni tu correo, ni tu nombre. Puedes borrarla cuando quieras.</p>
+    <div id="gBtn"></div><button class="gbtn" id="gIn" type="button" hidden>Guardar ahora</button>
     <p class="note" id="gMsg" role="status" aria-live="polite"></p>
-    <div id="gAsk"><p id="gAskP"></p><button class="primary" id="gUse" type="button">Usar la partida de Google</button><button class="ghost" id="gKeep" type="button">Quedarme con la de este dispositivo y reemplazar la de Google</button></div>
-    <div id="gOn"><button class="ghost plain" id="gOut" type="button">Cerrar sesión</button><button class="ghost" id="gDel" type="button">Borrar mi partida de Google</button></div>
+    <div id="gAsk"><p id="gAskP"></p><button class="primary" id="gUse" type="button">Usar la partida de mi cuenta</button><button class="ghost" id="gKeep" type="button">Quedarme con la de este dispositivo y reemplazar la de mi cuenta</button></div>
+    <div id="gOn"><button class="ghost plain" id="gOut" type="button">Cerrar sesión</button><button class="ghost" id="gDel" type="button">Borrar la partida de mi cuenta</button></div>
   </div>
   <div class="bk">
     <h3>Copia de seguridad</h3>
