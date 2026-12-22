@@ -31,6 +31,7 @@
   <button class="icon" id="gear" aria-label="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 <button type="button" class="rel" id="relBanner" aria-label="Ver novedades de Gatoworld"><span class="relv" id="relV">v5.0</span><span class="relt" id="relT">Novedades</span><b id="relNew">Nuevo</b><span class="rela" aria-hidden="true">›</span></button>
+<div id="gBar"><button type="button" id="gGo"><span class="gg" aria-hidden="true">G</span><span id="gBarT">Entra con Google y guarda tu partida</span></button><button type="button" id="gNo" aria-label="Ahora no, ocultar este aviso">×</button></div>
 <nav class="chips scroll" id="chips" aria-label="Tus mascotas"></nav>
 <nav class="chips rooms scroll" id="roomChips" aria-label="Ambientes de la casa"></nav>
 </div>
@@ -795,6 +796,16 @@
 </div>
 </div>
 
+<div class="modal" id="mLogin" role="dialog" aria-modal="true" aria-labelledby="lgH">
+ <div class="sheet">
+  <h2 id="lgH" tabindex="-1">Inicia sesión</h2>
+  <p id="lgP"></p>
+  <div id="gBtn3"></div><p class="note gwait" id="gWait3">Cargando el botón de Google…</p><button class="gbtn" id="gTry3" type="button" hidden>Reintentar</button>
+  <p class="note" id="gMsg3" role="status" aria-live="polite"></p>
+  <p class="note">Guardamos solo tu partida y un número que te identifica en Google: ni tu correo, ni tu nombre. <a href="privacidad.html" target="_blank" rel="noopener noreferrer">Privacidad</a></p>
+  <button class="ghost plain" id="lgNo" type="button">Jugar sin cuenta</button>
+ </div>
+</div>
 <div class="modal" id="mAdopt" role="dialog" aria-modal="true" aria-labelledby="adH">
  <div class="sheet">
   <h2 id="adH">Adopta un gato</h2>
@@ -805,7 +816,7 @@
   <span class="lb">Pelaje</span>
   <div class="coats" id="coats1"></div>
   <button class="primary" id="adopt">Adoptar</button>
-  <div class="gbox" id="gBox2"><p class="note">¿Ya tienes una mascota? Entra con tu cuenta:</p><div id="gBtn2"></div><p class="note" id="gMsg2" role="status" aria-live="polite"></p></div>
+  <div class="gbox" id="gBox2"><p class="note">¿Ya tienes una mascota? Entra con tu cuenta:</p><div id="gBtn2"></div><p class="note gwait" id="gWait2">Cargando el botón de Google…</p><button class="gbtn" id="gTry2" type="button" hidden>Reintentar</button><p class="note" id="gMsg2" role="status" aria-live="polite"></p></div>
   <button class="ghost plain" id="adClose">Cancelar</button>
  </div>
 </div>
@@ -950,7 +961,8 @@
   <div class="bk gbox" id="gBox">
     <h3>Cuenta de Google</h3>
     <p class="note" id="gP">Entra con Google para guardar tu partida y seguirla en otro teléfono o computador. Guardamos solo tu partida y un número que te identifica en Google: ni tu correo, ni tu nombre. Puedes borrarla cuando quieras. <a href="privacidad.html" target="_blank" rel="noopener noreferrer">Privacidad</a></p>
-    <div id="gBtn"></div><button class="gbtn" id="gIn" type="button" hidden>Guardar ahora</button>
+    <div id="gBtn"></div><p class="note gwait" id="gWait">Cargando el botón de Google…</p><button class="gbtn" id="gTry" type="button" hidden>Reintentar</button>
+    <p class="note" id="gAlt" hidden>El ingreso con Google está en el sitio principal. Para llevar esta partida, copia tu código en «Copia de seguridad», aquí abajo, y pégalo allá. <a href="https://gatoworld.netlify.app/" target="_blank" rel="noopener noreferrer">Ir a gatoworld.netlify.app</a></p><button class="gbtn" id="gIn" type="button" hidden>Guardar ahora</button>
     <p class="note" id="gMsg" role="status" aria-live="polite"></p>
     <div id="gAsk"><p id="gAskP"></p><button class="primary" id="gUse" type="button">Usar la partida de mi cuenta</button><button class="ghost" id="gKeep" type="button">Quedarme con la de este dispositivo y reemplazar la de mi cuenta</button></div>
     <div id="gOn"><button class="ghost plain" id="gOut" type="button">Cerrar sesión</button><button class="ghost" id="gDel" type="button">Borrar la partida de mi cuenta</button></div>

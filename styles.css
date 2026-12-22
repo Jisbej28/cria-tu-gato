@@ -835,4 +835,13 @@ header{padding-top:8px;gap:8px;flex-wrap:wrap}h1{font-size:22px}
 /* pagina de privacidad */
 .doc{padding:24px 20px max(32px,env(safe-area-inset-bottom));display:block;max-width:680px}.doc h2{font-size:19px;margin:24px 0 6px}.doc p,.doc li{line-height:1.55}.doc a{color:inherit;text-underline-offset:3px}
 /* boton de Google: se oculta el provisorio, que nuestra CSP deja sin estilos, hasta que llega el definitivo */
-#gBtn,#gBtn2{min-height:44px;margin-top:12px;overflow:hidden}#gBtn[hidden],#gBtn2[hidden]{display:none}#gBtn>div>div,#gBtn2>div>div{display:none}#gBtn iframe,#gBtn2 iframe{color-scheme:light}
+#gBtn,#gBtn2,#gBtn3{min-height:44px;margin-top:12px;overflow:hidden}#gBtn[hidden],#gBtn2[hidden],#gBtn3[hidden]{display:none}#gBtn>div>div,#gBtn2>div>div,#gBtn3>div>div{display:none}#gBtn iframe,#gBtn2 iframe,#gBtn3 iframe{color-scheme:light}
+/* aviso para entrar con Google */
+#gBar{display:none;align-items:center;margin:0 16px 8px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}#gBar.on{display:flex}
+#gBar button{border:0;background:none;color:var(--ink);cursor:pointer;font:700 13.5px system-ui,"Segoe UI",Roboto,sans-serif;min-height:44px}
+#gGo{flex:1;display:flex;align-items:center;gap:10px;padding:0 4px 0 10px;text-align:left}#gNo{flex:none;width:44px;font-size:20px;color:var(--mute)}
+#gBar button:focus-visible{outline:3px solid var(--acc);outline-offset:-2px;border-radius:999px}
+.gg{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#1a73e8;border:1px solid #dadce0;font-weight:800}
+.gwait[hidden],#gAlt[hidden],#gP[hidden]{display:none}
+#lgH:focus{outline:none}
+#mLogin .note{margin-top:10px}#gMsg3:empty{display:none}

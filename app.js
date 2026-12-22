@@ -90,6 +90,7 @@ const ILL={
 };
 /* Versiones publicadas (cada una es un release en GitHub). La primera es la más nueva. */
 const RELEASES=[
+ {v:'15.1',d:'2026-12-22',t:'Entrar con Google, más fácil',n:['Al abrir el juego aparece un menú para iniciar sesión con Google. También puedes jugar sin cuenta.','Si aún no has entrado, un aviso en la pantalla principal te lleva directo al botón de Google. Puedes ocultarlo.','Si el botón de Google no carga, el juego te avisa y te deja reintentar.']},
  {v:'15.0',d:'2026-12-22',t:'Tu partida en tu cuenta',n:['Entra con Google desde Ajustes para guardar tu partida y seguirla en otro teléfono o computador. Es opcional y funciona en gatoworld.netlify.app.','Si tienes dos partidas distintas, el juego te pregunta cuál seguir. Nunca reemplaza una sin avisar.','No guardamos tu correo ni tu nombre, y puedes borrar la partida de tu cuenta cuando quieras.']},
  {v:'14.0',d:'2026-12-22',t:'Huerto, disfraces, retos y pantalla completa',n:['Se adapta a tu pantalla: celular vertical y horizontal (iPhone y Android), tablet y computador, donde la escena ocupa toda la altura. Hay un botón de pantalla completa donde el navegador lo permite.','Huerto en el jardín: planta hierba gatera, zanahorias, frutillas y girasoles, riégalos (la lluvia también riega) y cosecha. La cosecha se la das a tu mascota.','Disfraces de temporada: flotador en verano, reno en diciembre, hongo en otoño, oso polar en invierno, abeja en primavera, chupalla y manta para el 18 y calabaza para Halloween. Se compran solo en su temporada y después los usa cuando quieras.','Retos entre amigos: crea un código de reto con el nivel y los ataques de tu mascota. Tu amigo lo pega en Amigos y pelea contra ella en su teléfono. Es amistoso: nadie queda herido.','Tres misiones nuevas: regar, cosechar y pelear un reto.']},
  {v:'13.0',d:'2026-12-21',t:'Baño, pájaros y golosinas',n:['Baño: enjabona a tu mascota pasando el dedo, enjuágala con la ducha y mira cómo se sacude. Sube la salud y quita las pulgas.','Comedero de pájaros en el jardín: llénalo de semillas y llegan aves chilenas (chincol, zorzal, diuca, chercán, loica, tordo y picaflor). Cada ave nueva da 5 monedas y queda en el álbum.','Atrapa golosinas: caen premios y mueves a tu mascota para atraparlos. Esquiva lo tóxico: chocolate para los perros y cebolla para los gatos.','Tres misiones nuevas: baño, pájaros y golosinas.']},
@@ -2844,6 +2845,7 @@ function openNews(){
 /* ================= novedades (releases) ================= */
 const REL_URL='https://github.com/Jisbej28/cria-tu-gato/releases';
 function renderRelBanner(){
+  gBar();
   const r=RELEASES[0],isNew=!!G&&G.relSeen!==r.v;
   $('relV').textContent='v'+r.v;$('relT').textContent=(isNew?'Nueva versión: ':'')+r.t+' · ver novedades';
   $('relNew').classList.toggle('on',isNew);$('relBanner').classList.toggle('fresh',isNew);
@@ -3662,6 +3664,11 @@ document.querySelectorAll('.modal').forEach(m=>{
   if(m.id==='mHi'){
     m.addEventListener('click',e=>{if(e.target===m)closeHi()});
     m.addEventListener('keydown',e=>{if(e.key==='Escape')closeHi()});
+    return;
+  }
+  if(m.id==='mLogin'){
+    m.addEventListener('click',e=>{if(e.target===m)logSkip()});
+    m.addEventListener('keydown',e=>{if(e.key==='Escape')logSkip()});
     return;
   }
   m.addEventListener('click',e=>{if(e.target===m&&(m.id!=='mAdopt'||(G&&G.cats.length)))closeAll()});
@@ -4748,29 +4755,76 @@ let gReady=false,gLoading=false,gTok='',gExp=0,gRev=0,gSync=false,gBusy=false,gP
 // marca: última versión que este dispositivo guardó o cargó
 const gMark=v=>{try{if(v===undefined)return Math.floor(num(+localStorage.getItem(G_MARK),0,0,2e9));if(v)localStorage.setItem(G_MARK,String(v));else localStorage.removeItem(G_MARK)}catch(e){}return 0};
 const gAlive=()=>!!gTok&&Date.now()<gExp;
-function gSay(t){$('gMsg').textContent=t;$('gMsg2').textContent=t}
+function gSay(t){$('gMsg').textContent=t;$('gMsg2').textContent=t;$('gMsg3').textContent=t}
+// aviso en la pantalla principal para quien aún no entra; «ahora no» lo oculta 7 días
+const G_NO='criaGato.gno';
+let gShown=false,gBad=false,gChk=0;
+function gBar(){
+  let t=0;try{t=+localStorage.getItem(G_NO)||0}catch(e){}
+  $('gBar').classList.toggle('on',!!(G&&G.cats.length)&&!gAlive()&&!(t>Date.now()-6048e5&&t<=Date.now()));
+  $('gBarT').textContent=!G_ON?'Guarda tu partida con Google en el sitio principal':gMark()?'Vuelve a entrar con Google para seguir guardando':'Entra con Google y guarda tu partida';
+}
+$('gGo').onclick=()=>{openSet();$('gBox').scrollIntoView({block:'center'})};
+$('gNo').onclick=()=>{try{localStorage.setItem(G_NO,String(Date.now()))}catch(e){}gBar()};
+// dibuja el botón oficial en la ventana abierta; si en 8 segundos no se ve, ofrece reintentar
+const gSee=()=>['gBtn','gBtn2','gBtn3'].some(i=>[...$(i).querySelectorAll('iframe,button')].some(e=>e.offsetHeight>20));
+function gDraw(){
+  if(!G_ON||gAlive()) return;
+  gShown=false;gBad=false;gUI();
+  if(gReady) for(const i of['gBtn','gBtn2','gBtn3']) if($(i).offsetParent) window.google.accounts.id.renderButton($(i),{type:'standard',theme:'outline',size:'large',text:'signin_with',shape:'pill',locale:'es-419',width:240});
+  const t0=Date.now();clearInterval(gChk);
+  gChk=setInterval(()=>{
+    if(gAlive()){clearInterval(gChk);return}
+    if(gSee()){clearInterval(gChk);gShown=true;gUI()}
+    else if(Date.now()-t0>8000) gFailBtn();
+  },250);
+}
+function gFailBtn(){clearInterval(gChk);gBad=true;gUI();gSay('No pudimos mostrar el botón de Google. Revisa tu conexión o si un bloqueador lo impide para este sitio.')}
+for(const i of['gTry','gTry2','gTry3']) $(i).onclick=()=>{gSay('');gLoad()};
 function gUI(){
   const a=gAlive();
-  for(const i of['gBox','gBox2']) $(i).classList.toggle('on',G_ON);
-  for(const i of['gBtn','gBtn2']) $(i).hidden=a;
+  $('gBox').classList.add('on');$('gBox2').classList.toggle('on',G_ON);$('gAlt').hidden=G_ON;$('gP').hidden=!G_ON;
+  const w=G_ON&&!a&&!gShown&&!gBad;
+  for(const i of['','2','3']){$('gBtn'+i).hidden=!G_ON||a||gBad;$('gWait'+i).hidden=!w;$('gTry'+i).hidden=!G_ON||a||!gBad}
+  gBar();
   $('gIn').hidden=!a||!!gPend;$('gIn').disabled=gBusy;
   $('gOn').classList.toggle('on',a);$('gAsk').classList.toggle('on',!!gPend);
 }
-// la biblioteca oficial de Google se carga recién al abrir Ajustes o la adopción
+// menú para iniciar sesión al abrir el juego; «jugar sin cuenta» lo oculta 7 días, salvo a quien ya guardaba en su cuenta
+const G_SKIP='criaGato.gmenu',logOn=()=>$('mLogin').classList.contains('on');
+function logWant(){
+  if(!G_ON||gAlive()||(G&&G.cats.length&&(/^#(amigo|regalo|reto)=/.test(location.hash)||getPending()))) return false;
+  if(gMark()) return true;
+  let t=0;try{t=+localStorage.getItem(G_SKIP)||0}catch(e){}
+  return !(t>Date.now()-6048e5&&t<=Date.now());
+}
+function openLogin(){
+  const back=!!gMark();
+  $('lgH').textContent=back?'¡Hola de nuevo!':'Inicia sesión';
+  $('lgP').textContent=back?'Entra con Google para seguir guardando tu partida en tu cuenta.':'Entra con Google para guardar tu partida y seguirla en otro teléfono o computador.';
+  openSheet('mLogin');gUI();gLoad();$('lgH').focus();
+}
+// lo que toca después del menú: adoptar, la dedicatoria o jugar
+function logNext(){if(!G||!G.cats.length)openAdopt();else if(hiPending())openHi();else closeAll()}
+function logSkip(){try{localStorage.setItem(G_SKIP,String(Date.now()))}catch(e){}logNext()}
+function logDone(){if(gPend&&G&&G.cats.length){openSet();$('gBox').scrollIntoView({block:'center'})}else{logNext();if(!gPend&&G&&G.cats.length)msg('¡Listo! Tu partida se guarda en tu cuenta.')}}
+$('lgNo').onclick=logSkip;
+// la biblioteca oficial de Google se carga recién al mostrar un botón para entrar
 function gLoad(){
-  if(!G_ON||gReady||gLoading) return;
-  gLoading=true;gSay('Conectando con Google…');
+  if(!G_ON||gAlive()) return;
+  gDraw();
+  if(gReady||gLoading) return;
+  gLoading=true;
   const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
   s.onload=()=>{
     gLoading=false;
     try{
       const id=window.google.accounts.id;
       id.initialize({client_id:GOOGLE_ID,callback:gGot,ux_mode:'popup',auto_select:false});
-      for(const i of['gBtn','gBtn2']) id.renderButton($(i),{type:'standard',theme:'outline',size:'large',text:'signin_with',shape:'pill',locale:'es-419',width:240});
-      gReady=true;gSay('');
-    }catch(e){gSay('No se pudo preparar el ingreso con Google.')}
+      gReady=true;gSay('');gDraw();
+    }catch(e){gFailBtn()}
   };
-  s.onerror=()=>{gLoading=false;s.remove();gSay('No se pudo conectar con Google. Revisa tu conexión.')};
+  s.onerror=()=>{gLoading=false;s.remove();gFailBtn()};
   document.head.appendChild(s);
 }
 function gGot(r){
@@ -4794,7 +4848,7 @@ function gFail(e){
   const k=e&&e.message;
   gSay(k==='401'?'Tu ingreso venció. Vuelve a entrar con Google para seguir guardando.':k==='413'?'Tu partida es demasiado grande para guardarla en tu cuenta. Sigue guardada en este dispositivo.':'No se pudo guardar en tu cuenta. Tu partida sigue guardada en este dispositivo.');
 }
-async function gRun(fn){if(gBusy)return;gBusy=true;gUI();try{await fn()}catch(e){gFail(e)}finally{gBusy=false;gUI()}}
+async function gRun(fn){if(gBusy)return;gBusy=true;gUI();try{await fn()}catch(e){gFail(e)}finally{gBusy=false;gUI();if(!gAlive()&&($('gBox').offsetParent||logOn())&&!gBad){const m=$('gMsg').textContent;gLoad();gSay(m)}if(logOn()&&gAlive()&&gSync)logDone()}}
 const gRevOf=o=>o&&Number.isInteger(o.rev)&&o.rev>=0&&o.rev<=2e9?o.rev:-1;
 async function gSend(){
   save();
@@ -4839,7 +4893,7 @@ $('gUse').onclick=()=>{if(gPend&&gPend.g&&!gBusy){gApply(gPend.g);gUI()}};
 $('gKeep').onclick=()=>{if(gPend&&!gBusy)gRun(async()=>{try{await gSend();gPend=null}catch(e){if(e.message!=='409')throw e;gMark(0);await gCompare()}})};
 function gLeave(t){
   try{window.google.accounts.id.disableAutoSelect()}catch(e){}
-  gTok='';gPend=null;gSync=false;gRev=0;gLast='';gMark(0);gSay(t);gUI();
+  gTok='';gPend=null;gSync=false;gRev=0;gLast='';gMark(0);gUI();gLoad();gSay(t);
 }
 $('gOut').onclick=()=>{if(!gBusy)gLeave('Cerraste la sesión. Tu partida sigue en este dispositivo.')};
 $('gDel').onclick=()=>{
@@ -4885,8 +4939,8 @@ function start(){
   if(G){catchUp();checkDaily()}
   showActive();
   render(true);
-  if(!G||!G.cats.length) openAdopt();
-  else if(hiPending()) openHi();
+  if(logWant()) openLogin();
+  else logNext();
   readHash();
   if(G&&C&&!C.gone){const pend=getPending();if(pend) setTimeout(()=>autoUse(pend),700)}
   loadNewsCache();renderNewsDot();renderRelBanner();setTimeout(()=>fetchNews(false),1500);
