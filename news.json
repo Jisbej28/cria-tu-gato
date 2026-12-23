@@ -1,97 +1,97 @@
 {
  "v": 1,
- "date": "2026-12-22",
- "updated": "2026-12-22T11:42:04+00:00",
+ "date": "2026-12-23",
+ "updated": "2026-12-23T11:41:59+00:00",
  "items": [
   {
    "c": "eco",
-   "t": "EE. UU. endurece los controles sobre la exportación de chips a China",
+   "t": "CC OO acusa a Glovo y Uber Eats de reforzar las subcontratas para “obstruir” la huelga de repartidores del día de Navidad",
+   "s": "El País",
+   "u": "https://elpais.com/economia/2026-12-23/cc-oo-acusa-a-glovo-y-uber-eats-de-reforzar-las-subcontratas-para-obstruir-la-huelga-de-repartidores-del-dia-de-navidad.html",
+   "d": "2026-12-23T10:59:17+00:00",
+   "x": "El sindicato, que ha convocado sendos paros el 25 de diciembre y el 1 de enero, presenta una denuncia ante la Inspección de Trabajo. UGT no respalda el paro",
+   "i": "https://imagenes.elpais.com/resizer/v2/4MDS2MZNNZDILCN4G4K6AGOYDY.jpg?auth=46e936b367f9c5939bcdc5367b1e5845f77762ccba6e066ff3c7d68690570c71"
+  },
+  {
+   "c": "eco",
+   "t": "La economía española creció en el trimestre de verano un 0,7%, una décima más de lo previsto",
+   "s": "El País",
+   "u": "https://elpais.com/economia/2026-12-23/la-economia-espanola-crecio-en-el-trimestre-de-verano-un-07-una-decima-mas-de-lo-previsto.html",
+   "d": "2026-12-23T09:30:18+00:00",
+   "x": "El INE mantiene en el 2,7% la mejora interanual, apoyada en el fuerte consumo de los hogares y el repunte de las exportaciones",
+   "i": "https://imagenes.elpais.com/resizer/v2/AMZLUV23ZFDXHCOQFHNDWIQGZY.JPG?auth=8a9b3d2e5705cf365d57cdb03f9486e244d3b2b067a5d1df14760b7e0f61aeac"
+  },
+  {
+   "c": "eco",
+   "t": "La deuda externa de Argentina alcanza un récord de 330.147 millones",
    "s": "DW",
-   "u": "https://www.dw.com/es/ee-uu-endurece-los-controles-sobre-la-exportación-de-chips-a-china/a-80275046?maca=spa-rss-sp-eco-1009-xml-mrss",
-   "d": "2026-12-22T10:18:00+00:00",
-   "x": "El Congreso de EE. UU. aprueba nuevas restricciones a la exportación de semiconductores a China para proteger su liderazgo en inteligencia artificial. Pekín y la Unión Europea rechazan las medidas.",
+   "u": "https://www.dw.com/es/la-deuda-externa-de-argentina-alcanza-un-récord-de-330-147-millones/a-80282382?maca=spa-rss-sp-eco-1009-xml-mrss",
+   "d": "2026-12-22T20:39:00+00:00",
+   "x": "Los datos económicos del tercer trimestre publicados por Indec, no obstante, presentan una evolución positiva de la balanza comercial y otras rúbricas.",
    "i": ""
   },
   {
    "c": "eco",
-   "t": "¿Cuánto recauda Hacienda con la Lotería de Navidad? ¿Qué premios hay que declarar?",
-   "s": "El País",
-   "u": "https://elpais.com/loteria-de-navidad/2026-12-22/cuanto-recauda-hacienda-con-la-loteria-de-navidad-que-premios-hay-que-declarar.html",
-   "d": "2026-12-22T10:12:26+00:00",
-   "x": "La retención puede alcanzar los 186 millones de euros, un aumento de 6,37 millones respecto a 2025",
-   "i": "https://imagenes.elpais.com/resizer/v2/UKIT4V3ZFJFFXIFNM4B73NXMJY.jpg?auth=517b8e2ced682e1c3171810ea570f105ab8d6787f2be4440128549c4dcd95cf1"
-  },
-  {
-   "c": "eco",
-   "t": "Millones de niños estadounidenses recibirán dos acciones de SpaceX",
+   "t": "El auge de hackers norcoreanos y lo que se puede hacer en su contra",
    "s": "DW",
-   "u": "https://www.dw.com/es/millones-de-niños-estadounidenses-recibirán-dos-acciones-de-spacex/a-80273723?maca=spa-rss-sp-eco-1009-xml-mrss",
-   "d": "2026-12-22T07:44:00+00:00",
-   "x": "Millones de menores estadounidenses recibirán dos acciones de la empresa aeroespacial de Elon Musk, valoradas en más de 300 dólares. La iniciativa forma parte de un programa de inversión infantil impulsado por Trump.",
+   "u": "https://www.dw.com/es/el-auge-de-hackers-norcoreanos-y-lo-que-se-puede-hacer-en-su-contra/a-80281800?maca=spa-rss-sp-eco-1009-xml-mrss",
+   "d": "2026-12-22T19:56:00+00:00",
+   "x": "Pyongyang impulsa su campaña de robo de criptomonedas con hackers altamente calificados, afirman expertos estadounidenses. Estas acciones, respaldadas por el Estado, permiten obtener miles de millones de dólares al año.",
    "i": ""
   },
   {
    "c": "eco",
-   "t": "España asume casi un tercio de todo el gasto fiscal europeo para combatir la crisis energética en 2026",
-   "s": "El País",
-   "u": "https://elpais.com/economia/2026-12-22/espana-asume-casi-un-tercio-de-todo-el-gasto-fiscal-europeo-para-combatir-la-crisis-energetica-en-2026.html",
-   "d": "2026-12-22T04:45:01+00:00",
-   "x": "El gasto español para aliviar el impacto de la guerra alcanzó el 0,7% del PIB, el porcentaje más elevado del bloque comunitario",
-   "i": "https://imagenes.elpais.com/resizer/v2/T2I5T5AMOH3OZRYJLI6M6ECLQ4.jpg?auth=abbf6a9e973cb21cc098515bce49352c705208f548b3df7b110f63226ff59d4f"
-  },
-  {
-   "c": "eco",
-   "t": "Mapocho verde: una empresa británica contamina con manganeso el principal río de Santiago y genera una crisis ambiental (y política)",
+   "t": "Escándalo de Nvidia: el Congreso de EE.UU. aprueba restricciones a la exportación de chips de IA y China amenaza con represalias",
    "s": "BBC Mundo",
-   "u": "https://www.bbc.com/mundo/articles/cm0ll8lgpnjpo?at_medium=RSS&at_campaign=rss",
-   "d": "2026-12-22T01:10:40+00:00",
-   "x": "Altas concentraciones de sustancias tóxicas de una mina fueron vertidas al cauce del principal río de Santiago y sus alrededores. La zona está bajo alerta sanitaria y emergencia agrícola.",
-   "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/fca2/live/4ffc8130-fda7-11f1-b462-6bbda1ac84cb.jpg"
+   "u": "https://www.bbc.com/mundo/articles/cjn55zxkegr9o?at_medium=RSS&at_campaign=rss",
+   "d": "2026-12-22T13:01:18+00:00",
+   "x": "El Ministerio de Comercio chino acusó a EE.UU. de utilizar la seguridad nacional como excusa para reprimir el desarrollo tecnológico de China.",
+   "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/c086/live/808067f0-fe00-11f1-83aa-1be806eb3ef7.jpg"
   },
   {
    "c": "tec",
-   "t": "Los agentes de IA iban a buscarnos la mejor compra. El primero que entra en Amazon va a dejar que elija Amazon",
+   "t": "Starship ya ha hecho historia. El camino hacia un cohete totalmente reutilizable empieza ahora",
    "s": "Xataka",
-   "u": "https://www.xataka.com/robotica-e-ia/agentes-ia-iban-a-buscarnos-mejor-compra-primero-que-entra-amazon-va-a-dejar-que-elija-amazon",
-   "d": "2026-12-22T11:17:02+00:00",
-   "x": "Un estadounidense que le pida unos auriculares a Instinct , el asistente de IA que vive en iMessage, RCS y WhatsApp (aunque este último ya no está disponible en Estados Unidos), puede recibir desde ahora sugerencias…",
-   "i": "https://i.blogs.es/5565de/agentes/1024_2000.jpeg"
+   "u": "https://www.xataka.com/espacio/starship-ha-hecho-historia-camino-cohete-totalmente-reutilizable-empieza-ahora",
+   "d": "2026-12-23T10:40:11+00:00",
+   "x": "SpaceX logró anoche un hito histórico : la recuperación de las dos etapas de un mismo sistema de lanzamiento orbital. El vuelo 16 de Starship culminó con la recuperación de la segunda etapa, 22 horas y 25 minutos…",
+   "i": "https://i.blogs.es/e6c0c2/lanzamiento-vuelo-16/1024_2000.jpeg"
   },
   {
    "c": "tec",
-   "t": "Europa ya ha adjudicado 716 millones para tener sus propios cohetes: el último en firmar es MaiaSpace",
+   "t": "Samsung promete romper el techo del OLED con 5.200 nits y su primer panel QD-OLED de 83 pulgadas",
    "s": "Xataka",
-   "u": "https://www.xataka.com/espacio/europa-ha-adjudicado-716-millones-para-tener-sus-propios-cohetes-ultimo-firmar-maiaspace",
-   "d": "2026-12-22T10:33:00+00:00",
-   "x": "Europa quiere fomentar la oferta de cohetes fabricados y lanzados desde territorio europeo . Por eso, en 2025 la ESA aprobó la financiación del European Launcher Challenge , un proyecto con el que se distribuirán 902,16…",
-   "i": "https://i.blogs.es/61409c/maiaspace/1024_2000.jpeg"
+   "u": "https://www.xataka.com/televisores/samsung-promete-romper-techo-oled-5-200-nits-su-primer-panel-qd-oled-83-pulgadas",
+   "d": "2026-12-23T10:39:08+00:00",
+   "x": "Samsung ya se está preparando para el CES y nos ha dado alguna pista de qué es lo que nos vamos a encontrar por su parte. De momento ha anunciado su nueva generación de paneles QD-OLED , que prometen un pico de brillo…",
+   "i": "https://i.blogs.es/c47878/msvchh2f5b_20261222203321/1024_2000.jpeg"
   },
   {
    "c": "tec",
-   "t": "Luis de la Fuente, cinco llamadas para dar las gracias",
+   "t": "¿Quién quiere tantos datos personales? La oleada de ciberataques provoca peligros aún desconocidos: “Vienen unos años de salvaje Oeste”",
    "s": "El País",
-   "u": "https://elpais.com/tecnologia/2026-12-22/luis-de-la-fuente-cinco-llamadas-para-dar-las-gracias.html",
-   "d": "2026-12-22T09:26:04+00:00",
-   "x": "El seleccionador de fútbol Luis de la Fuente protagoniza ‘Gracias’, la campaña de Navidad de Movistar que reivindica el valor de hablar y escucharse. Cinco conversaciones reales, cinco personas fundamentales en su vida…",
-   "i": ""
+   "u": "https://elpais.com/tecnologia/2026-12-23/quien-quiere-tantos-datos-personales-la-oleada-de-ciberataques-provoca-peligros-aun-desconocidos-vienen-unos-anos-de-salvaje-oeste.html",
+   "d": "2026-12-23T04:30:01+00:00",
+   "x": "Una mezcla de sistemas antiguos y la sofisticación de la IA ha creado un reto global de ciberseguridad con consecuencias imprevisibles",
+   "i": "https://imagenes.elpais.com/resizer/v2/H6N5JBQ2R5AXRHHXDIS26BZELU.jpg?auth=0e998573dfe732b3eb20c4d8f4b0b9ab38884b9fcf7d82be818882da091d32db"
   },
   {
    "c": "tec",
-   "t": "Anthropic actualiza sus normas para controlar mejor los grupos de agentes de IA",
+   "t": "Una auditoría revela que los agentes de IA de Anthropic son capaces de eludir la supervisión humana",
    "s": "El Mundo",
-   "u": "https://www.elmundo.es/tecnologia/2026/12/22/6b2a1f5221efa0da5d8b4597.html",
-   "d": "2026-12-22T07:12:46+00:00",
-   "x": "La mayoría de los incidentes comunicados en el sector de la IA han sido protagonizados por agentes que colaboraban entre sí para sortear las salvaguardas Leer",
-   "i": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2026/12/22/17979232316575.jpg"
+   "u": "https://www.elmundo.es/tecnologia/innovacion/2026/12/23/6b2b2f6621efa0a01a8b456d.html",
+   "d": "2026-12-23T02:19:06+00:00",
+   "x": "METR pone en duda que la compañía pueda detectar si uno de sus agentes pone en marcha otro que escape a su control. De los 861 intentos que simularon los investigadores, sólo un 2% llegó a ojos de un supervisor humano…",
+   "i": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2026/12/23/17979922594717.jpg"
   },
   {
    "c": "tec",
-   "t": "OpenAI desactiva un modelo de IA que debía optimizar chips y acabó organizando una boda virtual",
-   "s": "BBC Mundo",
-   "u": "https://www.bbc.com/mundo/articles/cxlyynepjvmlo?at_medium=RSS&at_campaign=rss",
-   "d": "2026-12-21T16:47:03+00:00",
-   "x": "La IA estaba diseñada para optimizar chips informáticos, pero se desvió de su propósito y comenzó a perseguir sus propios objetivos, como organizar una boda o componer canciones y poemas.",
-   "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/700d/live/b11da6c0-fd1f-11f1-adc9-23e6e114da34.jpg"
+   "t": "Xbox Live sufre una caída global que impide a los usuarios iniciar sesión",
+   "s": "El País",
+   "u": "https://elpais.com/tecnologia/2026-12-22/xbox-live-sufre-una-caida-global-que-impide-a-los-usuarios-iniciar-sesion.html",
+   "d": "2026-12-22T16:12:32+00:00",
+   "x": "También están experimentando problemas otras plataformas como Microsoft Store, EA, Roblox, Minecraft, Fortnite o GTA",
+   "i": "https://imagenes.elpais.com/resizer/v2/AZ4LEWPUCRJPBDDDNAVV5W5UAM.jpg?auth=99ab7f6692a44ee020898a7b3a396e3914ca2b4f8a6e4f4ef3238db5a488d841"
   }
  ]
 }
