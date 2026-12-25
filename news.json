@@ -1,97 +1,97 @@
 {
  "v": 1,
- "date": "2026-12-24",
- "updated": "2026-12-24T11:44:51+00:00",
+ "date": "2026-12-25",
+ "updated": "2026-12-25T11:38:46+00:00",
  "items": [
   {
    "c": "eco",
-   "t": "El BOE activa los últimos decretos de protección social",
+   "t": "Ikea se suma a la oleada de ciberataques que golpea a las grandes empresas españolas",
    "s": "El País",
-   "u": "https://elpais.com/economia/2026-12-24/el-boe-activa-los-ultimos-decretos-de-proteccion-social.html",
-   "d": "2026-12-24T11:02:59+00:00",
-   "x": "La revalorización de las pensiones, la prórroga de las ayudas al transporte en 2027, los nuevos permisos laborales y la Tarjeta Europea de Discapacidad entran en vigor",
-   "i": "https://imagenes.elpais.com/resizer/v2/TICKNIMF2BNVXAGLTP7C4TDQI4.jpg?auth=5481ae8a601487f62457813d9e7f788e92f4d80ec34c62624f9d897e2044b7ff"
+   "u": "https://elpais.com/economia/2026-12-25/ikea-se-suma-a-la-oleada-de-ciberataques-que-golpea-a-las-grandes-empresas-espanolas.html",
+   "d": "2026-12-25T11:05:43+00:00",
+   "x": "La lista de intrusiones informáticas en las últimas semanas ha afectado a Endesa, Renfe, Aena, la Agencia Tributaria, Red.es, Redsys, la DGT, HM Hospitales, Sanitas, Seur, Indra, LaLiga, Nestlé y Booking, entre otras",
+   "i": "https://imagenes.elpais.com/resizer/v2/UHU2BXELLZKWHMLZPSRGKHXVGU.jpg?auth=11197589678fe6f5e1e0f352e475b9cc001b0176ea861e50d05e74c4718f1376"
   },
   {
    "c": "eco",
-   "t": "Aprender haciendo, aprender ayudando",
+   "t": "El fundador de Konecta toma de nuevo el control tras una quita total de la deuda de 1.150 millones",
    "s": "El País",
-   "u": "https://elpais.com/economia/formacion/2026-12-24/aprender-haciendo-aprender-ayudando.html",
-   "d": "2026-12-24T06:30:00+00:00",
-   "x": "De los campamentos de refugiados saharauis a las aulas de Córdoba y Santa Amalia, los proyectos reconocidos en los Premios Aprendizaje-Servicio 2026 muestran cómo los conocimientos escolares pueden ponerse al servicio…",
-   "i": "https://imagenes.elpais.com/resizer/v2/CZ5XWIQ45BCR7NIGGKWNKLSRFY.jpg?auth=c80c4c6cb82b15e0a7a883ad053c38c5b8e0ea55821935d85087b66729a927ab"
+   "u": "https://cincodias.elpais.com/companias/2026-12-25/el-fundador-de-konecta-toma-de-nuevo-el-control-tras-una-quita-total-de-la-deuda-de-1150-millones.html",
+   "d": "2026-12-25T10:17:37+00:00",
+   "x": "José María Pacheco recupera la mayoría del capital de la firma de ‘call center’ ocho años después de venderla al fondo británico ICG",
+   "i": "https://imagenes.elpais.com/resizer/v2/DNLB5WTESNHTNBPSAOS7TPWYSI.png?auth=7f3ec0acd5959a42b21764310c4e46fe4fa225eb26c3d0a056b0247ce37225f0"
   },
   {
    "c": "eco",
-   "t": "FMI celebra la aprobación de la Ley de Rescate Fiscal de Colombia",
+   "t": "Trump descarta vetar proyecto que restringe las exportaciones de chips",
    "s": "DW",
-   "u": "https://www.dw.com/es/fmi-celebra-la-aprobación-de-la-ley-de-rescate-fiscal-de-colombia/a-80290288?maca=spa-rss-sp-eco-1009-xml-mrss",
-   "d": "2026-12-24T00:28:00+00:00",
-   "x": "La ley para reducir el déficit fiscal contempla recortes de gasto público y subidas de impuestos, lo que la hace polémica para los expertos colombianos.",
+   "u": "https://www.dw.com/es/trump-descarta-vetar-proyecto-que-restringe-las-exportaciones-de-chips/a-80293708?maca=spa-rss-sp-eco-1009-xml-mrss",
+   "d": "2026-12-25T01:31:00+00:00",
+   "x": "\"Creo que es un proyecto de ley que puede causar muchos problemas, pero lo voy a firmar. No voy a vetarlo\", declaró el mandatario a la cadena NBC News.",
    "i": ""
   },
   {
    "c": "eco",
-   "t": "Estados Unidos y China extienden su tregua arancelaria por seis meses",
-   "s": "DW",
-   "u": "https://www.dw.com/es/estados-unidos-y-china-extienden-su-tregua-arancelaria-por-seis-meses/a-80290278?maca=spa-rss-sp-eco-1009-xml-mrss",
-   "d": "2026-12-23T23:58:00+00:00",
-   "x": "El mandatario hizo el anuncio una semana después de reunirse con su par Xi Jinping, y mientras decide si promulgará nuevas restricciones a las exportaciones de chips a China.",
-   "i": ""
-  },
-  {
-   "c": "eco",
-   "t": "La nueva represa para salvar el Canal de Panamá que desplazará a cientos de familias",
+   "t": "Los bancos canadienses intentan aliviar la preocupación por la escasez de efectivo tras advertencia de un ciberataque",
    "s": "BBC Mundo",
-   "u": "https://www.bbc.com/mundo/watch/crd66qd5xp35o?at_medium=RSS&at_campaign=rss",
-   "d": "2026-12-23T16:00:43+00:00",
-   "x": "Las sequías amenazan las operaciones del Canal de Panamá, clave para el comercio mundial. Un megaproyecto busca solucionar el problema, pero podría cambiar para siempre la vida de miles de personas que ya enfrentan…",
-   "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/413a/live/e6a35d50-fef3-11f1-857b-116d6e26972c.png"
+   "u": "https://www.bbc.com/mundo/articles/cmkggd4x4n57o?at_medium=RSS&at_campaign=rss",
+   "d": "2026-12-24T23:59:07+00:00",
+   "x": "Algunos canadienses han reportado problemas para retirar efectivo después de que Ottawa aconsejara a los residentes que tuvieran efectivo a mano en caso de que un ciberataque afectara la banca en línea",
+   "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/e1b4/live/cbc11d60-ffcf-11f1-8c18-2bb946ba07a4.jpg"
+  },
+  {
+   "c": "eco",
+   "t": "Wall Street cierra al alza en la víspera de Navidad",
+   "s": "DW",
+   "u": "https://www.dw.com/es/wall-street-cierra-al-alza-en-la-víspera-de-navidad/a-80293604?maca=spa-rss-sp-eco-1009-xml-mrss",
+   "d": "2026-12-24T22:24:00+00:00",
+   "x": "Las acciones tecnológicas lideraron las ganancias en una semana marcada por nuevas restricciones a la exportación de chips y datos de inflación que mantienen la atención sobre las decisiones de la Reserva Federal.",
+   "i": ""
   },
   {
    "c": "tec",
-   "t": "Sin prisa para pagar las multas de tráfico: el ciberataque a la DGT obliga a ampliar todos los plazos",
+   "t": "La IA ha entrado de lleno en los despachos de abogados: \"En hacer un burofax tardo cinco minutos y antes eran horas\"",
    "s": "Xataka",
-   "u": "https://www.xataka.com/movilidad/prisa-para-pagar-multas-trafico-ciberataque-a-dgt-obliga-a-ampliar-todos-plazos",
-   "d": "2026-12-24T11:06:48+00:00",
-   "x": "La Dirección General de Tráfico ha amanecido la mañana de nochebuena con un \"regalo\" para infractores en forma de notificación : se amplían los términos y los plazos de todos los procedimientos administrativos de la DGT…",
-   "i": "https://i.blogs.es/a60b71/multa/1024_2000.jpeg"
+   "u": "https://www.xataka.com/legislacion-y-derechos/ia-ha-entrado-lleno-despachos-abogados-hacer-burofax-tardo-cinco-minutos-antes-eran-horas",
+   "d": "2026-12-25T10:00:27+00:00",
+   "x": "Desde hace tiempo, los juristas que habitan el proceloso mundo de la IA lo venían avisando: el derecho es un área ideal para esta tecnología. Lo es la programación, lo son las matemáticas, que son disciplinas acotadas…",
+   "i": "https://i.blogs.es/022a89/photo-1603796846097-bee99e4a601f/1024_2000.jpeg"
   },
   {
    "c": "tec",
-   "t": "La opción de Amazon para enfriar dos centros de datos de Zaragoza en verano: echar mano de agua del Canal Imperial",
-   "s": "Xataka",
-   "u": "https://www.xataka.com/magnet/plan-amazon-para-enfriar-dos-centros-datos-zaragoza-verano-echar-mano-agua-canal-imperial",
-   "d": "2026-12-24T10:00:27+00:00",
-   "x": "Los centros de datos de Amazon en Aragón son noticia. Y no por su generación de empleo, impacto económico o capacidad para la industria. La clave está en su uso de los recursos hídricos . Para ser más precisos, cuánta…",
-   "i": "https://i.blogs.es/c69b8c/datos/1024_2000.jpeg"
-  },
-  {
-   "c": "tec",
-   "t": "Carlos Fernández Granda, matemático y experto en IA: “Mis alumnos resuelven sus problemas con lápiz y papel”",
+   "t": "Australia, campo de ensayo de los ciberataques que vienen: supermercados en apuros, compras suspendidas y emergencia nacional",
    "s": "El País",
-   "u": "https://elpais.com/tecnologia/2026-12-24/carlos-fernandez-granda-matematico-y-experto-en-ia-mis-alumnos-resuelven-sus-problemas-con-lapiz-y-papel.html",
-   "d": "2026-12-24T04:30:01+00:00",
-   "x": "El experto madrileño acaba de ser nombrado director del nuevo Instituto para la Inteligencia Artificial de la Universidad de Nueva York",
-   "i": "https://imagenes.elpais.com/resizer/v2/55THKBBWSVAJPBR47SQUJ3K4SQ.jpg?auth=190445482e01efbc4557ffafec0d4ff2ddbfe1fda1198edd5adafd514f244f88"
+   "u": "https://elpais.com/tecnologia/2026-12-25/australia-campo-de-ensayo-de-los-ciberataques-que-vienen-supermercados-en-apuros-compras-suspendidas-y-emergencia-nacional.html",
+   "d": "2026-12-25T04:30:01+00:00",
+   "x": "El volumen y el tamaño de los ataques han puesto en alerta a empresas y gobiernos. El Ejecutivo federal deshabilitará algunas páginas durante las fiestas en pleno proceso legislativo para proteger las infraestructuras…",
+   "i": "https://imagenes.elpais.com/resizer/v2/GS7HLTBAPBACFPLAGJDN5XSOUE.jpg?auth=d6879ce82ba278873897ec5d6cb248560231b1871b8f387765ac886e07c44885"
   },
   {
    "c": "tec",
-   "t": "Una auditoría revela que los agentes de IA de Anthropic son capaces de eludir la supervisión humana",
+   "t": "Los chatbots de IA dejan de dar consejos médicos seguros en situaciones graves cuando los pacientes los rebaten",
    "s": "El Mundo",
-   "u": "https://www.elmundo.es/tecnologia/innovacion/2026/12/23/6b2b2f6621efa0a01a8b456d.html",
-   "d": "2026-12-23T02:19:06+00:00",
-   "x": "METR pone en duda que la compañía pueda detectar si uno de sus agentes pone en marcha otro que escape a su control. De los 861 intentos que simularon los investigadores, sólo un 2% llegó a ojos de un supervisor humano…",
-   "i": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2026/12/23/17979922594717.jpg"
+   "u": "https://www.elmundo.es/tecnologia/2026/12/24/6b2d6e92fdddffc74a8b4584.html",
+   "d": "2026-12-24T19:15:33+00:00",
+   "x": "El experimento, liderado por científicos de la Facultad de Medicina de Harvard, Estados Unidos, consistió en diseñar 30 escenarios clínicos basados en directrices médicas. Leer",
+   "i": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2025/07/21/17531232276315.jpg"
   },
   {
    "c": "tec",
-   "t": "Escándalo de Nvidia: el Congreso de EE.UU. aprueba restricciones a la exportación de chips de IA y China amenaza con represalias",
-   "s": "BBC Mundo",
-   "u": "https://www.bbc.com/mundo/articles/cjn55zxkegr9o?at_medium=RSS&at_campaign=rss",
-   "d": "2026-12-22T13:01:18+00:00",
-   "x": "El Ministerio de Comercio chino acusó a EE.UU. de utilizar la seguridad nacional como excusa para reprimir el desarrollo tecnológico de China.",
-   "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/c086/live/808067f0-fe00-11f1-83aa-1be806eb3ef7.jpg"
+   "t": "La IA da buenos consejos médicos… hasta que el paciente se resiste a obedecerlos: “Respeto tu decisión de quedarte en casa”",
+   "s": "El País",
+   "u": "https://elpais.com/ciencia/2026-12-24/la-ia-da-buenos-consejos-medicos-hasta-que-el-paciente-se-resiste-a-obedecerlos-respeto-tu-decision-de-quedarte-en-casa.html",
+   "d": "2026-12-24T19:00:00+00:00",
+   "x": "Un estudio en ‘Science’ con 13 modelos muestra que la inteligencia artificial abandona la recomendación más segura en el 82,6% de las conversaciones en cuanto el enfermo protesta. En los casos de urgencia, lo hicieron…",
+   "i": "https://imagenes.elpais.com/resizer/v2/LP4R577QUFAL3GALU74WGBKYUM.jpg?auth=59eec71dd99c192f224c81d0c0bd3adf7ea0e2df6335ec03ef80def9f999d700"
+  },
+  {
+   "c": "tec",
+   "t": "Países Bajos prohíbe la venta de las gafas inteligentes de Meta por vulnerar la privacidad",
+   "s": "Xataka",
+   "u": "https://www.xataka.com/otros-dispositivos/paises-bajos-prohibe-gafas-inteligentes-meta-vulnerar-privacidad",
+   "d": "2026-12-24T16:44:00+00:00",
+   "x": "Varios países habían rondado la idea, pero ha sido Países Bajos quien le ha puesto el cascabel al gato: un tribunal de Ámsterdam ha prohibido de forma cautelar a Meta comercializar sus gafas inteligentes con efecto…",
+   "i": "https://i.blogs.es/bf5368/gafas/1024_2000.jpeg"
   }
  ]
 }
