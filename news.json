@@ -1,25 +1,43 @@
 {
  "v": 1,
- "date": "2026-12-25",
- "updated": "2026-12-25T11:38:46+00:00",
+ "date": "2026-12-26",
+ "updated": "2026-12-26T11:30:42+00:00",
  "items": [
   {
    "c": "eco",
-   "t": "Ikea se suma a la oleada de ciberataques que golpea a las grandes empresas españolas",
+   "t": "La falta de electricidad amenaza con desenchufar la fiebre de la IA",
    "s": "El País",
-   "u": "https://elpais.com/economia/2026-12-25/ikea-se-suma-a-la-oleada-de-ciberataques-que-golpea-a-las-grandes-empresas-espanolas.html",
-   "d": "2026-12-25T11:05:43+00:00",
-   "x": "La lista de intrusiones informáticas en las últimas semanas ha afectado a Endesa, Renfe, Aena, la Agencia Tributaria, Red.es, Redsys, la DGT, HM Hospitales, Sanitas, Seur, Indra, LaLiga, Nestlé y Booking, entre otras",
-   "i": "https://imagenes.elpais.com/resizer/v2/UHU2BXELLZKWHMLZPSRGKHXVGU.jpg?auth=11197589678fe6f5e1e0f352e475b9cc001b0176ea861e50d05e74c4718f1376"
+   "u": "https://cincodias.elpais.com/opinion/2026-12-26/la-falta-de-electricidad-amenaza-con-desenchufar-la-fiebre-de-la-ia.html",
+   "d": "2026-12-26T04:40:00+00:00",
+   "x": "Microsoft, Amazon, Alphabet, Oracle y Meta se exponen a mayores costes y retrasos por las largas esperas para conectar sus centros de datos",
+   "i": "https://imagenes.elpais.com/resizer/v2/XVIO3ZGB7BAGVDAUGS5EBYAJWU.jpg?auth=ea203082e90929a5469be9ea710352bb1bc0ccbbfad7cc891a223ac092e8830e"
   },
   {
    "c": "eco",
-   "t": "El fundador de Konecta toma de nuevo el control tras una quita total de la deuda de 1.150 millones",
+   "t": "El precio del aceite de oliva se desploma en origen pese a la retirada de producción",
    "s": "El País",
-   "u": "https://cincodias.elpais.com/companias/2026-12-25/el-fundador-de-konecta-toma-de-nuevo-el-control-tras-una-quita-total-de-la-deuda-de-1150-millones.html",
-   "d": "2026-12-25T10:17:37+00:00",
-   "x": "José María Pacheco recupera la mayoría del capital de la firma de ‘call center’ ocho años después de venderla al fondo británico ICG",
-   "i": "https://imagenes.elpais.com/resizer/v2/DNLB5WTESNHTNBPSAOS7TPWYSI.png?auth=7f3ec0acd5959a42b21764310c4e46fe4fa225eb26c3d0a056b0247ce37225f0"
+   "u": "https://elpais.com/economia/2026-12-26/el-precio-del-aceite-de-oliva-se-desploma-en-origen-pese-a-la-retirada-de-produccion.html",
+   "d": "2026-12-26T04:30:01+00:00",
+   "x": "El Ministerio autorizó drenar parte de la oferta en el mercado, pero la medida no ha surtido efecto mientras miles de pequeños productores se juegan la supervivencia",
+   "i": "https://imagenes.elpais.com/resizer/v2/NMAC7VME7NARBEKWOOZBFOMC7U.png?auth=15dcee9f790fb6609eb41c90cc53ded843b8cf213631befd43f72cb7fe3ef15c"
+  },
+  {
+   "c": "eco",
+   "t": "China prevé \"caos\" si Trump firma la ley de restricción de chips",
+   "s": "DW",
+   "u": "https://www.dw.com/es/china-prevé-caos-si-trump-firma-la-ley-de-restricción-de-chips/a-80296674?maca=spa-rss-sp-eco-1009-xml-mrss",
+   "d": "2026-12-26T04:03:00+00:00",
+   "x": "El ministerio chino de Comercio advirtió que adoptará sin duda “contramedidas firmes” y “defenderá con determinación sus intereses de desarrollo”.",
+   "i": ""
+  },
+  {
+   "c": "eco",
+   "t": "Chester, el superpollo cuyo origen está rodeado de misterio y que conquistó la Navidad en Brasil",
+   "s": "BBC Mundo",
+   "u": "https://www.bbc.com/mundo/articles/cqlymprzz1e9o?at_medium=RSS&at_campaign=rss",
+   "d": "2026-12-25T13:59:15+00:00",
+   "x": "Una empresa quiso competir con el pavo en Navidad y terminó creando un ave muy particular, rodeada de secretos que lleva décadas dando de qué hablar.",
+   "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/9a6e/live/be499280-fee3-11f1-b462-6bbda1ac84cb.png"
   },
   {
    "c": "eco",
@@ -31,31 +49,31 @@
    "i": ""
   },
   {
-   "c": "eco",
-   "t": "Los bancos canadienses intentan aliviar la preocupación por la escasez de efectivo tras advertencia de un ciberataque",
-   "s": "BBC Mundo",
-   "u": "https://www.bbc.com/mundo/articles/cmkggd4x4n57o?at_medium=RSS&at_campaign=rss",
-   "d": "2026-12-24T23:59:07+00:00",
-   "x": "Algunos canadienses han reportado problemas para retirar efectivo después de que Ottawa aconsejara a los residentes que tuvieran efectivo a mano en caso de que un ciberataque afectara la banca en línea",
-   "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/e1b4/live/cbc11d60-ffcf-11f1-8c18-2bb946ba07a4.jpg"
-  },
-  {
-   "c": "eco",
-   "t": "Wall Street cierra al alza en la víspera de Navidad",
-   "s": "DW",
-   "u": "https://www.dw.com/es/wall-street-cierra-al-alza-en-la-víspera-de-navidad/a-80293604?maca=spa-rss-sp-eco-1009-xml-mrss",
-   "d": "2026-12-24T22:24:00+00:00",
-   "x": "Las acciones tecnológicas lideraron las ganancias en una semana marcada por nuevas restricciones a la exportación de chips y datos de inflación que mantienen la atención sobre las decisiones de la Reserva Federal.",
-   "i": ""
+   "c": "tec",
+   "t": "Si tu móvil es un Pixel, puede que quieras ver menos recomendaciones de Google. En pocos pasos las quitas todas",
+   "s": "Xataka",
+   "u": "https://www.xataka.com/moviles/tu-movil-pixel-puede-que-quieras-ver-recomendaciones-google-pocos-pasos-quitas-todas",
+   "d": "2026-12-26T11:02:28+00:00",
+   "x": "No, no nos hemos equivocado: los Pixel no tienen anuncios integrados en el SO que les pone Google, ni bloatware de terceros como ocurre con otros Android . Tampoco ves banners en sus ajustes o en apps del sistema: aquí…",
+   "i": "https://i.blogs.es/219a84/google-pixel-11/1024_2000.jpeg"
   },
   {
    "c": "tec",
-   "t": "La IA ha entrado de lleno en los despachos de abogados: \"En hacer un burofax tardo cinco minutos y antes eran horas\"",
+   "t": "Eva Ivars, CEO de Afflelou España: \"Hoy ya sale más caro poner un agente de IA al teléfono que contratar a una persona\"",
    "s": "Xataka",
-   "u": "https://www.xataka.com/legislacion-y-derechos/ia-ha-entrado-lleno-despachos-abogados-hacer-burofax-tardo-cinco-minutos-antes-eran-horas",
-   "d": "2026-12-25T10:00:27+00:00",
-   "x": "Desde hace tiempo, los juristas que habitan el proceloso mundo de la IA lo venían avisando: el derecho es un área ideal para esta tecnología. Lo es la programación, lo son las matemáticas, que son disciplinas acotadas…",
-   "i": "https://i.blogs.es/022a89/photo-1603796846097-bee99e4a601f/1024_2000.jpeg"
+   "u": "https://www.xataka.com/robotica-e-ia/eva-ivars-ceo-afflelou-espana-hoy-sale-caro-poner-agente-ia-al-telefono-que-contratar-a-persona",
+   "d": "2026-12-26T10:00:29+00:00",
+   "x": "Eva Ivars, consejera delegada de la cadena de ópticas Afflelou en España y Portugal, planteaba desde su cuenta de LinkedIn una pregunta sobre los agentes de IA. \"¿Por qué nadie está hablando de esto? Hoy ya sale más…",
+   "i": "https://i.blogs.es/bcd149/eva-ivars/1024_2000.jpeg"
+  },
+  {
+   "c": "tec",
+   "t": "6 factores que explican el sorpresivo y espectacular colapso de la Unión Soviética hace 35 años (y su impacto hasta nuestros días)",
+   "s": "BBC Mundo",
+   "u": "https://www.bbc.com/mundo/articles/c65y178j7zx5o?at_medium=RSS&at_campaign=rss",
+   "d": "2026-12-26T04:59:27+00:00",
+   "x": "La Unión de Repúblicas Socialistas Soviéticas (URSS) era un enorme y poderoso Estado integrado por 15 repúblicas, que llegó a tener una enorme influencia política, económica y tecnológica. ¿Cómo se explica su disolución…",
+   "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/e8f8/live/e9fda270-f87d-11f1-9aef-8f395e25563d.jpg"
   },
   {
    "c": "tec",
@@ -68,30 +86,12 @@
   },
   {
    "c": "tec",
-   "t": "Los chatbots de IA dejan de dar consejos médicos seguros en situaciones graves cuando los pacientes los rebaten",
+   "t": "Países Bajos prohíbe la venta de las gafas de Meta por vulnerar la privacidad",
    "s": "El Mundo",
-   "u": "https://www.elmundo.es/tecnologia/2026/12/24/6b2d6e92fdddffc74a8b4584.html",
-   "d": "2026-12-24T19:15:33+00:00",
-   "x": "El experimento, liderado por científicos de la Facultad de Medicina de Harvard, Estados Unidos, consistió en diseñar 30 escenarios clínicos basados en directrices médicas. Leer",
-   "i": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2025/07/21/17531232276315.jpg"
-  },
-  {
-   "c": "tec",
-   "t": "La IA da buenos consejos médicos… hasta que el paciente se resiste a obedecerlos: “Respeto tu decisión de quedarte en casa”",
-   "s": "El País",
-   "u": "https://elpais.com/ciencia/2026-12-24/la-ia-da-buenos-consejos-medicos-hasta-que-el-paciente-se-resiste-a-obedecerlos-respeto-tu-decision-de-quedarte-en-casa.html",
-   "d": "2026-12-24T19:00:00+00:00",
-   "x": "Un estudio en ‘Science’ con 13 modelos muestra que la inteligencia artificial abandona la recomendación más segura en el 82,6% de las conversaciones en cuanto el enfermo protesta. En los casos de urgencia, lo hicieron…",
-   "i": "https://imagenes.elpais.com/resizer/v2/LP4R577QUFAL3GALU74WGBKYUM.jpg?auth=59eec71dd99c192f224c81d0c0bd3adf7ea0e2df6335ec03ef80def9f999d700"
-  },
-  {
-   "c": "tec",
-   "t": "Países Bajos prohíbe la venta de las gafas inteligentes de Meta por vulnerar la privacidad",
-   "s": "Xataka",
-   "u": "https://www.xataka.com/otros-dispositivos/paises-bajos-prohibe-gafas-inteligentes-meta-vulnerar-privacidad",
-   "d": "2026-12-24T16:44:00+00:00",
-   "x": "Varios países habían rondado la idea, pero ha sido Países Bajos quien le ha puesto el cascabel al gato: un tribunal de Ámsterdam ha prohibido de forma cautelar a Meta comercializar sus gafas inteligentes con efecto…",
-   "i": "https://i.blogs.es/bf5368/gafas/1024_2000.jpeg"
+   "u": "https://www.elmundo.es/tecnologia/2026/12/24/6b2d0ba4e9cf4a85558b457d.html",
+   "d": "2026-12-24T12:10:18+00:00",
+   "x": "Estos dispositivos tienen una cámara, micrófonos y un asistente de IA, y permiten hacer fotografías, grabar vídeos, escuchar música o hacer llamadas sin necesidad de utilizar un teléfono móvil Leer",
+   "i": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2026/12/24/17981141510822.jpg"
   }
  ]
 }
