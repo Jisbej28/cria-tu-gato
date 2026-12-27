@@ -1,25 +1,25 @@
 {
  "v": 1,
- "date": "2026-12-26",
- "updated": "2026-12-26T11:30:42+00:00",
+ "date": "2026-12-27",
+ "updated": "2026-12-27T11:38:00+00:00",
  "items": [
   {
    "c": "eco",
-   "t": "La falta de electricidad amenaza con desenchufar la fiebre de la IA",
+   "t": "EE UU estrecha el control sobre el puñado de fabricantes de chips que cambiará el mundo",
    "s": "El País",
-   "u": "https://cincodias.elpais.com/opinion/2026-12-26/la-falta-de-electricidad-amenaza-con-desenchufar-la-fiebre-de-la-ia.html",
-   "d": "2026-12-26T04:40:00+00:00",
-   "x": "Microsoft, Amazon, Alphabet, Oracle y Meta se exponen a mayores costes y retrasos por las largas esperas para conectar sus centros de datos",
-   "i": "https://imagenes.elpais.com/resizer/v2/XVIO3ZGB7BAGVDAUGS5EBYAJWU.jpg?auth=ea203082e90929a5469be9ea710352bb1bc0ccbbfad7cc891a223ac092e8830e"
+   "u": "https://elpais.com/economia/2026-12-27/ee-uu-estrecha-el-control-sobre-el-punado-de-fabricantes-de-chips-que-cambiara-el-mundo.html",
+   "d": "2026-12-27T04:45:00+00:00",
+   "x": "Nvidia, Broadcom, Micron, Intel y AMD suponen una cuota superior al 50% en las ventas globales. Las injerencias de Trump en las empresas de su país reverberan a lo largo de la cadena de suministro",
+   "i": "https://imagenes.elpais.com/resizer/v2/2LPSUZOI5VKSJPIJ3UVMHV3KHA.jpg?auth=3b78a1de865ded0aab2d69f44ac20250b152eb078d6e1db7764b2b4d9270d9bd"
   },
   {
    "c": "eco",
-   "t": "El precio del aceite de oliva se desploma en origen pese a la retirada de producción",
+   "t": "España ya no vende casas solo a jubilados británicos o alemanes",
    "s": "El País",
-   "u": "https://elpais.com/economia/2026-12-26/el-precio-del-aceite-de-oliva-se-desploma-en-origen-pese-a-la-retirada-de-produccion.html",
-   "d": "2026-12-26T04:30:01+00:00",
-   "x": "El Ministerio autorizó drenar parte de la oferta en el mercado, pero la medida no ha surtido efecto mientras miles de pequeños productores se juegan la supervivencia",
-   "i": "https://imagenes.elpais.com/resizer/v2/NMAC7VME7NARBEKWOOZBFOMC7U.png?auth=15dcee9f790fb6609eb41c90cc53ded843b8cf213631befd43f72cb7fe3ef15c"
+   "u": "https://elpais.com/economia/vivienda/2026-12-27/espana-ya-no-vende-casas-solo-a-jubilados-britanicos-o-alemanes.html",
+   "d": "2026-12-27T04:45:00+00:00",
+   "x": "Los extranjeros compran más vivienda que nunca, pero el perfil del comprador está cambiando: marroquíes, holandeses, rumanos, italianos y polacos ganan peso",
+   "i": "https://imagenes.elpais.com/resizer/v2/JCYYNPFKUBHWHPPHPLI7I7U5ME.JPG?auth=d8a8e6e18df403ea5dbba4cedfada2c8d158ba3192bbf69397507a23b90bef0e"
   },
   {
    "c": "eco",
@@ -41,30 +41,39 @@
   },
   {
    "c": "eco",
-   "t": "Trump descarta vetar proyecto que restringe las exportaciones de chips",
-   "s": "DW",
-   "u": "https://www.dw.com/es/trump-descarta-vetar-proyecto-que-restringe-las-exportaciones-de-chips/a-80293708?maca=spa-rss-sp-eco-1009-xml-mrss",
-   "d": "2026-12-25T01:31:00+00:00",
-   "x": "\"Creo que es un proyecto de ley que puede causar muchos problemas, pero lo voy a firmar. No voy a vetarlo\", declaró el mandatario a la cadena NBC News.",
-   "i": ""
+   "t": "Los bancos canadienses intentan aliviar la preocupación por la escasez de efectivo tras advertencia de un ciberataque",
+   "s": "BBC Mundo",
+   "u": "https://www.bbc.com/mundo/articles/cmkggd4x4n57o?at_medium=RSS&at_campaign=rss",
+   "d": "2026-12-24T23:59:07+00:00",
+   "x": "Algunos canadienses han reportado problemas para retirar efectivo después de que Ottawa aconsejara a los residentes que tuvieran efectivo a mano en caso de que un ciberataque afectara la banca en línea",
+   "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/e1b4/live/cbc11d60-ffcf-11f1-8c18-2bb946ba07a4.jpg"
   },
   {
    "c": "tec",
-   "t": "Si tu móvil es un Pixel, puede que quieras ver menos recomendaciones de Google. En pocos pasos las quitas todas",
+   "t": "Samsung patenta un sistema de aparcamiento que aparca sin líneas en el suelo: se guía por los coches que ya están aparcados",
    "s": "Xataka",
-   "u": "https://www.xataka.com/moviles/tu-movil-pixel-puede-que-quieras-ver-recomendaciones-google-pocos-pasos-quitas-todas",
-   "d": "2026-12-26T11:02:28+00:00",
-   "x": "No, no nos hemos equivocado: los Pixel no tienen anuncios integrados en el SO que les pone Google, ni bloatware de terceros como ocurre con otros Android . Tampoco ves banners en sus ajustes o en apps del sistema: aquí…",
-   "i": "https://i.blogs.es/219a84/google-pixel-11/1024_2000.jpeg"
+   "u": "https://www.xataka.com/movilidad/samsung-patenta-coche-que-aparca-lineas-suelo-se-guia-coches-que-estan-aparcados",
+   "d": "2026-12-27T11:30:27+00:00",
+   "x": "Samsung Electronics acaba de patentar en Estados Unidos algo curioso y que básicamente sirve para que un coche encuentre un sitio donde aparcar sin mirar las líneas del suelo. No necesita más que tener otros coches…",
+   "i": "https://i.blogs.es/e679fc/aparcamiento-inteligente-con-deteccion-visual/1024_2000.jpeg"
   },
   {
    "c": "tec",
-   "t": "Eva Ivars, CEO de Afflelou España: \"Hoy ya sale más caro poner un agente de IA al teléfono que contratar a una persona\"",
+   "t": "Las marcas de coches más fiables para 2027: China arrasa en ventas, pero en este ranking manda Japón",
    "s": "Xataka",
-   "u": "https://www.xataka.com/robotica-e-ia/eva-ivars-ceo-afflelou-espana-hoy-sale-caro-poner-agente-ia-al-telefono-que-contratar-a-persona",
-   "d": "2026-12-26T10:00:29+00:00",
-   "x": "Eva Ivars, consejera delegada de la cadena de ópticas Afflelou en España y Portugal, planteaba desde su cuenta de LinkedIn una pregunta sobre los agentes de IA. \"¿Por qué nadie está hablando de esto? Hoy ya sale más…",
-   "i": "https://i.blogs.es/bcd149/eva-ivars/1024_2000.jpeg"
+   "u": "https://www.xataka.com/movilidad/marcas-coches-fiables-para-2027-china-arrasa-ventas-este-ranking-manda-japon",
+   "d": "2026-12-27T09:00:26+00:00",
+   "x": "Puede que cambies de móvil cada dos o tres años, pero cuando hablamos de un coche, el periodo de renovación se estira mucho más, entre otras porque la inversión es notablemente más alta. Más allá de elecciones como el…",
+   "i": "https://i.blogs.es/65f0f9/coche/1024_2000.jpeg"
+  },
+  {
+   "c": "tec",
+   "t": "Kate Crawford: “Me preocupa qué pasará ahora que la IA empieza a desarrollar nueva IA”",
+   "s": "El País",
+   "u": "https://elpais.com/tecnologia/2026-12-27/kate-crawford-me-preocupa-que-pasara-ahora-que-la-ia-empieza-a-desarrollar-nueva-ia.html",
+   "d": "2026-12-27T04:30:00+00:00",
+   "x": "La académica australiana, un referente en el análisis del impacto social de esta tecnología, teme sus efectos “en la construcción del yo y del mundo social”",
+   "i": "https://imagenes.elpais.com/resizer/v2/3GN3CQ2ELFB5LBOQ5BBXWHHHDM.tiff?auth=7fd3305947410701086c26634883fbfa723627d5c6070cf360e0933347667400"
   },
   {
    "c": "tec",
@@ -74,15 +83,6 @@
    "d": "2026-12-26T04:59:27+00:00",
    "x": "La Unión de Repúblicas Socialistas Soviéticas (URSS) era un enorme y poderoso Estado integrado por 15 repúblicas, que llegó a tener una enorme influencia política, económica y tecnológica. ¿Cómo se explica su disolución…",
    "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/e8f8/live/e9fda270-f87d-11f1-9aef-8f395e25563d.jpg"
-  },
-  {
-   "c": "tec",
-   "t": "Australia, campo de ensayo de los ciberataques que vienen: supermercados en apuros, compras suspendidas y emergencia nacional",
-   "s": "El País",
-   "u": "https://elpais.com/tecnologia/2026-12-25/australia-campo-de-ensayo-de-los-ciberataques-que-vienen-supermercados-en-apuros-compras-suspendidas-y-emergencia-nacional.html",
-   "d": "2026-12-25T04:30:01+00:00",
-   "x": "El volumen y el tamaño de los ataques han puesto en alerta a empresas y gobiernos. El Ejecutivo federal deshabilitará algunas páginas durante las fiestas en pleno proceso legislativo para proteger las infraestructuras…",
-   "i": "https://imagenes.elpais.com/resizer/v2/GS7HLTBAPBACFPLAGJDN5XSOUE.jpg?auth=d6879ce82ba278873897ec5d6cb248560231b1871b8f387765ac886e07c44885"
   },
   {
    "c": "tec",
