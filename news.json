@@ -1,34 +1,34 @@
 {
  "v": 1,
- "date": "2026-12-28",
- "updated": "2026-12-28T11:47:19+00:00",
+ "date": "2026-12-29",
+ "updated": "2026-12-29T11:44:28+00:00",
  "items": [
   {
    "c": "eco",
-   "t": "Retrasos en la alta velocidad entre Madrid y Andalucía por una “incidencia en la infraestructura” ya solucionada",
+   "t": "Condenada una abogada a pagar 28.000 euros a un cliente por no comprobar si un piso podía alquilarse a turistas",
    "s": "El País",
-   "u": "https://elpais.com/economia/2026-12-28/retrasos-en-la-alta-velocidad-entre-madrid-y-andalucia-por-una-incidencia-en-la-infraestructura-ya-solucionada.html",
-   "d": "2026-12-28T10:37:18+00:00",
-   "x": "La incidencia ha obligado a detener los trenes por seguridad. Adif comunica que la circulación está recuperando gradualmente la normalidad en ambos sentidos",
-   "i": "https://imagenes.elpais.com/resizer/v2/O7ZSK57BGJPVDHVNN7B7AKHBDI.jpg?auth=22773499e0fcc5158e05e8fde3cd38f1b79a51dc5df8f49fe5b84f34859cc639"
+   "u": "https://elpais.com/economia/mis-derechos/2026-12-29/condenada-una-abogada-a-pagar-28000-euros-a-un-cliente-por-no-comprobar-si-un-piso-podia-alquilarse-a-turistas.html",
+   "d": "2026-12-29T09:00:00+00:00",
+   "x": "El comprador perdió 26.000 euros de señal después de descubrir horas antes que la comunidad de vecinos había prohibido los alquileres turísticos en 2019",
+   "i": "https://imagenes.elpais.com/resizer/v2/TGNRVDKXUVERFO5A6JARILPB4Q.jpg?auth=2d3265c23e57be51f07c83e45a8e59f28d7190deb0e4863ac5e6073cc2825a66"
   },
   {
    "c": "eco",
-   "t": "Atarse al mástil en 2027",
+   "t": "La vivienda sigue sin dar tregua con una subida media del 14,5% en 2026",
    "s": "El País",
-   "u": "https://cincodias.elpais.com/fondos-y-planes/2026-12-28/atarse-al-mastil-en-2027.html",
-   "d": "2026-12-28T10:01:30+00:00",
-   "x": "Las perspectivas de beneficios, las valoraciones bursátiles y el atractivo de los bonos invitan a mantener la disciplina inversora frente a las turbulencias",
-   "i": "https://imagenes.elpais.com/resizer/v2/DLAWBQBKARFDJGYA7HOJKJSKKA.jpg?auth=350418cce19c94bb0915132705e2c2cc88044a57afb47ecdb26cfcba5e4ccb71"
+   "u": "https://elpais.com/economia/vivienda/2026-12-29/la-vivienda-sigue-sin-dar-tregua-con-una-subida-media-del-145-en-2026.html",
+   "d": "2026-12-29T08:15:00+00:00",
+   "x": "La escasez de oferta amenaza con prolongar el encarecimiento en 2027, según la tasadora Tinsa",
+   "i": "https://imagenes.elpais.com/resizer/v2/WGNHJIWWXVBI3O56B3LBGMRWCU.JPG?auth=d621b61788ec1d910672891bb30f390faa808252042dbad3f629a90536b02555"
   },
   {
    "c": "eco",
-   "t": "La guerra de Irán mueve el dominio petrolero hacia América",
+   "t": "El revés más inquietante del bum de la inteligencia artificial",
    "s": "El País",
-   "u": "https://cincodias.elpais.com/mercados-financieros/2026-12-28/la-guerra-de-iran-mueve-el-dominio-petrolero-hacia-america.html",
-   "d": "2026-12-28T04:45:01+00:00",
-   "x": "El continente americano lidera el crecimiento de la producción petrolífera mientras se recortan las exportaciones en Oriente Próximo",
-   "i": "https://imagenes.elpais.com/resizer/v2/ZVOA75FROFACXN4KQQABOC6LXY.jpg?auth=40f43b3ac81a9ece35291274117431bec0069017771fe54a43e7085bafd75bfd"
+   "u": "https://cincodias.elpais.com/opinion/2026-12-29/el-reves-mas-inquietante-del-bum-de-la-inteligencia-artificial.html",
+   "d": "2026-12-29T04:40:00+00:00",
+   "x": "Los centros obligan al próximo Gobierno a equilibrar la llegada de inversión con el coste de la luz",
+   "i": "https://imagenes.elpais.com/resizer/v2/4ZKDU6UZI5EX5CGD54UYPAXEN4.jpg?auth=c3be1dc8b3d94da8c4fe0fb881343738570981096f320ad9ec3dc9b5593b0163"
   },
   {
    "c": "eco",
@@ -50,30 +50,39 @@
   },
   {
    "c": "tec",
-   "t": "China ya ha batido su récord de lanzamientos orbitales. Quiere plantar cara a Estados Unidos, aunque SpaceX sigue jugando en otra liga",
+   "t": "El ejemplo más claro de cómo la RAM ha encarecido los móviles nos lo trae Nothing",
    "s": "Xataka",
-   "u": "https://www.xataka.com/espacio/china-ha-batido-su-record-lanzamientos-orbitales-quiere-plantar-cara-a-estados-unidos-spacex-sigue-jugando-otra-liga",
-   "d": "2026-12-28T10:00:28+00:00",
-   "x": "Es cierto que China aún no está a la altura de SpaceX y mucho menos de todo Estados Unidos, pero su cadencia de lanzamientos demuestra que tiene claro que quiere hacerles la competencia. Así lo han asegurado varios…",
-   "i": "https://i.blogs.es/8b4d40/cohetes-chinos-2-/1024_2000.jpeg"
+   "u": "https://www.xataka.com/moviles/ejemplo-claro-como-ram-ha-encarecido-moviles-nos-trae-nothing",
+   "d": "2026-12-29T10:40:17+00:00",
+   "x": "A principios de año, el CEO de Nothing ya avisaba de la disyuntiva a la que se enfrentaría la industria por el encarecimiento de la memoria: subir precios o bien recortar especificaciones. Ahora, once meses después…",
+   "i": "https://i.blogs.es/5ce2a5/nothing-phone-4c/1024_2000.jpeg"
   },
   {
    "c": "tec",
-   "t": "Un programador quiso averiguar por qué Claude le cerró dos cuentas. Terminó descubriendo cómo Anthropic espiaba a sus usuarios",
+   "t": "Samsung ya tiene listo el primer panel QD-OLED de 1.100 Hz. El reto será encontrar un PC capaz de aprovecharlo",
    "s": "Xataka",
-   "u": "https://www.xataka.com/robotica-e-ia/programador-quiso-averiguar-que-claude-le-cerro-dos-cuentas-termino-descubriendo-como-anthropic-espiaba-a-sus-usuarios",
-   "d": "2026-12-28T09:30:33+00:00",
-   "x": "Anthropic es uno de los laboratorios de IA más importantes del mundo y también de los más criticados; no en vano, se está ganando opiniones contrarias debido a sus últimos movimientos: desde el boicot de Claude a los…",
-   "i": "https://i.blogs.es/3e5c75/agente-investigando-ordenador-portada/1024_2000.jpeg"
+   "u": "https://www.xataka.com/perifericos/samsung-tiene-listo-primer-panel-qd-oled-1-100-hz-reto-sera-encontrar-pc-capaz-aprovecharlo",
+   "d": "2026-12-29T10:26:42+00:00",
+   "x": "Estas últimas semanas, Samsung ya nos está dando algunas pistas de qué es lo que nos vamos a encontrar en su stand del CES 2027 el próximo mes de enero. La semana pasada nos adelantaron su próxima generación de paneles…",
+   "i": "https://i.blogs.es/8bf11f/tql6dhbpdn_20261224224906/1024_2000.jpeg"
   },
   {
    "c": "tec",
-   "t": "Los agentes que cazan a agresores de menores en redes sociales: “Cuando hay una víctima, no se descansa hasta que esté a salvo”",
+   "t": "Anthropic retira una función oculta de Claude que identificaba el ordenador de los usuarios",
+   "s": "El Mundo",
+   "u": "https://www.elmundo.es/tecnologia/creadores/2026/12/28/6b32d7d721efa0767b8b456f.html",
+   "d": "2026-12-28T21:58:52+00:00",
+   "x": "La aplicación podía comprobar qué antivirus tenía instalado el equipo o contar las pulsaciones del teclado. La compañía asegura que trataba de detectar la reventa de acceso a su inteligencia artificial Leer",
+   "i": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2026/12/28/17984949125082.jpg"
+  },
+  {
+   "c": "tec",
+   "t": "“Compramos en webs que nos hacen creer que son legítimas porque tienen los mismos colores y logotipos. Hay que estar más atento, especialmente en Navidades”",
    "s": "El País",
-   "u": "https://elpais.com/sociedad/2026-12-28/los-agentes-que-cazan-a-agresores-de-menores-en-redes-sociales-cuando-hay-una-victima-no-se-descansa-hasta-que-este-a-salvo.html",
-   "d": "2026-12-28T04:30:01+00:00",
-   "x": "La Policía ha recibido este año miles de denuncias de violencia sexual contra menores en Instagram, Google, WhatsApp y TikTok",
-   "i": "https://imagenes.elpais.com/resizer/v2/EHCQDBPUPNHBFATUZA4SJOPALM.jpg?auth=4d8896f8953c78de0a048f95661fd44af736bd6da134aabe29ccc40a65969268"
+   "u": "https://elpais.com/tecnologia/branded/victima-por-un-clic/2026-12-28/compramos-en-webs-que-nos-hacen-creer-que-son-legitimas-porque-tienen-los-mismos-colores-y-logotipos-pero-no-lo-son-nos-enganan-especialmente-en-navidades.html",
+   "d": "2026-12-28T16:08:18+00:00",
+   "x": "Ascensión García, jubilada, relata cómo acaba de ser víctima de una estafa al intentar adquirir una bicicleta estática en una tienda de internet que suplantó la identidad de un comercio muy conocido. Con la ayuda de un…",
+   "i": ""
   },
   {
    "c": "tec",
@@ -83,15 +92,6 @@
    "d": "2026-12-27T17:17:13+00:00",
    "x": "¿Por qué unos pocos segundos de aplausos cuando aterriza un avión pueden provocar reacciones sorprendentemente fuertes? ¿Qué dicen los psicólogos?",
    "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/1f7d/live/aafc0280-e831-11f1-917e-35f1674fb52c.jpg"
-  },
-  {
-   "c": "tec",
-   "t": "Países Bajos prohíbe la venta de las gafas de Meta por vulnerar la privacidad",
-   "s": "El Mundo",
-   "u": "https://www.elmundo.es/tecnologia/2026/12/24/6b2d0ba4e9cf4a85558b457d.html",
-   "d": "2026-12-24T12:10:18+00:00",
-   "x": "Estos dispositivos tienen una cámara, micrófonos y un asistente de IA, y permiten hacer fotografías, grabar vídeos, escuchar música o hacer llamadas sin necesidad de utilizar un teléfono móvil Leer",
-   "i": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2026/12/24/17981141510822.jpg"
   }
  ]
 }
