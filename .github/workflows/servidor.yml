@@ -1,7 +1,7 @@
 name: Pruebas del servidor
 on:
   push:
-    paths: ['servidor/**', 'netlify/**', 'package*.json', 'netlify.toml', '.github/workflows/servidor.yml']
+    paths: ['servidor/**', 'netlify/**', 'premios.js', 'package*.json', 'netlify.toml', '.github/workflows/servidor.yml']
 permissions:
   contents: read
 jobs:

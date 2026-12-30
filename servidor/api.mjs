@@ -1,6 +1,7 @@
-// Guarda una partida por persona. Google confirma quién es; aquí se revisa ese ingreso en cada llamada.
+// Guarda una partida por persona. Google confirma quién es (ver sesion.mjs) y aquí se revisa esa sesión en cada llamada.
 // Solo se guarda el identificador de Google (sub) y la partida: ni correo, ni nombre, ni foto.
-import {jwtVerify} from 'jose';
+import {crearSesiones} from './sesion.mjs';
+import {crearPremios} from './premios.mjs';
 
 export const MAX_BYTES=400000;
 const ORIGENES=['https://gatoworld.netlify.app'];
@@ -11,32 +12,23 @@ const TABLA=`CREATE TABLE IF NOT EXISTS partidas(
   guardada timestamptz NOT NULL DEFAULT now())`;
 
 // lee el cuerpo sin aceptar más bytes que el máximo, diga lo que diga Content-Length
-async function leer(req){
-  if(Number(req.headers.get('content-length'))>MAX_BYTES) return null;
+async function leer(req,max=MAX_BYTES){
+  if(Number(req.headers.get('content-length'))>max) return null;
   if(!req.body) return '';
   const partes=[];let n=0;
-  for await(const p of req.body){n+=p.length;if(n>MAX_BYTES)return null;partes.push(p)}
+  for await(const p of req.body){n+=p.length;if(n>max)return null;partes.push(p)}
   return Buffer.concat(partes).toString('utf8');
 }
 
-export function crearApi({db,llaves,clientId}){
+export function crearApi({db,llaves,clientId,secreto='',pedir=fetch}){
   let tabla=null;
   const listo=()=>tabla||(tabla=db.query(TABLA).catch(e=>{tabla=null;throw e}));
 
-  async function quien(req){
-    const m=/^Bearer ([\w-]+\.[\w-]+\.[\w-]+)$/.exec(req.headers.get('authorization')||'');
-    if(!m||m[1].length>4096) return null;
-    let payload;
-    try{({payload}=await jwtVerify(m[1],llaves,{algorithms:['RS256'],audience:clientId,issuer:['https://accounts.google.com','accounts.google.com'],requiredClaims:['sub','exp','iat'],clockTolerance:30}))}
-    catch(e){
-      // si fallan las llaves de Google es un problema nuestro, no una sesión vencida
-      if(e&&(e.code==='ERR_JWKS_TIMEOUT'||!String(e.code||'').startsWith('ERR_J'))) throw e;
-      return null;
-    }
-    return typeof payload.sub==='string'&&/^[\w-]{1,255}$/.test(payload.sub)?payload.sub:null;
-  }
-
+  const sesiones=crearSesiones({db,llaves,clientId,secreto,pedir});
+  const premios=crearPremios({db});
   return async function(req){
+    const ruta=new URL(req.url).pathname;
+    if(ruta.startsWith('/auth/')) return sesiones.auth(req,ruta);
     const origen=req.headers.get('origin'),ok=ORIGENES.includes(origen);
     const h={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin'};
     if(ok) h['Access-Control-Allow-Origin']=origen;
@@ -44,13 +36,30 @@ export function crearApi({db,llaves,clientId}){
     try{
       if(origen&&!ok) return res(403,{error:'origen'});
       if(req.method==='OPTIONS'){
-        Object.assign(h,{'Access-Control-Allow-Methods':'GET, PUT, DELETE','Access-Control-Allow-Headers':'authorization, content-type','Access-Control-Max-Age':'86400'});
+        Object.assign(h,{'Access-Control-Allow-Methods':'GET, POST, PUT, DELETE','Access-Control-Allow-Headers':'authorization, content-type','Access-Control-Max-Age':'86400'});
         return res(204);
       }
-      if(!['GET','PUT','DELETE'].includes(req.method)) return res(405,{error:'metodo'});
+      const cambia=req.method!=='GET';
       if(!clientId) return res(503,{error:'sin configurar'});
-      const sub=await quien(req);
-      if(!sub) return res(401,{error:'sesion'});
+      if(ruta==='/api/sesion'){
+        if(!['GET','POST','DELETE'].includes(req.method)) return res(405,{error:'metodo'});
+        if(cambia&&!ok) return res(403,{error:'origen'});
+        return await sesiones.api(req,res,h);
+      }
+      if(ruta==='/api/premio'?req.method!=='POST':!['GET','PUT','DELETE'].includes(req.method)) return res(405,{error:'metodo'});
+      // con cookie, todo cambio debe venir de nuestra propia página
+      const q0=await sesiones.quien(req);
+      if(!q0) return res(401,{error:'sesion'});
+      if(cambia&&q0.cookie&&!ok) return res(403,{error:'origen'});
+      if(q0.renovar) h['Set-Cookie']=q0.renovar;
+      const sub=q0.sub;
+      if(ruta==='/api/premio'){
+        if(!/^application\/json\b/i.test(req.headers.get('content-type')||'')) return res(415,{error:'tipo'});
+        const t=await leer(req,1000);if(t===null) return res(413,{error:'tamano'});
+        let c;try{c=JSON.parse(t)}catch(e){return res(400,{error:'json'})}
+        const p=await premios.cobrar(sub,c);
+        return p?res(200,p):res(400,{error:'premio'});
+      }
 
       if(req.method==='GET'){
         await listo();
@@ -60,6 +69,8 @@ export function crearApi({db,llaves,clientId}){
       if(req.method==='DELETE'){
         await listo();
         await db.query('DELETE FROM partidas WHERE sub=$1',[sub]);
+        await premios.borrar(sub);await sesiones.borrarTodas(sub);
+        h['Set-Cookie']=sesiones.CERRAR;
         return res(204);
       }
       if(!/^application\/json\b/i.test(req.headers.get('content-type')||'')) return res(415,{error:'tipo'});
