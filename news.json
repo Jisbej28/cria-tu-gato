@@ -1,88 +1,88 @@
 {
  "v": 1,
- "date": "2026-12-29",
- "updated": "2026-12-29T11:44:28+00:00",
+ "date": "2026-12-30",
+ "updated": "2026-12-30T11:40:34+00:00",
  "items": [
   {
    "c": "eco",
-   "t": "Condenada una abogada a pagar 28.000 euros a un cliente por no comprobar si un piso podía alquilarse a turistas",
+   "t": "La tasa de ahorro de los hogares cae al 9,9%, su nivel más bajo desde 2022",
    "s": "El País",
-   "u": "https://elpais.com/economia/mis-derechos/2026-12-29/condenada-una-abogada-a-pagar-28000-euros-a-un-cliente-por-no-comprobar-si-un-piso-podia-alquilarse-a-turistas.html",
-   "d": "2026-12-29T09:00:00+00:00",
-   "x": "El comprador perdió 26.000 euros de señal después de descubrir horas antes que la comunidad de vecinos había prohibido los alquileres turísticos en 2019",
-   "i": "https://imagenes.elpais.com/resizer/v2/TGNRVDKXUVERFO5A6JARILPB4Q.jpg?auth=2d3265c23e57be51f07c83e45a8e59f28d7190deb0e4863ac5e6073cc2825a66"
+   "u": "https://elpais.com/economia/2026-12-30/la-tasa-de-ahorro-de-los-hogares-cae-al-99-su-nivel-mas-bajo-desde-2022.html",
+   "d": "2026-12-30T10:47:20+00:00",
+   "x": "El gasto de las familias aumenta un 7,2% en el tercer trimestre, muy por encima del crecimiento de sus ingresos, que se sitúa en el 4,4%, según el INE",
+   "i": "https://imagenes.elpais.com/resizer/v2/TQ7XMPTSMNPWVFCDXZWNZX4NSI.jpg?auth=c04c5ab9e3b575396d20ef067367a75ccc5b96748f1648bb8c25ca46ab9b7e0e"
   },
   {
    "c": "eco",
-   "t": "La vivienda sigue sin dar tregua con una subida media del 14,5% en 2026",
+   "t": "La inflación retrocede al 3,5% en diciembre por la bajada del precio de los carburantes",
    "s": "El País",
-   "u": "https://elpais.com/economia/vivienda/2026-12-29/la-vivienda-sigue-sin-dar-tregua-con-una-subida-media-del-145-en-2026.html",
-   "d": "2026-12-29T08:15:00+00:00",
-   "x": "La escasez de oferta amenaza con prolongar el encarecimiento en 2027, según la tasadora Tinsa",
-   "i": "https://imagenes.elpais.com/resizer/v2/WGNHJIWWXVBI3O56B3LBGMRWCU.JPG?auth=d621b61788ec1d910672891bb30f390faa808252042dbad3f629a90536b02555"
+   "u": "https://elpais.com/economia/2026-12-30/la-inflacion-cae-al-35-en-diciembre-por-la-bajada-del-precio-de-los-carburantes.html",
+   "d": "2026-12-30T08:44:28+00:00",
+   "x": "La variación del IPC se modera al nivel más bajo en seis meses, pero seguirá siendo elevada durante buena parte de 2027",
+   "i": "https://imagenes.elpais.com/resizer/v2/GNIN4CO4GFDX3GW3UPUMAQNSJ4.jpg?auth=671fb51ee611a5e29cc465559d0b36890ff2903016aafb69f09a2ff072b17165"
   },
   {
    "c": "eco",
-   "t": "El revés más inquietante del bum de la inteligencia artificial",
+   "t": "Solo los dentistas solucionarán el problema de la vivienda",
    "s": "El País",
-   "u": "https://cincodias.elpais.com/opinion/2026-12-29/el-reves-mas-inquietante-del-bum-de-la-inteligencia-artificial.html",
-   "d": "2026-12-29T04:40:00+00:00",
-   "x": "Los centros obligan al próximo Gobierno a equilibrar la llegada de inversión con el coste de la luz",
-   "i": "https://imagenes.elpais.com/resizer/v2/4ZKDU6UZI5EX5CGD54UYPAXEN4.jpg?auth=c3be1dc8b3d94da8c4fe0fb881343738570981096f320ad9ec3dc9b5593b0163"
+   "u": "https://cincodias.elpais.com/opinion/2026-12-30/solo-los-dentistas-solucionaran-el-problema-de-la-vivienda.html",
+   "d": "2026-12-30T04:40:00+00:00",
+   "x": "España necesita menos diagnósticos y más medidas aplicables para construir casas y ordenar un alquiler con reglas estables",
+   "i": "https://imagenes.elpais.com/resizer/v2/COFPB6UGWFEU7GXR34HLBHVOMY.JPG?auth=6362b0470589697d20013b55a6fe36e7a4ed7a630efb8730478f6334dc20b01b"
   },
   {
    "c": "eco",
-   "t": "Trump dice que la Fed es el \"mayor\" enemigo de Estados Unidos",
+   "t": "Chips: más ingresos, menos confianza",
+   "s": "El País",
+   "u": "https://cincodias.elpais.com/opinion/2026-12-30/chips-mas-ingresos-menos-confianza.html",
+   "d": "2026-12-30T04:40:00+00:00",
+   "x": "El sector de los semiconductores vive un año récord de ventas, pero la Bolsa duda de que el ritmo de la inteligencia artificial sea sostenible",
+   "i": "https://imagenes.elpais.com/resizer/v2/OVE5QQWBGVFS7HP3PFHGFZ66AE.jpg?auth=8f9896c97b5fff3c2ed948f4fa055d24123fd0d3045072015397c862e34bedd9"
+  },
+  {
+   "c": "eco",
+   "t": "Por qué se está hundiendo la economía de Cuba",
    "s": "DW",
-   "u": "https://www.dw.com/es/trump-dice-que-la-fed-es-el-mayor-enemigo-de-estados-unidos/a-80302560?maca=spa-rss-sp-eco-1009-xml-mrss",
-   "d": "2026-12-28T02:48:00+00:00",
-   "x": "\"¡Estados Unidos de América debería tener el tipo de interés más bajo del mundo!\", alegó el magnate presidente, en un recurrente reclamo a la Reserva Federal de su país.",
+   "u": "https://www.dw.com/es/por-qué-se-está-hundiendo-la-economía-de-cuba/a-80316135?maca=spa-rss-sp-eco-1009-xml-mrss",
+   "d": "2026-12-29T17:38:00+00:00",
+   "x": "Los ataques aéreos de Donald Trump contra Cuba han suscitado condenas internacionales y amenazan con agravar una crisis económica y humanitaria ya exacerbada por las sanciones de EE. UU. y la escasez de combustible.",
    "i": ""
   },
   {
-   "c": "eco",
-   "t": "Trump dice que no firmará ley de control de chips que rechaza China",
-   "s": "DW",
-   "u": "https://www.dw.com/es/trump-dice-que-no-firmará-ley-de-control-de-chips-que-rechaza-china/a-80302350?maca=spa-rss-sp-eco-1009-xml-mrss",
-   "d": "2026-12-28T00:12:00+00:00",
-   "x": "A criterio del presidente estadounidense la ley “no es necesaria y perjudica gravemente\" la relación de Estados Unidos con China.",
-   "i": ""
-  },
-  {
    "c": "tec",
-   "t": "El ejemplo más claro de cómo la RAM ha encarecido los móviles nos lo trae Nothing",
+   "t": "China vuelve a las ayudas al coche eléctrico en 2027 tras caer un 22% sus ventas",
    "s": "Xataka",
-   "u": "https://www.xataka.com/moviles/ejemplo-claro-como-ram-ha-encarecido-moviles-nos-trae-nothing",
-   "d": "2026-12-29T10:40:17+00:00",
-   "x": "A principios de año, el CEO de Nothing ya avisaba de la disyuntiva a la que se enfrentaría la industria por el encarecimiento de la memoria: subir precios o bien recortar especificaciones. Ahora, once meses después…",
-   "i": "https://i.blogs.es/5ce2a5/nothing-phone-4c/1024_2000.jpeg"
+   "u": "https://www.xataka.com/movilidad/china-vuelve-a-ayudas-al-coche-electrico-2027-caer-22-sus-ventas",
+   "d": "2026-12-30T11:24:11+00:00",
+   "x": "El mercado del automóvil en China presenta dos caras muy diferentes. A falta de conocer los datos consolidados a final de año pero con cifras ya de diciembre de 2026, siete de cada 10 coches que se venden en China son…",
+   "i": "https://i.blogs.es/e6ea53/gabor-szuhan-0ydmlknaqww-unsplash/1024_2000.jpeg"
   },
   {
    "c": "tec",
-   "t": "Samsung ya tiene listo el primer panel QD-OLED de 1.100 Hz. El reto será encontrar un PC capaz de aprovecharlo",
+   "t": "El jefe de IA de Meta califica de “retrasados” a los humanos y vaticina que la tecnología terminará por suplantarlos",
+   "s": "El País",
+   "u": "https://elpais.com/us/2026-12-30/el-jefe-de-ia-de-meta-califica-de-retrasados-a-los-humanos-y-vaticina-que-la-tecnologia-terminara-por-suplantarlos.html",
+   "d": "2026-12-30T11:17:12+00:00",
+   "x": "Alexandr Wang aseguró ante un grupo de empresarios de Silicon Valley que la inteligencia artificial será mejor que las personas para crear negocios y generar dinero",
+   "i": "https://imagenes.elpais.com/resizer/v2/2A6M7IXDRZG5RGAYPVP6NTUPGA.jpg?auth=9a7270c51e3478526e92b6e3714dd7e25ed862852c00ebde538acb6cfb89d6e6"
+  },
+  {
+   "c": "tec",
+   "t": "Alexandr Wang, jefe de IA de Meta: \"La IA va a ser, sin duda, mejor que los humanos creando empresas\"",
    "s": "Xataka",
-   "u": "https://www.xataka.com/perifericos/samsung-tiene-listo-primer-panel-qd-oled-1-100-hz-reto-sera-encontrar-pc-capaz-aprovecharlo",
-   "d": "2026-12-29T10:26:42+00:00",
-   "x": "Estas últimas semanas, Samsung ya nos está dando algunas pistas de qué es lo que nos vamos a encontrar en su stand del CES 2027 el próximo mes de enero. La semana pasada nos adelantaron su próxima generación de paneles…",
-   "i": "https://i.blogs.es/8bf11f/tql6dhbpdn_20261224224906/1024_2000.jpeg"
+   "u": "https://www.xataka.com/robotica-e-ia/alexandr-wang-jefe-ia-meta-ia-va-a-ser-duda-mejor-que-humanos-creando-empresas",
+   "d": "2026-12-30T11:07:25+00:00",
+   "x": "Alexandr Wang, director de IA de Meta, dijo el pasado verano ante un grupo de fundadores de startups que la inteligencia artificial acabará siendo mejor que las personas creando empresas, en un tono pasado de rosca…",
+   "i": "https://i.blogs.es/ff1be6/wang/1024_2000.png"
   },
   {
    "c": "tec",
-   "t": "Anthropic retira una función oculta de Claude que identificaba el ordenador de los usuarios",
+   "t": "Google reporta un robo de código de su IA Gemini 4 en Nochebuena y el día de Navidad",
    "s": "El Mundo",
-   "u": "https://www.elmundo.es/tecnologia/creadores/2026/12/28/6b32d7d721efa0767b8b456f.html",
-   "d": "2026-12-28T21:58:52+00:00",
-   "x": "La aplicación podía comprobar qué antivirus tenía instalado el equipo o contar las pulsaciones del teclado. La compañía asegura que trataba de detectar la reventa de acceso a su inteligencia artificial Leer",
-   "i": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2026/12/28/17984949125082.jpg"
-  },
-  {
-   "c": "tec",
-   "t": "“Compramos en webs que nos hacen creer que son legítimas porque tienen los mismos colores y logotipos. Hay que estar más atento, especialmente en Navidades”",
-   "s": "El País",
-   "u": "https://elpais.com/tecnologia/branded/victima-por-un-clic/2026-12-28/compramos-en-webs-que-nos-hacen-creer-que-son-legitimas-porque-tienen-los-mismos-colores-y-logotipos-pero-no-lo-son-nos-enganan-especialmente-en-navidades.html",
-   "d": "2026-12-28T16:08:18+00:00",
-   "x": "Ascensión García, jubilada, relata cómo acaba de ser víctima de una estafa al intentar adquirir una bicicleta estática en una tienda de internet que suplantó la identidad de un comercio muy conocido. Con la ayuda de un…",
-   "i": ""
+   "u": "https://www.elmundo.es/tecnologia/2026/12/30/6b34c525e4d4d8b4328b4592.html",
+   "d": "2026-12-30T08:47:36+00:00",
+   "x": "Los equipos de seguridad de Google bloquearon el acceso del hacker al entorno de pruebas Leer",
+   "i": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2026/12/30/17986203141005.jpg"
   },
   {
    "c": "tec",
