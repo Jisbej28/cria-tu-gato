@@ -13,3 +13,5 @@ desktop.ini
 .netlify/
 node_modules/
 dist/
+.dev.vars
+.wrangler

@@ -1,7 +1,7 @@
 name: Pruebas del servidor
 on:
   push:
-    paths: ['servidor/**', 'netlify/**', 'package*.json', 'netlify.toml', '.github/workflows/servidor.yml']
+    paths: ['servidor/**', 'netlify/**', 'premios.js', 'functions/**', 'wrangler.toml', 'package*.json', 'netlify.toml', '.github/workflows/servidor.yml']
 permissions:
   contents: read
 jobs:
@@ -26,3 +26,29 @@ jobs:
         env: { TEST_DATABASE_URL: 'postgres://postgres:solo-prueba@localhost:5432/postgres' }
       - name: La función se puede empaquetar
         run: node -e "import('./netlify/functions/partida.mjs').then(async m=>{const r=await m.default(new Request('https://x.test/api/partida'));if(r.status!==503)process.exit(1);console.log('sin configurar:',r.status)})"
+      - name: Funciona en el motor de Cloudflare
+        run: |
+          npm run build
+          printf 'DATABASE_URL=postgres://postgres:solo-prueba@localhost:5432/postgres\nSITIO=https://gatoworld.pages.dev\nGOOGLE_CLIENT_SECRET=prueba\n' > .dev.vars
+          npx --yes wrangler@4 pages dev --port 8788 > w.log 2>&1 &
+          for i in $(seq 1 40); do curl -sf localhost:8788/ -o /dev/null && break; sleep 1; done
+          curl -sI localhost:8788/ | grep -i content-security-policy | cut -c1-60
+          curl -si localhost:8788/auth/google/start | grep -i '^location' | cut -c1-90
+          test "$(curl -s localhost:8788/api/sesion)" = '{"dentro":false,"flujo":true}'
+          node --input-type=module -e "
+            import pg from 'pg';import {createHash,randomBytes} from 'node:crypto';import assert from 'node:assert';
+            const db=new pg.Client(process.env.U);await db.connect();
+            const t=randomBytes(32).toString('base64url');const B='http://localhost:8788';
+            await fetch(B+'/api/partida',{headers:{cookie:'__Host-gw_s='+t}});
+            await db.query(\"INSERT INTO sesiones VALUES(\$1,'cf1',now()+interval '30 days')\",[createHash('sha256').update(t).digest('hex')]);
+            const h={cookie:'__Host-gw_s='+t,origin:'https://gatoworld.pages.dev','content-type':'application/json'};
+            const p=(ruta,m,b,o={})=>fetch(B+ruta,{method:m,headers:{...h,...o},body:b&&JSON.stringify(b)});
+            const g={cats:[{name:'Ñandú'}],z:'a'.repeat(200000)};
+            let r=await p('/api/partida','PUT',{rev:0,datos:g});console.log('guardar',r.status);assert.equal(r.status,200);
+            r=await p('/api/partida','GET');assert.equal((await r.json()).datos.cats[0].name,'Ñandú');
+            assert.equal((await p('/api/partida','PUT',{rev:1,datos:g},{origin:'https://malo.example'})).status,403);
+            r=await p('/api/premio','POST',{tipo:'gol',clave:'gol:cf',monedas:12});assert.deepEqual(await r.json(),{monedas:12});
+            const q=await Promise.all(Array.from({length:12},()=>p('/api/partida','GET')));assert.ok(q.every(x=>x.status===200));
+            console.log('Cloudflare: partida, premio y 12 llamadas a la vez, bien');await db.end()
+          " || { tail -40 w.log; exit 1; }
+        env: { U: 'postgres://postgres:solo-prueba@localhost:5432/postgres', WRANGLER_SEND_METRICS: 'false' }

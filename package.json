@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },
-  "scripts": { "test": "node --test servidor/api.test.mjs" },
+  "scripts": { "build": "mkdir -p dist && cp -r index.html privacidad.html app.js premios.js gol.js gol-motor.js sw.js styles.css icon.svg icon-180.png icon-192.png icon-512.png icon-mask.png manifest.webmanifest _headers sounds dist/", "test": "node --test servidor/api.test.mjs" },
   "dependencies": { "jose": "^6.0.0", "pg": "^8.13.0" }
 }

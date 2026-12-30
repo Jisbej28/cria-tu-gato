@@ -28,6 +28,7 @@ Mascota virtual para el celular. Adopta hasta 4 gatos, ponles nombre, elige su p
   - Poderes: zarpazo, bola de pelos, rayo láser de ojos, ronroneo sanador, maullido sónico y súper salto meteoro. Se aprenden al subir de nivel (hasta el 10).
 - **Modo aventura:** 100 niveles de pelea en 10 mundos con una historia, El Sol de Lana. Cada 10 niveles hay un jefe con dibujo y ataque especial propios. Cada jefe vencido devuelve un hilo que hace más fuerte a tu mascota en la aventura. Hasta 3 estrellas por nivel; las monedas se ganan solo la primera vez. Si pierde, no queda herida.
 - **Barra de experiencia:** bajo la escena se ve el nivel y cuánta experiencia falta para el siguiente (60 por nivel). Se gana en la arena, los penales, los juegos y leyendo el diario.
+- **Gol de Michi:** fútbol de 60 segundos visto de lado, contra un rival y su arquero. Tres dificultades, cabezazos, palomitas, chilenas, combos y desafíos a amigos por enlace.
 - **Tanda de penales:** 5 penales y tú eliges el papel.
   - **Patear:** una mira se mueve por el arco; al patear tu mascota toma distancia, corre con redoble de tambor y patea. Con 3 goles o más ganas.
   - **Atajar:** tu mascota va al arco. El rival toma carrera y mira hacia un lado (a veces engaña). Elige izquierda, medio o derecha antes de que patee. Con 3 atajadas o más ganas.

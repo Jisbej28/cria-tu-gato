@@ -1,0 +1,9 @@
+# Cloudflare Pages: publica la rama "produccion". Las claves (DATABASE_URL, GOOGLE_CLIENT_SECRET) van en el panel como secretos, nunca aquí.
+name = "gatoworld"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+SITIO = "https://gatoworld.pages.dev"
+NODE_VERSION = "22"

@@ -91,6 +91,7 @@ const ILL={
 };
 /* Versiones publicadas (cada una es un release en GitHub). La primera es la más nueva. */
 const RELEASES=[
+ {v:'17.0',d:'2026-12-30',t:'Gol de Michi, vista previa y mejor ingreso',n:['Juego nuevo: Gol de Michi. 60 segundos de fútbol contra un rival y su arquero, con cabezazos, palomitas, chilenas y desafíos a tus amigos.','Nuevo botón «Continuar con Google»: se ve siempre, también en el celular y con bloqueadores.','Tu sesión dura 30 días, ya no 1 hora.','Si abres el juego dentro de Instagram, Facebook o TikTok, te avisa cómo abrirlo en tu navegador.','El juego abre sin conexión y avisa cuando hay una versión nueva.','Al adoptar ves a tu mascota completa: sentada, caminando o durmiendo, de día o de noche. Cada pelaje muestra su cara.','En la tienda puedes probar la ropa y los disfraces antes de comprar.']},
  {v:'16.0',d:'2026-12-22',t:'Modo aventura: El Sol de Lana',n:['100 niveles de pelea en 10 mundos, con una historia: Grisón, el Emperador Gris, deshizo el Sol de Lana y el mundo pierde el color. Tu mascota tiene que recuperar sus diez hilos.','Cada 10 niveles hay un jefe final con su propio dibujo y un ataque especial que avisa un turno antes.','Cada hilo que recuperas te hace más fuerte en la aventura. Gana hasta 3 estrellas por nivel y repítelos cuando quieras.','Si pierdes en la aventura, tu mascota no queda herida.']},
  {v:'15.1',d:'2026-12-22',t:'Entrar con Google, más fácil',n:['Al abrir el juego aparece un menú para iniciar sesión con Google. También puedes jugar sin cuenta.','Si aún no has entrado, un aviso en la pantalla principal te lleva directo al botón de Google. Puedes ocultarlo.','Si el botón de Google no carga, el juego te avisa y te deja reintentar.']},
  {v:'15.0',d:'2026-12-22',t:'Tu partida en tu cuenta',n:['Entra con Google desde Ajustes para guardar tu partida y seguirla en otro teléfono o computador. Es opcional y funciona en gatoworld.netlify.app.','Si tienes dos partidas distintas, el juego te pregunta cuál seguir. Nunca reemplaza una sin avisar.','No guardamos tu correo ni tu nombre, y puedes borrar la partida de tu cuenta cuando quieras.']},
@@ -401,7 +402,7 @@ function fixHouse(h,id){
 }
 function newGame(){
   return {v:2,pid:newId(),coins:DAILY,lastDaily:'',own:{},snacks:0,cookies:0,frames:[],portraits:[],friends:[],redeemed:[],
-    cats:[],active:0,nextId:1,sleepFrom:22,sleepTo:7,sound:true,speed:1,offset:0,bDay:'',bWins:0,dex:{},fDay:'',fWins:0,fBest:0,gBest:0,hDay:'',hWins:0,mis:null,cc:[],photos:[],trips:null,souv:[],eggs:[],spin:null,mg:null,pkg:null,seedAt:0,aves:[],golB:0,huerto:hNew(),adv:'',rDay:'',rWins:0,nDay:'',nSeen:'',relSeen:APP_VERSION,log:[],saved:Date.now()};
+    cats:[],active:0,nextId:1,sleepFrom:22,sleepTo:7,sound:true,speed:1,offset:0,bDay:'',bWins:0,dex:{},fDay:'',fWins:0,fBest:0,gBest:0,hDay:'',hWins:0,mis:null,cc:[],photos:[],trips:null,souv:[],eggs:[],spin:null,mg:null,pkg:null,seedAt:0,aves:[],golB:0,huerto:hNew(),adv:'',gol:{b:0,w:{barrio:0,estadio:0,clasico:0}},pz:{d:'',c:{},k:[],p:[]},rDay:'',rWins:0,nDay:'',nSeen:'',relSeen:APP_VERSION,log:[],saved:Date.now()};
 }
 function fixCat(c,id){
   if(!c||typeof c!=='object'||Array.isArray(c)) return null;
@@ -439,6 +440,7 @@ function fixFriend(o){
   // retos: nivel y ataques de su mascota (solo ataques de su especie), y cuántos le ganaste o perdiste
   f.l=Math.round(num(o.l,0,0,10));
   f.m=f.l?(Array.isArray(o.m)?o.m:[]).slice(0,MOVES.length*2).filter((m,i,a)=>has(MOVE,m)&&(MOVE[m].sp==='d')===isDogCoat(f.c)&&a.indexOf(m)===i):[];
+  f.g=Math.floor(num(o.g,0,0,99999));f.gd=['barrio','estadio','clasico'].includes(o.gd)?o.gd:'barrio'; // su marca en Gol de Michi
   f.rw=Math.floor(num(o.rw,0,0,9999));f.rl=Math.floor(num(o.rl,0,0,9999));
   return f;
 }
@@ -479,6 +481,8 @@ function fixGame(g){
   n.aves=(Array.isArray(g.aves)?g.aves:[]).filter((s,i,a)=>has(BIRD,s)&&a.indexOf(s)===i);
   n.huerto=fixHuerto(g.huerto,t);
   n.adv=typeof g.adv==='string'&&/^[1-3]{0,100}$/.test(g.adv)?g.adv:''; // una estrella (1 a 3) por nivel superado
+  if(g.gol&&typeof g.gol==='object'){n.gol.b=Math.floor(num(g.gol.b,0,0,99999));const w=g.gol.w&&typeof g.gol.w==='object'?g.gol.w:{};for(const k in n.gol.w)n.gol.w[k]=Math.floor(num(w[k],0,0,9999))}
+  n.pz=fixPz(g.pz);
   n.rDay=okD(g.rDay)?g.rDay:'';n.rWins=Math.floor(num(g.rWins,0,0,MAXRETO));
   if(g.mg&&okD(g.mg.d)) n.mg={d:g.mg.d,n:Math.floor(num(g.mg.n,0,0,99))};
   if(g.pkg&&okD(g.pkg.d)) n.pkg={d:g.pkg.d,at:num(g.pkg.at,0,0,t+864e8),o:g.pkg.o===true};
@@ -500,6 +504,16 @@ function fixGame(g){
   return n;
 }
 
+// premios de los minijuegos: día y cuántos van, claves ya cobradas y pendientes de confirmar con la cuenta
+const PZK=/^[\w:-]{4,60}$/;
+function fixPz(z){
+  const n={d:'',c:{},k:[],p:[]};if(!z||typeof z!=='object'||Array.isArray(z)) return n;
+  if(typeof z.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(z.d)) n.d=z.d;
+  for(const t of['gol','liga','titulo']) if(z.c&&typeof z.c==='object') n.c[t]=Math.floor(num(z.c[t],0,0,99));
+  n.k=(Array.isArray(z.k)?z.k:[]).filter(x=>typeof x==='string'&&PZK.test(x)).slice(-200);
+  n.p=(Array.isArray(z.p)?z.p:[]).filter(x=>x&&['gol','liga','titulo'].includes(x.t)&&typeof x.k==='string'&&PZK.test(x.k)&&Number.isInteger(x.m)&&x.m>0&&x.m<=400).slice(-20).map(x=>({t:x.t,k:x.k,m:x.m}));
+  return n;
+}
 function fixMis(m){
   if(!m||typeof m!=='object'||Array.isArray(m)||typeof m.d!=='string'||!/^\d{4}-\d\d-\d\d$/.test(m.d)||!Array.isArray(m.l)) return null;
   const l=m.l.slice(0,3).filter((x,i,a)=>x&&has(MIS,x.k)&&a.findIndex(y=>y&&y.k===x.k)===i).map(x=>({k:x.k,n:Math.floor(num(x.n,0,0,MIS[x.k].n))}));
@@ -1022,6 +1036,7 @@ function sparks(x,y,color){
   }
 }
 function drawJersey(g,id,sleep,num){
+  if(!g) return;
   g.textContent='';const T=TEAM[id];if(!T) return;
   if(sleep){
     svgEl('rect',{x:-16,y:-56,width:52,height:60,fill:T.a},g);
@@ -1489,6 +1504,7 @@ function removeActive(){
 let game=null,hueso=null;
 // sp: 'c' solo gatos, 'd' solo perros, sin sp = ambos
 const GAMES=[
+  {id:'gol',t:'Gol de Michi',d:'Fútbol de 60 segundos: corre, salta y remata contra un rival y su arquero. Chilenas y palomitas valen más.',need:null},
   {id:'ruleta',t:'Ruleta de la suerte',d:'Un giro gratis al día (y otro si completas las 3 misiones): monedas, snacks, experiencia…',need:null},
   {id:'sorpresa',t:'Ruleta de juegos',d:'¿No sabes a qué jugar? Gira y la ruleta elige un juego.',need:null},
   {id:'memo',t:'Memorice',d:'Encuentra los 6 pares de cartas con la menor cantidad de jugadas.',need:null},
@@ -1538,6 +1554,7 @@ function startGame(id){
   if(id==='ruleta'){openLuck();return}
   if(id==='huerto'){openHuerto();return}
   if(id==='reto'){openFriends();return}
+  if(id==='gol'){openGol();return}
   const why=canPlay(id);if(why){msg(why);return}
   endGame(true);endVisit(true);clearTimeout(mt);cat.classList.remove('walk');pose('');
   if(catY!==CATY){catY=CATY;place()}
@@ -2124,6 +2141,55 @@ function sceneDown(e){
   else if(visit&&e.target.closest&&e.target.closest('#visitor')){e.preventDefault();petVisitor()}
 }
 
+/* ================= premios y minijuegos en archivos aparte ================= */
+let PREM=null;const premL=import('./premios.js').then(m=>{PREM=m.PREMIOS}).catch(()=>{});
+function pzHoy(){const k=dayKey(Date.now()),z=G.pz;if(z.d!==k){z.d=k;z.c={}}return z}
+const pzQuedan=t=>PREM?Math.max(0,PREM[t].dia-(pzHoy().c[t]||0)):0;
+function pzPaga(t,k,m){G.coins+=m;G.pz.k.push(k);if(G.pz.k.length>200)G.pz.k=G.pz.k.slice(-200);note('Premio: +'+m+' monedas');bumpCoins();SND.coin()}
+// cada premio se paga una vez. Con cuenta, lo valida y registra el servidor; sin conexión queda pendiente
+async function cobrar(t,k,m){
+  await premL;const g=G;
+  if(!PREM||!has(PREM,t)||!PZK.test(k)||!Number.isInteger(m)||m<1) return '';
+  m=Math.min(m,PREM[t].max);const z=pzHoy();
+  if(z.k.includes(k)||z.p.some(x=>x.k===k)) return 'Ese premio ya lo cobraste.';
+  if(pzQuedan(t)<1) return 'Ya cobraste los '+PREM[t].dia+' premios de hoy. Mañana hay más.';
+  z.c[t]=(z.c[t]||0)+1;
+  if(!gAlive()){pzPaga(t,k,m);save();render();return '+'+m+' monedas'}
+  z.p.push({t,k,m});save();
+  const n=await pzEnvia();
+  if(G!==g) return '';
+  return z.k.includes(k)?'+'+(n[k]||m)+' monedas':z.p.some(x=>x.k===k)?'+'+m+' monedas quedaron pendientes: se suman cuando vuelva la conexión.':'Tu cuenta ya cobró los premios de hoy.';
+}
+let pzB=null;
+function pzEnvia(){return pzB||(pzB=(async()=>{
+  const g=G,n={};
+  for(const x of g.pz.p.slice()){
+    if(!gAlive()) break;
+    let r;try{r=await gApi('POST',JSON.stringify({tipo:x.t,clave:x.k,monedas:x.m}),'/api/premio')}catch(e){if(e.message!=='400')break;r=null}
+    if(G!==g) break;
+    g.pz.p=g.pz.p.filter(y=>y.k!==x.k);
+    // ya: el servidor lo había registrado, pero la respuesta se perdió antes de sumarlo aquí
+    const m=r?Math.floor(num(r.monedas||r.ya,0,0,x.m)):0;
+    if(m&&!g.pz.k.includes(x.k)){pzPaga(x.t,x.k,m);n[x.k]=m}
+    save();render();
+  }
+  return n;
+})().finally(()=>{pzB=null}))}
+addEventListener('online',()=>{if(G&&G.pz.p.length)pzEnvia()});
+// lo que los minijuegos pueden usar de la app
+const API={
+  G:()=>G,C:()=>C,snd:SND,abrirHoja:openSheet,cerrar:closeAll,nuevoId:newId,guardar:()=>{save();render()},nota:note,aviso:msg,cobrar,
+  quedan:t=>pzQuedan(t),puede:()=>canPlay('gol'),dia:()=>dayKey(Date.now()),
+  traje(c){const K=COATS[c.coat],it=ITEM[c.wear.body],T=it&&TEAM[it.team];return {fur:K.fur,pt:K.pt,bel:K.muz,dog:!!K.dog,ear:K.ear,a:T?T.a:'#e8692b',b:T?T.b:'#fff',s:T?T.s:'solid'}},
+  jugado(q,gano){C.energy=clamp(C.energy-12);C.mood=clamp(C.mood+(gano?18:10));C.food=clamp(C.food-4);C.water=clamp(C.water-5);C.xp+=gano?6:3;note(C.name+' jugó Gol de Michi: '+q.goles[0]+' a '+q.goles[1]);mission('play');save();render()},
+  codigoGol:(g,gd)=>location.origin+location.pathname+'#reto=GOL1.'+b64e(JSON.stringify({v:1,p:G.pid,n:C.name,c:C.coat,w:C.wear,u:C.num,g,gd})),
+  async compartir(t,b){const o=b.textContent;try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({text:'¡Supera mi marca en Gol de Michi!',url:t.value});else{await navigator.clipboard.writeText(t.value);b.textContent='¡Copiado!'}}catch(e){if(e.name!=='AbortError'){t.focus();t.select()}}setTimeout(()=>{b.textContent=o},2200)}
+};
+function openGol(f){
+  const why=canPlay('gol');if(why){msg(why);closeAll();return}
+  endGame(true);endVisit(true);
+  Promise.all([import('./gol.js'),premL]).then(([m])=>m.abrir(API,f)).catch(()=>msg('No se pudo abrir el juego. Revisa tu conexión e inténtalo de nuevo.'));
+}
 /* ================= amigos (códigos para compartir, sin servidor) ================= */
 let visit=null;
 const vis=buildVisitor();
@@ -2141,12 +2207,14 @@ function giftCode(f){return 'REGALO1.'+b64e(JSON.stringify({v:1,p:G.pid,n:C.name
 function shareLink(code){return location.origin+location.pathname+'#amigo='+code}
 function parseCode(raw){
   if(typeof raw!=='string'||raw.length>3000) return null;
-  const m=raw.match(/(GATO1|REGALO1|RETO1)\.([A-Za-z0-9_-]{10,1200})/);if(!m) return null;
+  const m=raw.match(/(GATO1|REGALO1|RETO1|GOL1)\.([A-Za-z0-9_-]{10,1200})/);if(!m) return null;
   let o;try{o=JSON.parse(b64d(m[2]))}catch(e){return null}
   const f=fixFriend(o);if(!f) return null;
   f.rw=0;f.rl=0;f.fs={};
-  if(m[1]==='RETO1'){if(!f.l) return null;return {kind:'reto',f}}
+  if(m[1]==='RETO1'){f.g=0;if(!f.l) return null;return {kind:'reto',f}}
   f.l=0;f.m=[];f.rw=0;f.rl=0;
+  if(m[1]==='GOL1') return f.g?{kind:'gol',f}:null;
+  f.g=0;
   if(m[1]==='REGALO1'){
     if(!o||!isId(o.g)||!isId(o.to)) return null;
     return {kind:'gift',f,g:o.g,to:o.to};
@@ -2174,6 +2242,12 @@ function useCode(raw){
     if(!f){out.textContent='Ya tienes '+MAXFRIENDS+' amigos: quita uno para agregar otro.';return}
     out.textContent=f.n+' está en tu lista. Invítalo a jugar con '+C.name+'.';
     note(f.n+' es amigo de '+C.name);SND.trill();
+  } else if(r.kind==='gol'){
+    const f=upsertFriend(r.f);
+    if(!f){out.textContent='Ya tienes '+MAXFRIENDS+' amigos: quita uno para aceptar desafíos de otro.';return}
+    f.g=r.f.g;f.gd=r.f.gd;
+    out.textContent=f.n+' te desafía en Gol de Michi: '+f.g+' puntos. Toca «Superar marca» en su tarjeta, aquí abajo.';
+    note(f.n+' desafió a '+C.name+' en Gol de Michi');SND.whistle(1);
   } else if(r.kind==='reto'){
     const f=upsertFriend(r.f);
     if(!f){out.textContent='Ya tienes '+MAXFRIENDS+' amigos: quita uno para aceptar retos de otro.';return}
@@ -2204,7 +2278,7 @@ function renderFriends(){
     const li=document.createElement('li'),sw=document.createElement('i'),tx=document.createElement('span'),b=document.createElement('b'),s=document.createElement('small'),bar=document.createElement('span'),fill=document.createElement('i');
     sw.className='sw';sw.style.background=swatch(f.c);tx.className='tx';
     const v=Math.round(friendship(f));
-    b.textContent=f.n;s.textContent=fsLabel(v)+' con '+C.name+' · '+v+'%'+(f.l?' · nivel '+f.l+((f.rw||f.rl)?' · retos: '+f.rw+' ganados, '+f.rl+' perdidos':''):'');
+    b.textContent=f.n;s.textContent=fsLabel(v)+' con '+C.name+' · '+v+'%'+(f.l?' · nivel '+f.l+((f.rw||f.rl)?' · retos: '+f.rw+' ganados, '+f.rl+' perdidos':''):'')+(f.g?' · Gol de Michi: '+f.g+' puntos':'');
     bar.className='fbar';fill.style.width=v+'%';bar.appendChild(fill);
     tx.append(b,s,bar);
     const acts=document.createElement('span');acts.className='fa';
@@ -2220,6 +2294,7 @@ function renderFriends(){
       setTimeout(()=>{lk.textContent='Copiar link'},1800);
     };
     if(f.l){const fi=document.createElement('button');fi.type='button';fi.className='bt';fi.textContent='Pelear';fi.onclick=()=>startReto(f);acts.append(fi)}
+    if(f.g){const go=document.createElement('button');go.type='button';go.className='bt';go.textContent='Superar marca';go.onclick=()=>openGol(f);acts.append(go)}
     acts.append(inv,gift,lk,del);
     li.append(sw,tx,acts);ul.appendChild(li);
   }
@@ -3496,9 +3571,9 @@ function coatPicker(id,cur,onPick){
   const box=$(id);box.textContent='';
   for(const k in COATS){
     if(isDogCoat(k)!==isDogCoat(cur)) continue;
-    const b=document.createElement('button'),i=document.createElement('i');
-    b.type='button';b.setAttribute('aria-pressed',String(k===cur));i.style.background=swatch(k);
-    b.append(i,document.createTextNode(COATS[k].n));
+    const b=document.createElement('button');
+    b.type='button';b.setAttribute('aria-pressed',String(k===cur));b.setAttribute('data-k',k);
+    b.append(face(k),document.createTextNode(COATS[k].n));
     b.onclick=()=>{Array.from(box.children).forEach(c=>c.setAttribute('aria-pressed',String(c===b)));onPick(k)};
     box.appendChild(b);
   }
@@ -3514,13 +3589,69 @@ function closeHi(){
   $('mHi').classList.remove('on');
   if(!G||!G.cats.length) openAdopt();
 }
+/* --- vista previa: el mismo dibujo de la mascota, dentro de su propio espacio (shadow DOM) para no mezclar identificadores ---
+   Interfaz fija para que la etapa 3D pueda reemplazar solo este bloque: ver(pelaje,ropa,número), postura(p), noche(b), parar() */
+const PV={};
+function preview(id){
+  if(PV[id]) return PV[id];
+  const box=$(id),host=box.querySelector('.pvs'),sh=host.attachShadow({mode:'open'}),lk=document.createElement('link');
+  lk.rel='stylesheet';lk.href='styles.css';
+  const sv=svgEl('svg',{viewBox:'-115 -162 230 182',class:'pvsvg','aria-hidden':'true'});
+  svgEl('rect',{x:-600,y:-400,width:1200,height:396,class:'pvwall'},sv);svgEl('rect',{x:-600,y:-10,width:1200,height:300,class:'pvfloor'},sv);
+  svgEl('ellipse',{cx:0,cy:4,rx:92,ry:11,class:'pvrug'},sv);
+  sv.appendChild($('scene').querySelector('defs').cloneNode(true));
+  const c=$('cat').cloneNode(true);c.removeAttribute('style');c.setAttribute('class','');
+  const b=c.querySelector('#bub');if(b)b.remove();
+  const mv=svgEl('g',{class:'pvmove'},sv);mv.appendChild(c);
+  svgEl('rect',{x:-600,y:-400,width:1200,height:900,class:'pvnight'},sv);
+  sv.style.visibility='hidden';lk.onload=lk.onerror=()=>{sv.style.visibility=''};
+  sh.append(lk,sv);
+  let iv=0;
+  const V=PV[id]={
+    ver(coat,wear,num){dressUp(c,coat,wear,'#',num)},
+    postura(p){c.classList.toggle('walk',p==='walk');c.classList.toggle('sleep',p==='sleep');mv.classList.toggle('va',p==='walk');box.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',String(x.getAttribute('data-p')===p)));V.p=p},
+    noche(n){sv.classList.toggle('noche',n);const x=box.querySelector('[data-n]');x.setAttribute('aria-pressed',String(n));V.n=n},
+    abrir(){V.postura('');V.noche(false);clearInterval(iv);iv=setInterval(()=>{if(!host.getClientRects().length){clearInterval(iv);return}if(V.p!=='sleep'){c.classList.add('blink');setTimeout(()=>c.classList.remove('blink'),140)}},3200)}
+  };
+  box.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>V.postura(x.getAttribute('data-p')));
+  box.querySelector('[data-n]').onclick=()=>V.noche(!V.n);
+  return V;
+}
+// cara de la mascota con un pelaje, para elegir sin adivinar por el color
+let faceT=null;
+function face(k){
+  if(!faceT){faceT=vis.cloneNode(true);faceT.removeAttribute('id');faceT.removeAttribute('style');for(const q of['.v-pshadow','.v-tail','.v-dtail','.v-sleep','.v-paper','.v-sit'])faceT.querySelectorAll(q).forEach(e=>{if(!e.querySelector('.v-head'))e.remove()})}
+  const s=svgEl('svg',{viewBox:'-50 -142 100 100','aria-hidden':'true',class:'face'}),g=faceT.cloneNode(true);
+  g.setAttribute('class','visitor on');s.appendChild(g);dressUp(g,k,emptyWear(),'.v-',10);return s;
+}
+const adName=()=>cleanName($('nm').value)||(isDogCoat(pickCoat)?'Toby':'Michi');
+function adPrev(){const V=preview('pvA');V.ver(pickCoat,emptyWear(),10);$('adopt').textContent='Adoptar a '+adName()}
+$('nm').addEventListener('input',()=>{$('adopt').textContent='Adoptar a '+adName()});
+// probador de la tienda: muestra la prenda puesta sin guardar nada
+let tryX=null;
+const canTry=x=>!!C&&!C.gone&&SLOTS.some(([s])=>s===x.k);
+function openTry(x){
+  tryX=x;const V=preview('pvT'),w={...C.wear,[x.k]:x.id};if(x.k!=='cost')w.cost='';
+  V.ver(C.coat,w,C.num);
+  const own=!!G.own[x.id],off=x.k==='cost'&&!seaOn(x.sea,now());
+  $('tyH').textContent=x.t;$('tyP').textContent='Así se ve '+C.name+'. '+(off?'Se vende en '+SEA_N[x.sea]+'.':'Tienes '+G.coins+' monedas.');
+  $('tyBuy').textContent=own?'Ya es tuya':off?'Fuera de temporada':'Comprar por '+x.p+' monedas';$('tyBuy').disabled=own||off||G.coins<x.p;
+  openSheet('mTry');V.abrir();
+}
+$('tyBuy').onclick=()=>{if(tryX){const x=tryX;tryX=null;openSheet('mShop');buy(x)}};
+$('tyBack').onclick=()=>{tryX=null;renderShop();openSheet('mShop')};
+// el teclado del celular tapa la parte de abajo: las ventanas se ajustan a lo que queda visible
+if(window.visualViewport){
+  const f=()=>{const v=window.visualViewport,r=document.documentElement.style;r.setProperty('--vvh',Math.round(v.height)+'px');r.setProperty('--vvb',Math.max(0,Math.round(innerHeight-v.height-v.offsetTop))+'px')};
+  window.visualViewport.addEventListener('resize',f);window.visualViewport.addEventListener('scroll',f);f();
+}
 let lastCoat={gato:'naranja',perro:'golden'};
 function openAdopt(){
   if(G&&G.cats.length>=MAXCATS){msg('Ya tienes '+MAXCATS+' mascotas: es el máximo.');return}
   if(hiPending()){openHi();return}
   $('nm').value='';
   renderAdopt();
-  openSheet('mAdopt');gUI();gLoad();
+  openSheet('mAdopt');preview('pvA').abrir();gUI();gLoad();
 }
 function renderAdopt(){
   const first=!G||!G.cats.length,dog=isDogCoat(pickCoat),sp=dog?'perro':'gato';
@@ -3529,7 +3660,8 @@ function renderAdopt(){
   $('adP').textContent=first?'Ponle nombre y elige su pelaje. Vive con tu hora real: de noche duerme.':'Cada mascota necesita sus propios platos y cariño. Puedes tener hasta '+MAXCATS+', gatos y perros juntos.';
   $('adClose').style.display=first?'none':'';
   $('nm').placeholder=dog?'Toby':'Michi';
-  coatPicker('coats1',pickCoat,k=>{pickCoat=k;lastCoat[speciesOf(k)]=k;if(!C||C.gone)applyCoatPreview(k)});
+  coatPicker('coats1',pickCoat,k=>{pickCoat=k;lastCoat[speciesOf(k)]=k;adPrev();if(!C||C.gone)applyCoatPreview(k)});
+  adPrev();
   if(!C||C.gone)applyCoatPreview(pickCoat);
 }
 function pickSpecies(sp){
@@ -3576,7 +3708,9 @@ function renderShop(){
     if(owned){bt.textContent='Comprado';bt.classList.add('own');bt.disabled=true}
     else if(x.k==='cost'&&!seaOn(x.sea,now())){bt.textContent='Fuera de temporada';bt.disabled=true}
     else{bt.textContent=x.p+' monedas';bt.disabled=G.coins<x.p;bt.onclick=()=>buy(x)}
-    li.append(gl,tx,bt);ul.appendChild(li);
+    if(!owned&&canTry(x)){const pk=document.createElement('span'),t=document.createElement('button');pk.className='pk';t.type='button';t.className='bt alt';t.textContent='Probar';t.setAttribute('aria-label','Probar '+x.t);t.onclick=()=>openTry(x);pk.append(t,bt);li.append(gl,tx,pk)}
+    else li.append(gl,tx,bt);
+    ul.appendChild(li);
   }
 }
 // ataques para enseñar: cada especie tiene los suyos y se compran por mascota
@@ -3859,7 +3993,7 @@ function readBackup(raw){
 
 /* ================= eventos ================= */
 $('adopt').onclick=()=>{
-  const n=cleanName($('nm').value)||(isDogCoat(pickCoat)?'Toby':'Michi');
+  const n=adName();
   if(!G){G=newGame();G.lastDaily=dayKey(now())}
   if(G.cats.length>=MAXCATS) return;
   const c=newCat(n,pickCoat,G.nextId++);
@@ -4971,48 +5105,67 @@ $('shReto').onclick=()=>shareText('retoTxt','¡Te reto a una batalla en Gatoworl
   document.addEventListener('fullscreenchange',lab);document.addEventListener('webkitfullscreenchange',lab);
 }
 /* --- cuenta de Google ---
-   Google solo confirma quién eres; la partida se guarda en la base de datos del juego (ver servidor/api.mjs).
-   El ID de cliente es público, no es un secreto. Sin ID, el ingreso no aparece y no se carga nada de Google.
-   El comprobante de Google (dura 1 hora) vive solo en memoria. */
+   El botón propio lleva a /auth/google/start (servidor/sesion.mjs) y vuelve con una sesión en una cookie que este código no puede leer.
+   No depende del script de Google: se ve siempre. Si el servidor aún no tiene ese flujo configurado, se usa el botón oficial de Google.
+   El ID de cliente es público, no es un secreto. */
 const GOOGLE_ID='841234034229-pefpa5ivridd98699rd75qdj5sq30mo8.apps.googleusercontent.com';
 // solo en el sitio principal: el servidor vive ahí y no se aceptan otros orígenes
-const G_ON=!!GOOGLE_ID&&/^(gatoworld\.netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname);
-const G_API='/api/partida',G_MARK='criaGato.g',G_MAX=400000,G_EACH=300000;
-let gReady=false,gLoading=false,gTok='',gExp=0,gRev=0,gSync=false,gBusy=false,gPend=null,gDelAt=0,gLast='';
+const G_ON=!!GOOGLE_ID&&/^(gatoworld\.netlify\.app|gatoworld\.pages\.dev|localhost|127\.0\.0\.1)$/.test(location.hostname);
+// Google no permite entrar desde el navegador interno de otras apps
+const G_INAPP=/FBAN|FBAV|FB_IAB|Instagram|BytedanceWebview|musical_ly|TikTok|Snapchat|\bLine\//i.test(navigator.userAgent);
+const G_API='/api/partida',G_SES='/api/sesion',G_MARK='criaGato.g',G_HINT='criaGato.ses',G_MAX=400000,G_EACH=300000,G_PL=['','2','3'];
+let gReady=false,gLoading=false,gSes=false,gFlow=null,gRev=0,gSync=false,gBusy=false,gPend=null,gDelAt=0,gLast='';
+const gLS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';if(v)localStorage.setItem(k,String(v));else localStorage.removeItem(k)}catch(e){}return ''};
 // marca: última versión que este dispositivo guardó o cargó
-const gMark=v=>{try{if(v===undefined)return Math.floor(num(+localStorage.getItem(G_MARK),0,0,2e9));if(v)localStorage.setItem(G_MARK,String(v));else localStorage.removeItem(G_MARK)}catch(e){}return 0};
-const gAlive=()=>!!gTok&&Date.now()<gExp;
-function gSay(t){$('gMsg').textContent=t;$('gMsg2').textContent=t;$('gMsg3').textContent=t}
+const gMark=v=>{if(v===undefined)return Math.floor(num(+gLS(G_MARK),0,0,2e9));gLS(G_MARK,v||'');return 0};
+const gAlive=()=>gSes;
+function gSay(t){for(const p of G_PL)$('gMsg'+(p||'')).textContent=t}
 // aviso en la pantalla principal para quien aún no entra; «ahora no» lo oculta 7 días
 const G_NO='criaGato.gno';
 let gShown=false,gBad=false,gChk=0;
 function gBar(){
-  let t=0;try{t=+localStorage.getItem(G_NO)||0}catch(e){}
-  $('gBar').classList.toggle('on',!!(G&&G.cats.length)&&!gAlive()&&!(t>Date.now()-6048e5&&t<=Date.now()));
+  const t=+gLS(G_NO)||0;
+  $('gBar').classList.toggle('on',!!(G&&G.cats.length)&&!gAlive()&&!gLS(G_HINT)&&!(t>Date.now()-6048e5&&t<=Date.now()));
   $('gBarT').textContent=!G_ON?'Guarda tu partida con Google en el sitio principal':gMark()?'Vuelve a entrar con Google para seguir guardando':'Entra con Google y guarda tu partida';
 }
 $('gGo').onclick=()=>{openSet();$('gBox').scrollIntoView({block:'center'})};
-$('gNo').onclick=()=>{try{localStorage.setItem(G_NO,String(Date.now()))}catch(e){}gBar()};
-// dibuja el botón oficial en la ventana abierta; si en 8 segundos no se ve, ofrece reintentar
-const gSee=()=>['gBtn','gBtn2','gBtn3'].some(i=>[...$(i).querySelectorAll('iframe,button')].some(e=>e.offsetHeight>20));
+$('gNo').onclick=()=>{gLS(G_NO,Date.now());gBar()};
+/* botón propio */
+for(const p of G_PL){
+  $('gOwn'+p).onclick=e=>{
+    if(gBusy){e.preventDefault();return}
+    if(navigator.onLine===false){e.preventDefault();gSay('No tienes conexión. Tu partida sigue guardada en este dispositivo; vuelve a intentarlo cuando tengas internet.');return}
+    if(G&&G.cats.length) save(); // la partida queda guardada aquí antes de salir a Google
+    gSay('Abriendo Google…');
+  };
+  $('gCop'+p).onclick=()=>{
+    const t=location.origin+'/',b=$('gCop'+p),ok=()=>{b.textContent='¡Copiado!';setTimeout(()=>{b.textContent='Copiar enlace'},2500)},no=()=>gSay('Copia esta dirección: '+location.host);
+    try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}
+  };
+}
+/* botón oficial de Google: solo mientras el servidor no tenga el ingreso por redirección. Si en 4 segundos no se ve, ofrece reintentar */
+const gSee=()=>G_PL.some(p=>[...$('gBtn'+p).querySelectorAll('iframe,button')].some(e=>e.offsetHeight>20));
 function gDraw(){
-  if(!G_ON||gAlive()) return;
+  if(gFlow!==false||gAlive()) return;
   gShown=false;gBad=false;gUI();
-  if(gReady) for(const i of['gBtn','gBtn2','gBtn3']) if($(i).offsetParent) window.google.accounts.id.renderButton($(i),{type:'standard',theme:'outline',size:'large',text:'signin_with',shape:'pill',locale:'es-419',width:240});
+  if(gReady) for(const p of G_PL){const e=$('gBtn'+p);if(e.offsetParent) window.google.accounts.id.renderButton(e,{type:'standard',theme:'outline',size:'large',text:'continue_with',shape:'pill',locale:'es-419',width:Math.max(200,Math.min(300,Math.floor(e.clientWidth)||240))})}
   const t0=Date.now();clearInterval(gChk);
   gChk=setInterval(()=>{
     if(gAlive()){clearInterval(gChk);return}
     if(gSee()){clearInterval(gChk);gShown=true;gUI()}
-    else if(Date.now()-t0>8000) gFailBtn();
-  },250);
+    else if(Date.now()-t0>4000) gFailBtn();
+  },200);
 }
 function gFailBtn(){clearInterval(gChk);gBad=true;gUI();gSay('No pudimos mostrar el botón de Google. Revisa tu conexión o si un bloqueador lo impide para este sitio.')}
-for(const i of['gTry','gTry2','gTry3']) $(i).onclick=()=>{gSay('');gLoad()};
+for(const p of G_PL) $('gTry'+p).onclick=()=>{gSay('');gLoad()};
 function gUI(){
-  const a=gAlive();
+  const a=gAlive(),v=G_ON&&!a,of=v&&!G_INAPP&&gFlow===false;
   $('gBox').classList.add('on');$('gBox2').classList.toggle('on',G_ON);$('gAlt').hidden=G_ON;$('gP').hidden=!G_ON;
-  const w=G_ON&&!a&&!gShown&&!gBad;
-  for(const i of['','2','3']){$('gBtn'+i).hidden=!G_ON||a||gBad;$('gWait'+i).hidden=!w;$('gTry'+i).hidden=!G_ON||a||!gBad}
+  for(const p of G_PL){
+    $('gApp'+p).hidden=!(v&&G_INAPP);
+    $('gOwn'+p).hidden=!v||G_INAPP||gFlow===false;
+    $('gBtn'+p).hidden=!of||gBad;$('gWait'+p).hidden=!of||gShown||gBad;$('gTry'+p).hidden=!of||!gBad;
+  }
   gBar();
   $('gIn').hidden=!a||!!gPend;$('gIn').disabled=gBusy;
   $('gOn').classList.toggle('on',a);$('gAsk').classList.toggle('on',!!gPend);
@@ -5020,9 +5173,9 @@ function gUI(){
 // menú para iniciar sesión al abrir el juego; «jugar sin cuenta» lo oculta 7 días, salvo a quien ya guardaba en su cuenta
 const G_SKIP='criaGato.gmenu',logOn=()=>$('mLogin').classList.contains('on');
 function logWant(){
-  if(!G_ON||gAlive()||(G&&G.cats.length&&(/^#(amigo|regalo|reto)=/.test(location.hash)||getPending()))) return false;
+  if(!G_ON||gAlive()||gLS(G_HINT)||(G&&G.cats.length&&(/^#(amigo|regalo|reto)=/.test(location.hash)||getPending()))) return false;
   if(gMark()) return true;
-  let t=0;try{t=+localStorage.getItem(G_SKIP)||0}catch(e){}
+  const t=+gLS(G_SKIP)||0;
   return !(t>Date.now()-6048e5&&t<=Date.now());
 }
 function openLogin(){
@@ -5033,12 +5186,12 @@ function openLogin(){
 }
 // lo que toca después del menú: adoptar, la dedicatoria o jugar
 function logNext(){if(!G||!G.cats.length)openAdopt();else if(hiPending())openHi();else closeAll()}
-function logSkip(){try{localStorage.setItem(G_SKIP,String(Date.now()))}catch(e){}logNext()}
+function logSkip(){gLS(G_SKIP,Date.now());logNext()}
 function logDone(){if(gPend&&G&&G.cats.length){openSet();$('gBox').scrollIntoView({block:'center'})}else{logNext();if(!gPend&&G&&G.cats.length)msg('¡Listo! Tu partida se guarda en tu cuenta.')}}
 $('lgNo').onclick=logSkip;
-// la biblioteca oficial de Google se carga recién al mostrar un botón para entrar
+// la biblioteca de Google se carga solo si hace falta su botón
 function gLoad(){
-  if(!G_ON||gAlive()) return;
+  if(!G_ON||G_INAPP||gAlive()||gFlow!==false) return;
   gDraw();
   if(gReady||gLoading) return;
   gLoading=true;
@@ -5054,26 +5207,53 @@ function gLoad(){
   s.onerror=()=>{gLoading=false;s.remove();gFailBtn()};
   document.head.appendChild(s);
 }
+async function gFetch(u,o,ms){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||20000);
+  try{return await fetch(u,{credentials:'same-origin',cache:'no-store',signal:c.signal,...o})}finally{clearTimeout(t)}
+}
+// el comprobante del botón oficial se canjea enseguida por la sesión propia; no se guarda en ninguna parte
 function gGot(r){
   const t=r&&r.credential;
   if(typeof t!=='string'||t.length>4096||!/^[\w-]+\.[\w-]+\.[\w-]+$/.test(t)){gSay('No se completó el ingreso con Google.');return}
-  // aquí solo se lee cuándo vence; quien comprueba que es válido es el servidor
-  let e=0;try{e=JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).exp*1000}catch(x){}
-  gTok=t;gExp=num(e,Date.now()+3e6,0,Date.now()+36e5)-60000;gSync=false;gRun(gCompare);
+  gSay('Entrando…');
+  gRun(async()=>{
+    const q=await gFetch(G_SES,{method:'POST',headers:{Authorization:'Bearer '+t}});
+    if(!q.ok) throw new Error(String(q.status));
+    gOpen();await gCompare();
+  });
 }
-async function gApi(m,body){
-  const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
-  try{
-    const h={Authorization:'Bearer '+gTok};if(body)h['Content-Type']='application/json';
-    const r=await fetch(G_API,{method:m,body,headers:h,credentials:'omit',cache:'no-store',signal:c.signal,keepalive:!!body&&body.length<20000});
-    if(r.status===401) gTok='';
-    if(!r.ok) throw new Error(String(r.status));
-    return r.status===204?null:await r.json();
-  }finally{clearTimeout(t)}
+function gOpen(){gSes=true;setTimeout(()=>{if(G&&G.pz.p.length&&gSync&&!gPend)pzEnvia()},4000);gSync=false;gLS(G_HINT,'1')}
+// al abrir el juego: ¿hay sesión? Si la hay, trae o compara la partida
+const G_ING={cancelado:'Cancelaste el ingreso con Google. Puedes intentarlo de nuevo cuando quieras.',vencido:'El ingreso tardó demasiado o se abrió en otra ventana. Inténtalo de nuevo.',error:'Google no pudo confirmar tu ingreso. Inténtalo de nuevo en un momento.',config:''};
+async function gBoot(){
+  if(!G_ON) return;
+  const k=new URLSearchParams(location.search).get('ingreso');
+  if(k!==null) try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+  let r=null;
+  try{const q=await gFetch(G_SES,{method:'GET'},9000);if(q.ok)r=await q.json()}catch(e){}
+  if(r) gFlow=r.flujo===true;
+  if(r&&r.dentro===true){
+    gOpen();await gRun(gCompare);
+    if(gPend&&G&&G.cats.length&&!logOn()&&!$('mSet').classList.contains('on')){openSet();$('gBox').scrollIntoView({block:'center'})}
+    else if(k==='ok'&&!gPend&&gSync&&G&&G.cats.length) msg('¡Listo! Entraste y tu partida se guarda en tu cuenta.');
+    return;
+  }
+  if(r&&gLS(G_HINT)) gLS(G_HINT,''); // la sesión terminó
+  gUI();
+  if(k&&k!=='ok'||r&&!document.querySelector('.modal.on')&&logWant()) openLogin();else gLoad();
+  if(k==='ok') gSay('Tu navegador no guardó la sesión. Revisa que permita cookies para este sitio.');
+  else if(k&&has(G_ING,k)&&G_ING[k]) gSay(G_ING[k]);
+  else if(!r&&navigator.onLine===false) gSay('Sin conexión. Puedes seguir jugando: tu partida se guarda en este dispositivo.');
+}
+async function gApi(m,body,u){
+  const r=await gFetch(u||G_API,{method:m,body,headers:body?{'Content-Type':'application/json'}:{},keepalive:!!body&&body.length<20000});
+  if(r.status===401){gSes=false;gLS(G_HINT,'')}
+  if(!r.ok) throw new Error(String(r.status));
+  return r.status===204?null:await r.json();
 }
 function gFail(e){
   const k=e&&e.message;
-  gSay(k==='401'?'Tu ingreso venció. Vuelve a entrar con Google para seguir guardando.':k==='413'?'Tu partida es demasiado grande para guardarla en tu cuenta. Sigue guardada en este dispositivo.':'No se pudo guardar en tu cuenta. Tu partida sigue guardada en este dispositivo.');
+  gSay(k==='401'?'Tu sesión terminó. Vuelve a entrar con Google para seguir guardando.':k==='413'?'Tu partida es demasiado grande para guardarla en tu cuenta. Sigue guardada en este dispositivo.':'No se pudo guardar en tu cuenta. Tu partida sigue guardada en este dispositivo.');
 }
 async function gRun(fn){if(gBusy)return;gBusy=true;gUI();try{await fn()}catch(e){gFail(e)}finally{gBusy=false;gUI();if(!gAlive()&&($('gBox').offsetParent||logOn())&&!gBad){const m=$('gMsg').textContent;gLoad();gSay(m)}if(logOn()&&gAlive()&&gSync)logDone()}}
 const gRevOf=o=>o&&Number.isInteger(o.rev)&&o.rev>=0&&o.rev<=2e9?o.rev:-1;
@@ -5120,18 +5300,15 @@ $('gUse').onclick=()=>{if(gPend&&gPend.g&&!gBusy){gApply(gPend.g);gUI()}};
 $('gKeep').onclick=()=>{if(gPend&&!gBusy)gRun(async()=>{try{await gSend();gPend=null}catch(e){if(e.message!=='409')throw e;gMark(0);await gCompare()}})};
 function gLeave(t){
   try{window.google.accounts.id.disableAutoSelect()}catch(e){}
-  gTok='';gPend=null;gSync=false;gRev=0;gLast='';gMark(0);gUI();gLoad();gSay(t);
+  gSes=false;gLS(G_HINT,'');gPend=null;gSync=false;gRev=0;gLast='';gMark(0);gUI();gLoad();gSay(t);
 }
-$('gOut').onclick=()=>{if(!gBusy)gLeave('Cerraste la sesión. Tu partida sigue en este dispositivo.')};
+$('gOut').onclick=()=>gRun(async()=>{try{await gApi('DELETE','',G_SES)}catch(e){if(e.message!=='401'){gSay('No se pudo cerrar la sesión: revisa tu conexión e inténtalo de nuevo.');return}}gLeave('Cerraste la sesión. Tu partida sigue en este dispositivo.')});
 $('gDel').onclick=()=>{
   if(gBusy) return;
   if(Date.now()-gDelAt>6000){gDelAt=Date.now();gSay('Toca otra vez para borrar la partida de tu cuenta. No se puede deshacer; la de este dispositivo queda igual.');return}
   gDelAt=0;gRun(async()=>{await gApi('DELETE');gLeave('Borramos la partida de tu cuenta. La de este dispositivo sigue aquí.')});
 };
-const gAuto=()=>{
-  if(gAlive()){if(gSync&&!gPend&&!gBusy&&G&&JSON.stringify(G)!==gLast)gPush()}
-  else if(gTok){gTok='';gSay('Tu ingreso venció. Vuelve a entrar con Google para seguir guardando.');gUI()}
-};
+const gAuto=()=>{if(gAlive()&&gSync&&!gPend&&!gBusy&&G&&JSON.stringify(G)!==gLast)gPush()};
 setInterval(()=>{if(!document.hidden)gAuto()},G_EACH);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)gAuto()});
 
@@ -5174,6 +5351,16 @@ function start(){
   setInterval(()=>{if(!document.hidden)fetchNews(false)},15*60*1000);
   setInterval(tick,1000);
   setTimeout(blink,2000);setTimeout(earTwitch,5000);
+  gUI();gBoot();swStart();
 }
+/* --- service worker: deja abrir el juego sin conexión y avisa cuando hay una versión nueva --- */
+function swStart(){
+  if(!('serviceWorker' in navigator)||location.protocol!=='https:') return;
+  navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&typeof e.data.v==='string'&&e.data.v!==APP_VERSION)$('verBar').classList.add('on')});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{
+    let t=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-t>36e5){t=Date.now();r.update().catch(()=>{})}});
+  }).catch(()=>{});
+}
+$('verGo').onclick=()=>{save();location.reload()};
 start();
 }

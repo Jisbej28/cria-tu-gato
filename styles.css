@@ -866,3 +866,49 @@ header{padding-top:8px;gap:8px;flex-wrap:wrap}h1{font-size:22px}
 .sheet p#asSt{font-size:26px;letter-spacing:4px;color:light-dark(#a86400,#f2c230);line-height:1}#asSt:empty,#asX:empty{display:none}
 .primary:disabled{opacity:.5;cursor:default}
 @media (prefers-reduced-motion:reduce){#enemy[data-k=jefe3] .eb,#enemy[data-k=jefe6] .eb,#enemy[data-k=jefe9] .eb{animation:none}}
+/* botón propio para entrar con Google (pautas de marca: logo original, fondo blanco, texto fijo) */
+.gown{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:400px;min-height:48px;margin:14px auto 0;padding:0 16px;border:1px solid #747775;border-radius:999px;background:#fff;color:#1f1f1f;font:500 16px Roboto,system-ui,"Segoe UI",sans-serif;text-decoration:none}
+.gown svg{width:20px;height:20px;flex:none}.gown:hover{background:#f7f8f8}.gown:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.gown[hidden],.gapp[hidden]{display:none}
+.gapp{margin-top:12px;padding:12px;border:1px solid var(--acc);border-radius:14px}.sheet .gapp p{color:var(--ink);font-weight:700}
+#gTry[hidden],#gTry2[hidden],#gTry3[hidden]{display:none}
+#verBar{display:none;align-items:center;gap:10px;margin:0 16px 8px;padding:4px 4px 4px 16px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700}#verBar.on{display:flex}#verBar span{flex:1}
+#verGo{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:#fff;color:#8a3206;font:800 14px system-ui,sans-serif;cursor:pointer}
+/* ---- vista previa de la mascota ---- */
+.pv{position:sticky;top:-22px;z-index:2;margin:8px -4px 12px;background:var(--panel);padding:4px 4px 8px}
+.pvs{height:min(34vh,300px);height:min(calc(var(--vvh,100dvh)*.34),300px);border-radius:18px;overflow:hidden;background:#e9c4ac}
+.pvsvg{width:100%;height:100%;display:block}.pvwall{fill:#efcdb6}.pvfloor{fill:#b57a4e}.pvrug{fill:#3f7f92}
+.pvnight{fill:#0a0f2e;opacity:0;transition:opacity .4s;pointer-events:none}.pvsvg.noche .pvnight{opacity:.5}
+.pvsvg #cat{cursor:default}.pvmove.va{animation:pvva 5s ease-in-out infinite}
+@keyframes pvva{0%,100%{transform:translateX(-34px)}50%{transform:translateX(34px)}}
+.pvb{display:flex;justify-content:space-between;gap:6px;margin-top:8px}.pvb>div{display:flex;gap:6px}
+.pvb button{min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:700 13px system-ui,"Segoe UI",Roboto,sans-serif;cursor:pointer}.pvb button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.adb{position:sticky;bottom:-22px;z-index:2;margin:0 -4px;padding:8px 4px max(10px,env(safe-area-inset-bottom));background:var(--panel)}.adb .primary{margin-top:0}
+.coats .face{width:44px;height:44px;flex:none;border-radius:50%;background:light-dark(#f3dfd0,#4a3a33);pointer-events:none}.coats button{padding:3px 12px 3px 3px}
+#mAdopt,#mTry{padding-bottom:var(--vvb,0px)}#mAdopt .sheet,#mTry .sheet{max-height:min(96dvh,calc(var(--vvh,100dvh) - 6px))}
+.list .pk .bt{white-space:nowrap}
+@media (max-width:359px){.pvb button{padding:0 7px;font-size:12px}}
+@media (max-height:500px){.pvs{height:min(calc(var(--vvh,100dvh)*.4),170px)}.pvb button{min-height:34px}}
+@media (min-width:600px){#mAdopt,#mTry{padding:16px 16px calc(16px + var(--vvb,0px))}}
+@media (prefers-reduced-motion:reduce){.pvmove.va{animation:none}}
+@media (max-width:400px){h1{font-size:25px}header{gap:8px}}
+
+@media(max-width:345px){h1{font-size:21px;overflow-wrap:normal}}
+/* Gol de Michi */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#mGol [hidden]{display:none}
+#mGol h3{margin:10px 0 4px;font-size:24px}
+#glDif{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+#glDif button{min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px system-ui,"Segoe UI",Roboto,sans-serif;padding:6px 4px;cursor:pointer}
+#glDif button[aria-pressed=true]{border-color:var(--acc)}
+#glDif b,#glDif small{display:block}#glDif small{font-size:12px;color:var(--mute);font-weight:600}
+.glh{margin:14px 0 0;padding-left:20px;font-size:14px;color:var(--mute)}.glh li{margin:4px 0}
+.glb{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px;margin:8px 0}
+.glb #glS{font-size:24px;font-variant-numeric:tabular-nums}.glb #glPt{color:var(--mute);font-weight:700;font-size:14px}.glb #glT{min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+#glCv{display:block;width:100%;height:220px;border-radius:14px;touch-action:none}
+#glCtl{display:grid;grid-template-columns:1fr 1fr 1.1fr 1.3fr;gap:8px;margin-top:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+#glCtl button{min-height:72px;border-radius:18px;border:0;background:var(--track);color:var(--ink);font:800 16px system-ui,"Segoe UI",Roboto,sans-serif;touch-action:none;-webkit-touch-callout:none;cursor:pointer;padding:0}
+#glCtl #glHit{background:var(--acc);color:#fff}
+#glCtl button.on{transform:scale(.95);filter:brightness(.88)}
+#glFin .glm{color:var(--acc);font-weight:800;font-size:18px}
+#glCodB{width:100%;margin-top:10px;min-height:48px}
+@media(max-height:480px) and (orientation:landscape){#mGol .sheet{max-width:none;max-height:100%;padding:6px 12px}#mGol #glH{display:none}#glJuego:not([hidden]){display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4px 12px}#glCv{grid-row:1/4}.glb{margin:0}#glCtl{grid-template-columns:1fr 1fr;margin:0}}
