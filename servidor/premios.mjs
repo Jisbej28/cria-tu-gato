@@ -17,7 +17,10 @@ export function crearPremios({db,hechas}){
       await listo();
       const r=await db.query(`WITH hoy AS (SELECT count(*) n FROM premios WHERE sub=$1 AND tipo=$3 AND dia=CURRENT_DATE)
         INSERT INTO premios(sub,clave,tipo,monedas) SELECT $1,$2,$3,$4 FROM hoy WHERE n<$5 ON CONFLICT DO NOTHING RETURNING monedas`,[sub,c.clave,c.tipo,c.monedas,t.dia]);
-      return {monedas:r.rows[0]?r.rows[0].monedas:0};
+      if(r.rows[0]) return {monedas:r.rows[0].monedas};
+      // ya: cuánto se registró antes con esa clave, por si la respuesta anterior se perdió en el camino
+      const y=await db.query('SELECT monedas FROM premios WHERE sub=$1 AND clave=$2',[sub,c.clave]);
+      return y.rows[0]?{monedas:0,ya:y.rows[0].monedas}:{monedas:0};
     },
     async borrar(sub){await listo();await db.query('DELETE FROM premios WHERE sub=$1',[sub])}
   };

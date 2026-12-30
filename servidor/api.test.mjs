@@ -132,7 +132,7 @@ test('premios: valor máximo, una sola vez, tope diario y borrado',async()=>{
   const {s}=await entrar('903'),p=b=>pide(conFlujo,'/api/premio',{m:'POST',c:s,b});
   for(const b of[{tipo:'gol',clave:'gol:1',monedas:41},{tipo:'nada',clave:'gol:1',monedas:1},{tipo:'constructor',clave:'gol:1',monedas:1},{tipo:'gol',clave:'x y z',monedas:1},{tipo:'gol',clave:'gol:1',monedas:-5}]) assert.equal((await p(b)).status,400);
   assert.deepEqual(await (await p({tipo:'gol',clave:'gol:1',monedas:20})).json(),{monedas:20});
-  assert.deepEqual(await (await p({tipo:'gol',clave:'gol:1',monedas:20})).json(),{monedas:0});
+  assert.deepEqual(await (await p({tipo:'gol',clave:'gol:1',monedas:20})).json(),{monedas:0,ya:20});
   for(let i=2;i<=5;i++) assert.equal((await (await p({tipo:'gol',clave:'gol:'+i,monedas:5})).json()).monedas,5);
   assert.equal((await (await p({tipo:'gol',clave:'gol:6',monedas:5})).json()).monedas,0);
   assert.equal((await pide(conFlujo,'/api/partida',{m:'DELETE',c:s})).status,204);

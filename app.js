@@ -91,7 +91,7 @@ const ILL={
 };
 /* Versiones publicadas (cada una es un release en GitHub). La primera es la más nueva. */
 const RELEASES=[
- {v:'17.0',d:'2026-12-30',t:'Entrar desde el celular',n:['Nuevo botón «Continuar con Google»: se ve siempre, también en el celular y con bloqueadores.','Tu sesión dura 30 días, ya no 1 hora.','Si abres el juego dentro de Instagram, Facebook o TikTok, te avisa cómo abrirlo en tu navegador.','El juego abre sin conexión y avisa cuando hay una versión nueva.','Al adoptar ves a tu mascota completa: sentada, caminando o durmiendo, de día o de noche. Cada pelaje muestra su cara.','En la tienda puedes probar la ropa y los disfraces antes de comprar.']},
+ {v:'17.0',d:'2026-12-30',t:'Gol de Michi, vista previa y mejor ingreso',n:['Juego nuevo: Gol de Michi. 60 segundos de fútbol contra un rival y su arquero, con cabezazos, palomitas, chilenas y desafíos a tus amigos.','Antes de adoptar ves a tu mascota completa, con cada pelaje, de día o de noche. Nada se guarda hasta que tocas «Adoptar».','Probador en la tienda: mira cómo le queda la ropa antes de comprarla.','Nuevo botón «Continuar con Google»: se ve siempre, también en el celular y con bloqueadores.','Tu sesión dura 30 días, ya no 1 hora.','Si abres el juego dentro de Instagram, Facebook o TikTok, te avisa cómo abrirlo en tu navegador.','El juego abre sin conexión y avisa cuando hay una versión nueva.','Al adoptar ves a tu mascota completa: sentada, caminando o durmiendo, de día o de noche. Cada pelaje muestra su cara.','En la tienda puedes probar la ropa y los disfraces antes de comprar.']},
  {v:'16.0',d:'2026-12-22',t:'Modo aventura: El Sol de Lana',n:['100 niveles de pelea en 10 mundos, con una historia: Grisón, el Emperador Gris, deshizo el Sol de Lana y el mundo pierde el color. Tu mascota tiene que recuperar sus diez hilos.','Cada 10 niveles hay un jefe final con su propio dibujo y un ataque especial que avisa un turno antes.','Cada hilo que recuperas te hace más fuerte en la aventura. Gana hasta 3 estrellas por nivel y repítelos cuando quieras.','Si pierdes en la aventura, tu mascota no queda herida.']},
  {v:'15.1',d:'2026-12-22',t:'Entrar con Google, más fácil',n:['Al abrir el juego aparece un menú para iniciar sesión con Google. También puedes jugar sin cuenta.','Si aún no has entrado, un aviso en la pantalla principal te lleva directo al botón de Google. Puedes ocultarlo.','Si el botón de Google no carga, el juego te avisa y te deja reintentar.']},
  {v:'15.0',d:'2026-12-22',t:'Tu partida en tu cuenta',n:['Entra con Google desde Ajustes para guardar tu partida y seguirla en otro teléfono o computador. Es opcional y funciona en gatoworld.netlify.app.','Si tienes dos partidas distintas, el juego te pregunta cuál seguir. Nunca reemplaza una sin avisar.','No guardamos tu correo ni tu nombre, y puedes borrar la partida de tu cuenta cuando quieras.']},
@@ -402,7 +402,7 @@ function fixHouse(h,id){
 }
 function newGame(){
   return {v:2,pid:newId(),coins:DAILY,lastDaily:'',own:{},snacks:0,cookies:0,frames:[],portraits:[],friends:[],redeemed:[],
-    cats:[],active:0,nextId:1,sleepFrom:22,sleepTo:7,sound:true,speed:1,offset:0,bDay:'',bWins:0,dex:{},fDay:'',fWins:0,fBest:0,gBest:0,hDay:'',hWins:0,mis:null,cc:[],photos:[],trips:null,souv:[],eggs:[],spin:null,mg:null,pkg:null,seedAt:0,aves:[],golB:0,huerto:hNew(),adv:'',rDay:'',rWins:0,nDay:'',nSeen:'',relSeen:APP_VERSION,log:[],saved:Date.now()};
+    cats:[],active:0,nextId:1,sleepFrom:22,sleepTo:7,sound:true,speed:1,offset:0,bDay:'',bWins:0,dex:{},fDay:'',fWins:0,fBest:0,gBest:0,hDay:'',hWins:0,mis:null,cc:[],photos:[],trips:null,souv:[],eggs:[],spin:null,mg:null,pkg:null,seedAt:0,aves:[],golB:0,huerto:hNew(),adv:'',gol:{b:0,w:{barrio:0,estadio:0,clasico:0}},pz:{d:'',c:{},k:[],p:[]},rDay:'',rWins:0,nDay:'',nSeen:'',relSeen:APP_VERSION,log:[],saved:Date.now()};
 }
 function fixCat(c,id){
   if(!c||typeof c!=='object'||Array.isArray(c)) return null;
@@ -440,6 +440,7 @@ function fixFriend(o){
   // retos: nivel y ataques de su mascota (solo ataques de su especie), y cuántos le ganaste o perdiste
   f.l=Math.round(num(o.l,0,0,10));
   f.m=f.l?(Array.isArray(o.m)?o.m:[]).slice(0,MOVES.length*2).filter((m,i,a)=>has(MOVE,m)&&(MOVE[m].sp==='d')===isDogCoat(f.c)&&a.indexOf(m)===i):[];
+  f.g=Math.floor(num(o.g,0,0,99999));f.gd=['barrio','estadio','clasico'].includes(o.gd)?o.gd:'barrio'; // su marca en Gol de Michi
   f.rw=Math.floor(num(o.rw,0,0,9999));f.rl=Math.floor(num(o.rl,0,0,9999));
   return f;
 }
@@ -480,6 +481,8 @@ function fixGame(g){
   n.aves=(Array.isArray(g.aves)?g.aves:[]).filter((s,i,a)=>has(BIRD,s)&&a.indexOf(s)===i);
   n.huerto=fixHuerto(g.huerto,t);
   n.adv=typeof g.adv==='string'&&/^[1-3]{0,100}$/.test(g.adv)?g.adv:''; // una estrella (1 a 3) por nivel superado
+  if(g.gol&&typeof g.gol==='object'){n.gol.b=Math.floor(num(g.gol.b,0,0,99999));const w=g.gol.w&&typeof g.gol.w==='object'?g.gol.w:{};for(const k in n.gol.w)n.gol.w[k]=Math.floor(num(w[k],0,0,9999))}
+  n.pz=fixPz(g.pz);
   n.rDay=okD(g.rDay)?g.rDay:'';n.rWins=Math.floor(num(g.rWins,0,0,MAXRETO));
   if(g.mg&&okD(g.mg.d)) n.mg={d:g.mg.d,n:Math.floor(num(g.mg.n,0,0,99))};
   if(g.pkg&&okD(g.pkg.d)) n.pkg={d:g.pkg.d,at:num(g.pkg.at,0,0,t+864e8),o:g.pkg.o===true};
@@ -501,6 +504,16 @@ function fixGame(g){
   return n;
 }
 
+// premios de los minijuegos: día y cuántos van, claves ya cobradas y pendientes de confirmar con la cuenta
+const PZK=/^[\w:-]{4,60}$/;
+function fixPz(z){
+  const n={d:'',c:{},k:[],p:[]};if(!z||typeof z!=='object'||Array.isArray(z)) return n;
+  if(typeof z.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(z.d)) n.d=z.d;
+  for(const t of['gol','liga','titulo']) if(z.c&&typeof z.c==='object') n.c[t]=Math.floor(num(z.c[t],0,0,99));
+  n.k=(Array.isArray(z.k)?z.k:[]).filter(x=>typeof x==='string'&&PZK.test(x)).slice(-200);
+  n.p=(Array.isArray(z.p)?z.p:[]).filter(x=>x&&['gol','liga','titulo'].includes(x.t)&&typeof x.k==='string'&&PZK.test(x.k)&&Number.isInteger(x.m)&&x.m>0&&x.m<=400).slice(-20).map(x=>({t:x.t,k:x.k,m:x.m}));
+  return n;
+}
 function fixMis(m){
   if(!m||typeof m!=='object'||Array.isArray(m)||typeof m.d!=='string'||!/^\d{4}-\d\d-\d\d$/.test(m.d)||!Array.isArray(m.l)) return null;
   const l=m.l.slice(0,3).filter((x,i,a)=>x&&has(MIS,x.k)&&a.findIndex(y=>y&&y.k===x.k)===i).map(x=>({k:x.k,n:Math.floor(num(x.n,0,0,MIS[x.k].n))}));
@@ -1491,6 +1504,7 @@ function removeActive(){
 let game=null,hueso=null;
 // sp: 'c' solo gatos, 'd' solo perros, sin sp = ambos
 const GAMES=[
+  {id:'gol',t:'Gol de Michi',d:'Fútbol de 60 segundos: corre, salta y remata contra un rival y su arquero. Chilenas y palomitas valen más.',need:null},
   {id:'ruleta',t:'Ruleta de la suerte',d:'Un giro gratis al día (y otro si completas las 3 misiones): monedas, snacks, experiencia…',need:null},
   {id:'sorpresa',t:'Ruleta de juegos',d:'¿No sabes a qué jugar? Gira y la ruleta elige un juego.',need:null},
   {id:'memo',t:'Memorice',d:'Encuentra los 6 pares de cartas con la menor cantidad de jugadas.',need:null},
@@ -1540,6 +1554,7 @@ function startGame(id){
   if(id==='ruleta'){openLuck();return}
   if(id==='huerto'){openHuerto();return}
   if(id==='reto'){openFriends();return}
+  if(id==='gol'){openGol();return}
   const why=canPlay(id);if(why){msg(why);return}
   endGame(true);endVisit(true);clearTimeout(mt);cat.classList.remove('walk');pose('');
   if(catY!==CATY){catY=CATY;place()}
@@ -2126,6 +2141,55 @@ function sceneDown(e){
   else if(visit&&e.target.closest&&e.target.closest('#visitor')){e.preventDefault();petVisitor()}
 }
 
+/* ================= premios y minijuegos en archivos aparte ================= */
+let PREM=null;const premL=import('./premios.js').then(m=>{PREM=m.PREMIOS}).catch(()=>{});
+function pzHoy(){const k=dayKey(Date.now()),z=G.pz;if(z.d!==k){z.d=k;z.c={}}return z}
+const pzQuedan=t=>PREM?Math.max(0,PREM[t].dia-(pzHoy().c[t]||0)):0;
+function pzPaga(t,k,m){G.coins+=m;G.pz.k.push(k);if(G.pz.k.length>200)G.pz.k=G.pz.k.slice(-200);note('Premio: +'+m+' monedas');bumpCoins();SND.coin()}
+// cada premio se paga una vez. Con cuenta, lo valida y registra el servidor; sin conexión queda pendiente
+async function cobrar(t,k,m){
+  await premL;const g=G;
+  if(!PREM||!has(PREM,t)||!PZK.test(k)||!Number.isInteger(m)||m<1) return '';
+  m=Math.min(m,PREM[t].max);const z=pzHoy();
+  if(z.k.includes(k)||z.p.some(x=>x.k===k)) return 'Ese premio ya lo cobraste.';
+  if(pzQuedan(t)<1) return 'Ya cobraste los '+PREM[t].dia+' premios de hoy. Mañana hay más.';
+  z.c[t]=(z.c[t]||0)+1;
+  if(!gAlive()){pzPaga(t,k,m);save();render();return '+'+m+' monedas'}
+  z.p.push({t,k,m});save();
+  const n=await pzEnvia();
+  if(G!==g) return '';
+  return z.k.includes(k)?'+'+(n[k]||m)+' monedas':z.p.some(x=>x.k===k)?'+'+m+' monedas quedaron pendientes: se suman cuando vuelva la conexión.':'Tu cuenta ya cobró los premios de hoy.';
+}
+let pzB=null;
+function pzEnvia(){return pzB||(pzB=(async()=>{
+  const g=G,n={};
+  for(const x of g.pz.p.slice()){
+    if(!gAlive()) break;
+    let r;try{r=await gApi('POST',JSON.stringify({tipo:x.t,clave:x.k,monedas:x.m}),'/api/premio')}catch(e){if(e.message!=='400')break;r=null}
+    if(G!==g) break;
+    g.pz.p=g.pz.p.filter(y=>y.k!==x.k);
+    // ya: el servidor lo había registrado, pero la respuesta se perdió antes de sumarlo aquí
+    const m=r?Math.floor(num(r.monedas||r.ya,0,0,x.m)):0;
+    if(m&&!g.pz.k.includes(x.k)){pzPaga(x.t,x.k,m);n[x.k]=m}
+    save();render();
+  }
+  return n;
+})().finally(()=>{pzB=null}))}
+addEventListener('online',()=>{if(G&&G.pz.p.length)pzEnvia()});
+// lo que los minijuegos pueden usar de la app
+const API={
+  G:()=>G,C:()=>C,snd:SND,abrirHoja:openSheet,cerrar:closeAll,nuevoId:newId,guardar:()=>{save();render()},nota:note,aviso:msg,cobrar,
+  quedan:t=>pzQuedan(t),puede:()=>canPlay('gol'),dia:()=>dayKey(Date.now()),
+  traje(c){const K=COATS[c.coat],it=ITEM[c.wear.body],T=it&&TEAM[it.team];return {fur:K.fur,pt:K.pt,bel:K.muz,dog:!!K.dog,ear:K.ear,a:T?T.a:'#e8692b',b:T?T.b:'#fff',s:T?T.s:'solid'}},
+  jugado(q,gano){C.energy=clamp(C.energy-12);C.mood=clamp(C.mood+(gano?18:10));C.food=clamp(C.food-4);C.water=clamp(C.water-5);C.xp+=gano?6:3;note(C.name+' jugó Gol de Michi: '+q.goles[0]+' a '+q.goles[1]);mission('play');save();render()},
+  codigoGol:(g,gd)=>location.origin+location.pathname+'#reto=GOL1.'+b64e(JSON.stringify({v:1,p:G.pid,n:C.name,c:C.coat,w:C.wear,u:C.num,g,gd})),
+  async compartir(t,b){const o=b.textContent;try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({text:'¡Supera mi marca en Gol de Michi!',url:t.value});else{await navigator.clipboard.writeText(t.value);b.textContent='¡Copiado!'}}catch(e){if(e.name!=='AbortError'){t.focus();t.select()}}setTimeout(()=>{b.textContent=o},2200)}
+};
+function openGol(f){
+  const why=canPlay('gol');if(why){msg(why);closeAll();return}
+  endGame(true);endVisit(true);
+  Promise.all([import('./gol.js'),premL]).then(([m])=>m.abrir(API,f)).catch(()=>msg('No se pudo abrir el juego. Revisa tu conexión e inténtalo de nuevo.'));
+}
 /* ================= amigos (códigos para compartir, sin servidor) ================= */
 let visit=null;
 const vis=buildVisitor();
@@ -2143,12 +2207,14 @@ function giftCode(f){return 'REGALO1.'+b64e(JSON.stringify({v:1,p:G.pid,n:C.name
 function shareLink(code){return location.origin+location.pathname+'#amigo='+code}
 function parseCode(raw){
   if(typeof raw!=='string'||raw.length>3000) return null;
-  const m=raw.match(/(GATO1|REGALO1|RETO1)\.([A-Za-z0-9_-]{10,1200})/);if(!m) return null;
+  const m=raw.match(/(GATO1|REGALO1|RETO1|GOL1)\.([A-Za-z0-9_-]{10,1200})/);if(!m) return null;
   let o;try{o=JSON.parse(b64d(m[2]))}catch(e){return null}
   const f=fixFriend(o);if(!f) return null;
   f.rw=0;f.rl=0;f.fs={};
-  if(m[1]==='RETO1'){if(!f.l) return null;return {kind:'reto',f}}
+  if(m[1]==='RETO1'){f.g=0;if(!f.l) return null;return {kind:'reto',f}}
   f.l=0;f.m=[];f.rw=0;f.rl=0;
+  if(m[1]==='GOL1') return f.g?{kind:'gol',f}:null;
+  f.g=0;
   if(m[1]==='REGALO1'){
     if(!o||!isId(o.g)||!isId(o.to)) return null;
     return {kind:'gift',f,g:o.g,to:o.to};
@@ -2176,6 +2242,12 @@ function useCode(raw){
     if(!f){out.textContent='Ya tienes '+MAXFRIENDS+' amigos: quita uno para agregar otro.';return}
     out.textContent=f.n+' está en tu lista. Invítalo a jugar con '+C.name+'.';
     note(f.n+' es amigo de '+C.name);SND.trill();
+  } else if(r.kind==='gol'){
+    const f=upsertFriend(r.f);
+    if(!f){out.textContent='Ya tienes '+MAXFRIENDS+' amigos: quita uno para aceptar desafíos de otro.';return}
+    f.g=r.f.g;f.gd=r.f.gd;
+    out.textContent=f.n+' te desafía en Gol de Michi: '+f.g+' puntos. Toca «Superar marca» en su tarjeta, aquí abajo.';
+    note(f.n+' desafió a '+C.name+' en Gol de Michi');SND.whistle(1);
   } else if(r.kind==='reto'){
     const f=upsertFriend(r.f);
     if(!f){out.textContent='Ya tienes '+MAXFRIENDS+' amigos: quita uno para aceptar retos de otro.';return}
@@ -2206,7 +2278,7 @@ function renderFriends(){
     const li=document.createElement('li'),sw=document.createElement('i'),tx=document.createElement('span'),b=document.createElement('b'),s=document.createElement('small'),bar=document.createElement('span'),fill=document.createElement('i');
     sw.className='sw';sw.style.background=swatch(f.c);tx.className='tx';
     const v=Math.round(friendship(f));
-    b.textContent=f.n;s.textContent=fsLabel(v)+' con '+C.name+' · '+v+'%'+(f.l?' · nivel '+f.l+((f.rw||f.rl)?' · retos: '+f.rw+' ganados, '+f.rl+' perdidos':''):'');
+    b.textContent=f.n;s.textContent=fsLabel(v)+' con '+C.name+' · '+v+'%'+(f.l?' · nivel '+f.l+((f.rw||f.rl)?' · retos: '+f.rw+' ganados, '+f.rl+' perdidos':''):'')+(f.g?' · Gol de Michi: '+f.g+' puntos':'');
     bar.className='fbar';fill.style.width=v+'%';bar.appendChild(fill);
     tx.append(b,s,bar);
     const acts=document.createElement('span');acts.className='fa';
@@ -2222,6 +2294,7 @@ function renderFriends(){
       setTimeout(()=>{lk.textContent='Copiar link'},1800);
     };
     if(f.l){const fi=document.createElement('button');fi.type='button';fi.className='bt';fi.textContent='Pelear';fi.onclick=()=>startReto(f);acts.append(fi)}
+    if(f.g){const go=document.createElement('button');go.type='button';go.className='bt';go.textContent='Superar marca';go.onclick=()=>openGol(f);acts.append(go)}
     acts.append(inv,gift,lk,del);
     li.append(sw,tx,acts);ul.appendChild(li);
   }
@@ -5149,7 +5222,7 @@ function gGot(r){
     gOpen();await gCompare();
   });
 }
-function gOpen(){gSes=true;gSync=false;gLS(G_HINT,'1')}
+function gOpen(){gSes=true;setTimeout(()=>{if(G&&G.pz.p.length&&gSync&&!gPend)pzEnvia()},4000);gSync=false;gLS(G_HINT,'1')}
 // al abrir el juego: ¿hay sesión? Si la hay, trae o compara la partida
 const G_ING={cancelado:'Cancelaste el ingreso con Google. Puedes intentarlo de nuevo cuando quieras.',vencido:'El ingreso tardó demasiado o se abrió en otra ventana. Inténtalo de nuevo.',error:'Google no pudo confirmar tu ingreso. Inténtalo de nuevo en un momento.',config:''};
 async function gBoot(){

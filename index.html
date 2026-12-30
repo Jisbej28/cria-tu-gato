@@ -931,6 +931,33 @@
  </div>
 </div>
 
+<div class="modal" id="mGol" role="dialog" aria-modal="true" aria-labelledby="glH">
+ <div class="sheet">
+  <h2 id="glH">Gol de Michi</h2>
+  <p class="sr" id="glLive" aria-live="polite"></p>
+  <div id="glMenu">
+   <p>60 segundos, tú contra un rival y su arquero.</p>
+   <p class="reto" id="glReto" hidden></p>
+   <div id="glDif" role="group" aria-label="Dificultad"><button type="button" data-d="barrio" data-t="Para empezar"><b>Barrio</b><small></small></button><button type="button" data-d="estadio" data-t="Parejo"><b>Estadio</b><small></small></button><button type="button" data-d="clasico" data-t="Difícil"><b>Clásico</b><small></small></button></div>
+   <ul class="glh"><li><b>Mantén</b> el golpe para cargar y suéltalo cuando llega la pelota.</li><li>Pelota baja: patada. Saltando: cabezazo.</li><li>Saltando y corriendo, a media altura: palomita. Con la pelota detrás: chilena. Valen más.</li><li>Goles seguidos suman combo. El ovillo enreda al rival y el pescado te acelera.</li></ul>
+   <p class="note" id="glR" aria-live="polite"></p>
+   <button class="primary" id="glGo" type="button">Jugar</button>
+   <button class="ghost plain" data-close type="button">Cerrar</button>
+  </div>
+  <div id="glJuego" hidden>
+   <div class="glb"><b id="glS">0 – 0</b><span id="glPt">0 pts</span><b id="glT">60 s</b></div>
+   <canvas id="glCv" role="img" aria-label="Cancha de fútbol"></canvas>
+   <div id="glCtl"><button type="button" id="glL" aria-label="Izquierda">◀</button><button type="button" id="glD" aria-label="Derecha">▶</button><button type="button" id="glJ">Saltar</button><button type="button" id="glHit">Golpe</button></div>
+   <button class="ghost plain" data-close type="button">Salir del partido</button>
+  </div>
+  <div id="glFin" hidden>
+   <h3 id="glFh" tabindex="-1"></h3><p id="glFs"></p><p id="glFm" class="glm" aria-live="polite"></p><p id="glFr"></p><p class="note" id="glFd"></p>
+   <button class="primary" id="glOtra" type="button">Jugar de nuevo</button>
+   <button class="bt" id="glCodB" type="button">Desafiar a un amigo</button><textarea id="glCod" rows="3" readonly hidden aria-label="Enlace del desafío"></textarea>
+   <button class="ghost plain" id="glVol" type="button">Cambiar dificultad</button>
+  </div>
+ </div>
+</div>
 <div class="modal" id="mTry" role="dialog" aria-modal="true" aria-labelledby="tyH">
  <div class="sheet">
   <h2 id="tyH">Probador</h2>
