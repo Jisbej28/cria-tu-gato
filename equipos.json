@@ -1,0 +1,39 @@
+{
+ "nota":"Fuerzas de 60 a 99. ficticio: nombre que se usa con el interruptor de nombres de fantasía. Sin escudos, marcas ni futbolistas reales.",
+ "temporada":2027,
+ "liga":[
+  {"id": "audax", "nombre": "Audax Italiano", "ciudad": "La Florida", "colores": ["#0b7a3b", "#ffffff"], "ataque": 70, "medio": 71, "defensa": 69, "arquero": 70, "ficticio": "Itálicos de La Florida"},
+  {"id": "cobreloa", "nombre": "Cobreloa", "ciudad": "Calama", "colores": ["#f47b20", "#ffffff"], "ataque": 69, "medio": 68, "defensa": 67, "arquero": 68, "ficticio": "Zorros de Calama"},
+  {"id": "cobresal", "nombre": "Cobresal", "ciudad": "El Salvador", "colores": ["#f28c1b", "#1e7a3c"], "ataque": 70, "medio": 69, "defensa": 71, "arquero": 70, "ficticio": "Mineros de El Salvador"},
+  {"id": "colocolo", "nombre": "Colo Colo", "ciudad": "Santiago", "colores": ["#ffffff", "#111111"], "ataque": 79, "medio": 78, "defensa": 76, "arquero": 77, "ficticio": "Blancos de Macul"},
+  {"id": "coquimbo", "nombre": "Coquimbo Unido", "ciudad": "Coquimbo", "colores": ["#ffd400", "#111111"], "ataque": 75, "medio": 75, "defensa": 77, "arquero": 76, "ficticio": "Piratas de Coquimbo"},
+  {"id": "concepcion", "nombre": "Deportes Concepción", "ciudad": "Concepción", "colores": ["#6a2c91", "#ffffff"], "ataque": 68, "medio": 69, "defensa": 68, "arquero": 69, "ficticio": "Lilas de Concepción"},
+  {"id": "laserena", "nombre": "Deportes La Serena", "ciudad": "La Serena", "colores": ["#8c1d40", "#ffffff"], "ataque": 69, "medio": 69, "defensa": 68, "arquero": 68, "ficticio": "Papayeros de La Serena"},
+  {"id": "limache", "nombre": "Deportes Limache", "ciudad": "Limache", "colores": ["#c8102e", "#1f4fa3"], "ataque": 69, "medio": 67, "defensa": 68, "arquero": 69, "ficticio": "Tomateros de Limache"},
+  {"id": "everton", "nombre": "Everton", "ciudad": "Viña del Mar", "colores": ["#12479e", "#ffc72c"], "ataque": 71, "medio": 71, "defensa": 70, "arquero": 71, "ficticio": "Ruleteros de Viña"},
+  {"id": "huachipato", "nombre": "Huachipato", "ciudad": "Talcahuano", "colores": ["#1356a8", "#111111"], "ataque": 73, "medio": 72, "defensa": 71, "arquero": 71, "ficticio": "Acereros de Talcahuano"},
+  {"id": "nublense", "nombre": "Ñublense", "ciudad": "Chillán", "colores": ["#d3122a", "#ffffff"], "ataque": 70, "medio": 71, "defensa": 72, "arquero": 71, "ficticio": "Rojos de Chillán"},
+  {"id": "ohiggins", "nombre": "O'Higgins", "ciudad": "Rancagua", "colores": ["#5bb5e8", "#ffffff"], "ataque": 74, "medio": 74, "defensa": 73, "arquero": 72, "ficticio": "Celestes de Rancagua"},
+  {"id": "palestino", "nombre": "Palestino", "ciudad": "Santiago", "colores": ["#ffffff", "#0a7d3e"], "ataque": 74, "medio": 75, "defensa": 72, "arquero": 73, "ficticio": "Árabes de La Cisterna"},
+  {"id": "sanluis", "nombre": "San Luis", "ciudad": "Quillota", "colores": ["#ffd100", "#111111"], "ataque": 67, "medio": 68, "defensa": 68, "arquero": 68, "ficticio": "Canarios de Quillota"},
+  {"id": "catolica", "nombre": "Universidad Católica", "ciudad": "Santiago", "colores": ["#ffffff", "#1b4fa0"], "ataque": 78, "medio": 77, "defensa": 75, "arquero": 75, "ficticio": "Cruzados de la Precordillera"},
+  {"id": "uchile", "nombre": "Universidad de Chile", "ciudad": "Santiago", "colores": ["#10329b", "#d01f2e"], "ataque": 78, "medio": 78, "defensa": 77, "arquero": 76, "ficticio": "Azules del Sur"}
+ ],
+ "copa":[
+  {"id": "aurora", "nombre": "Atlético Aurora", "ciudad": "Buenos Aires", "colores": ["#1f7a8c", "#ffffff"], "ataque": 84, "medio": 82, "defensa": 81, "arquero": 82, "estilo": "presion"},
+  {"id": "guarani", "nombre": "Río Bravo Guaraní", "ciudad": "Asunción", "colores": ["#b3202a", "#ffffff"], "ataque": 80, "medio": 81, "defensa": 84, "arquero": 83, "estilo": "cerrojo"},
+  {"id": "samba", "nombre": "Esporte Palmar", "ciudad": "São Paulo", "colores": ["#2f8f3a", "#f3f0df"], "ataque": 88, "medio": 85, "defensa": 81, "arquero": 84, "estilo": "toque"},
+  {"id": "carioca", "nombre": "Onda Carioca", "ciudad": "Río de Janeiro", "colores": ["#c1121f", "#111111"], "ataque": 89, "medio": 84, "defensa": 80, "arquero": 82, "estilo": "toque"},
+  {"id": "altiplano", "nombre": "Cóndores del Altiplano", "ciudad": "La Paz", "colores": ["#ffffff", "#2f2f2f"], "ataque": 80, "medio": 79, "defensa": 77, "arquero": 79, "estilo": "contra"},
+  {"id": "cafetal", "nombre": "Deportivo Cafetal", "ciudad": "Medellín", "colores": ["#2a9d5b", "#ffffff"], "ataque": 83, "medio": 84, "defensa": 80, "arquero": 81, "estilo": "toque"},
+  {"id": "quito", "nombre": "Mitad del Mundo FC", "ciudad": "Quito", "colores": ["#ffd000", "#163c8c"], "ataque": 83, "medio": 82, "defensa": 80, "arquero": 80, "estilo": "presion"},
+  {"id": "limena", "nombre": "Unión Limeña", "ciudad": "Lima", "colores": ["#f5efe0", "#8d1b2d"], "ataque": 79, "medio": 81, "defensa": 80, "arquero": 81, "estilo": "contra"},
+  {"id": "montevideo", "nombre": "Rambla Montevideo", "ciudad": "Montevideo", "colores": ["#f2c230", "#111111"], "ataque": 82, "medio": 83, "defensa": 85, "arquero": 83, "estilo": "cerrojo"},
+  {"id": "cordoba", "nombre": "Serranos de Córdoba", "ciudad": "Córdoba", "colores": ["#5aa9e6", "#0c2340"], "ataque": 81, "medio": 83, "defensa": 82, "arquero": 81, "estilo": "presion"},
+  {"id": "llanos", "nombre": "Llaneros Unidos", "ciudad": "Caracas", "colores": ["#8c1c3a", "#f2c230"], "ataque": 78, "medio": 78, "defensa": 79, "arquero": 80, "estilo": "cerrojo"},
+  {"id": "bahia", "nombre": "Bahía Dourada", "ciudad": "Salvador", "colores": ["#f4a300", "#1a5fb4"], "ataque": 85, "medio": 82, "defensa": 79, "arquero": 80, "estilo": "contra"},
+  {"id": "rosario", "nombre": "Ferroviarios de Rosario", "ciudad": "Rosario", "colores": ["#2b2d7c", "#ffd23f"], "ataque": 82, "medio": 80, "defensa": 81, "arquero": 80, "estilo": "contra"},
+  {"id": "pampa", "nombre": "Gauchos del Sur", "ciudad": "Porto Alegre", "colores": ["#1c1c3c", "#e63946"], "ataque": 84, "medio": 84, "defensa": 82, "arquero": 83, "estilo": "presion"},
+  {"id": "caribe", "nombre": "Caribe Estrella", "ciudad": "Barranquilla", "colores": ["#e4002b", "#ffffff"], "ataque": 82, "medio": 81, "defensa": 79, "arquero": 79, "estilo": "toque"}
+ ]
+}

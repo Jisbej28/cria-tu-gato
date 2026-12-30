@@ -91,6 +91,7 @@ const ILL={
 };
 /* Versiones publicadas (cada una es un release en GitHub). La primera es la más nueva. */
 const RELEASES=[
+ {v:'18.0',d:'2026-12-30',t:'La Liga y las copas',n:['La Liga 2027: crea a tu futbolista, elige entre dos clubes y juega 15 fechas, hasta 5 por día. Decides formación, estilo y qué hacer cuando te llega la pelota.','Seis formaciones con ventajas entre sí y una pizarra donde arrastras a tus jugadores.','Si terminas entre los ocho primeros juegas la Copa Continental o la Copa del Sur, 12 horas después. La cuenta regresiva se ve en tu living.','Si sales campeón, la copa queda en tu living: tócala y tu mascota reacciona. Todas se guardan en la vitrina.','Puedes cerrar el juego a mitad de un partido y seguirlo después.']},
  {v:'17.0',d:'2026-12-30',t:'Gol de Michi, vista previa y mejor ingreso',n:['Juego nuevo: Gol de Michi. 60 segundos de fútbol contra un rival y su arquero, con cabezazos, palomitas, chilenas y desafíos a tus amigos.','Nuevo botón «Continuar con Google»: se ve siempre, también en el celular y con bloqueadores.','Tu sesión dura 30 días, ya no 1 hora.','Si abres el juego dentro de Instagram, Facebook o TikTok, te avisa cómo abrirlo en tu navegador.','El juego abre sin conexión y avisa cuando hay una versión nueva.','Al adoptar ves a tu mascota completa: sentada, caminando o durmiendo, de día o de noche. Cada pelaje muestra su cara.','En la tienda puedes probar la ropa y los disfraces antes de comprar.']},
  {v:'16.0',d:'2026-12-22',t:'Modo aventura: El Sol de Lana',n:['100 niveles de pelea en 10 mundos, con una historia: Grisón, el Emperador Gris, deshizo el Sol de Lana y el mundo pierde el color. Tu mascota tiene que recuperar sus diez hilos.','Cada 10 niveles hay un jefe final con su propio dibujo y un ataque especial que avisa un turno antes.','Cada hilo que recuperas te hace más fuerte en la aventura. Gana hasta 3 estrellas por nivel y repítelos cuando quieras.','Si pierdes en la aventura, tu mascota no queda herida.']},
  {v:'15.1',d:'2026-12-22',t:'Entrar con Google, más fácil',n:['Al abrir el juego aparece un menú para iniciar sesión con Google. También puedes jugar sin cuenta.','Si aún no has entrado, un aviso en la pantalla principal te lleva directo al botón de Google. Puedes ocultarlo.','Si el botón de Google no carga, el juego te avisa y te deja reintentar.']},
@@ -402,7 +403,7 @@ function fixHouse(h,id){
 }
 function newGame(){
   return {v:2,pid:newId(),coins:DAILY,lastDaily:'',own:{},snacks:0,cookies:0,frames:[],portraits:[],friends:[],redeemed:[],
-    cats:[],active:0,nextId:1,sleepFrom:22,sleepTo:7,sound:true,speed:1,offset:0,bDay:'',bWins:0,dex:{},fDay:'',fWins:0,fBest:0,gBest:0,hDay:'',hWins:0,mis:null,cc:[],photos:[],trips:null,souv:[],eggs:[],spin:null,mg:null,pkg:null,seedAt:0,aves:[],golB:0,huerto:hNew(),adv:'',gol:{b:0,w:{barrio:0,estadio:0,clasico:0}},pz:{d:'',c:{},k:[],p:[]},rDay:'',rWins:0,nDay:'',nSeen:'',relSeen:APP_VERSION,log:[],saved:Date.now()};
+    cats:[],active:0,nextId:1,sleepFrom:22,sleepTo:7,sound:true,speed:1,offset:0,bDay:'',bWins:0,dex:{},fDay:'',fWins:0,fBest:0,gBest:0,hDay:'',hWins:0,mis:null,cc:[],photos:[],trips:null,souv:[],eggs:[],spin:null,mg:null,pkg:null,seedAt:0,aves:[],golB:0,huerto:hNew(),adv:'',gol:{b:0,w:{barrio:0,estadio:0,clasico:0}},pz:{d:'',c:{},k:[],p:[]},liga:null,rDay:'',rWins:0,nDay:'',nSeen:'',relSeen:APP_VERSION,log:[],saved:Date.now()};
 }
 function fixCat(c,id){
   if(!c||typeof c!=='object'||Array.isArray(c)) return null;
@@ -482,7 +483,7 @@ function fixGame(g){
   n.huerto=fixHuerto(g.huerto,t);
   n.adv=typeof g.adv==='string'&&/^[1-3]{0,100}$/.test(g.adv)?g.adv:''; // una estrella (1 a 3) por nivel superado
   if(g.gol&&typeof g.gol==='object'){n.gol.b=Math.floor(num(g.gol.b,0,0,99999));const w=g.gol.w&&typeof g.gol.w==='object'?g.gol.w:{};for(const k in n.gol.w)n.gol.w[k]=Math.floor(num(w[k],0,0,9999))}
-  n.pz=fixPz(g.pz);
+  n.pz=fixPz(g.pz);n.liga=fixLiga(g.liga);
   n.rDay=okD(g.rDay)?g.rDay:'';n.rWins=Math.floor(num(g.rWins,0,0,MAXRETO));
   if(g.mg&&okD(g.mg.d)) n.mg={d:g.mg.d,n:Math.floor(num(g.mg.n,0,0,99))};
   if(g.pkg&&okD(g.pkg.d)) n.pkg={d:g.pkg.d,at:num(g.pkg.at,0,0,t+864e8),o:g.pkg.o===true};
@@ -514,6 +515,37 @@ function fixPz(z){
   n.p=(Array.isArray(z.p)?z.p:[]).filter(x=>x&&['gol','liga','titulo'].includes(x.t)&&typeof x.k==='string'&&PZK.test(x.k)&&Number.isInteger(x.m)&&x.m>0&&x.m<=400).slice(-20).map(x=>({t:x.t,k:x.k,m:x.m}));
   return n;
 }
+// La Liga: valida la forma de lo guardado; los equipos se revisan contra equipos.json al abrir el juego
+function fixLiga(l){
+  const ob=x=>!!x&&typeof x==='object'&&!Array.isArray(x),FO=['4-4-2','4-3-3','4-2-3-1','3-5-2','5-3-2','3-4-3'],PL=['defensivo','equilibrado','ofensivo'],JU=['tiro','pase','regate'],
+    eq=x=>typeof x==='string'&&/^[a-z]{2,16}$/.test(x),de=(x,a,d)=>a.includes(x)?x:d,ar=(x,n)=>(Array.isArray(x)?x:[]).slice(0,n),it=(x,d,a,b)=>Math.round(num(x,d,a,b)),TF=Date.now()+864e6;
+  if(!ob(l)||l.v!==1||!isId(l.s)||!ob(l.j)||!ob(l.j.hab)) return null;
+  const nm=cleanName(l.j.n),op=ar(l.op,2).filter(eq);if(!nm||op.length!==2) return null;
+  const n={v:1,s:l.s,n:it(l.n,1,1,9999),fic:l.fic===true,op,eq:op.includes(l.eq)?l.eq:'',j:{n:nm,num:it(l.j.num,10,1,99),pos:de(l.j.pos,['arq','def','vol','del'],'del'),pie:de(l.j.pie,['derecho','zurdo'],'derecho'),hab:{}},
+    f:de(l.f,FO,'4-4-2'),p:de(l.p,PL,'equilibrado'),x:{},cans:num(l.cans,0,0,1),res:[],dia:typeof l.dia==='string'&&/^\d{4}-\d\d-\d\d$/.test(l.dia)?l.dia:'',hoy:it(l.hoy,0,0,5),pick:it(l.pick,0,0,1),pm:null,fin:it(l.fin,0,0,16),copa:null,tro:[],deb:[]};
+  for(const k of['tiro','pase','velocidad','defensa','resistencia']) n.j.hab[k]=it(l.j.hab[k],50,1,90);
+  if(ob(l.x)) for(const f of FO) if(Array.isArray(l.x[f])&&l.x[f].length===11&&l.x[f].every(p=>Array.isArray(p)&&p.length===2)) n.x[f]=l.x[f].map(p=>[it(p[0],50,6,94),it(p[1],50,8,92)]);
+  for(const r of ar(l.res,15)){if(typeof r!=='string'||!/^[0-9a-f]{16}$/.test(r)) break;n.res.push(r)}
+  if(n.res.length<15) n.fin=0;
+  n.deb=ar(l.deb,20).filter(x=>ob(x)&&['liga','titulo'].includes(x.t)&&typeof x.k==='string'&&PZK.test(x.k)&&Number.isInteger(x.m)&&x.m>0&&x.m<=400).map(x=>({t:x.t,k:x.k,m:x.m}));
+  n.tro=ar(l.tro,200).filter(x=>ob(x)&&has(TROF,x.t)&&eq(x.e)&&typeof x.c==='string').map(x=>({t:x.t,n:it(x.n,1,1,9999),e:x.e,c:x.c.slice(0,90),f:num(x.f,0,0,TF)}));
+  const c=l.copa,eq2=x=>eq(x);
+  if(n.fin&&ob(c)&&['continental','sur'].includes(c.t)&&isId(c.s)&&ar(c.o,17).filter(eq2).length===16&&c.o.includes('yo')){
+    const w=ar(c.w,4),r=it(c.r,0,0,3);
+    if(w.every((v,i)=>Array.isArray(v)&&v.length===8>>i&&v.every(eq2))&&w.length>=r) n.copa={t:c.t,s:c.s,at:num(c.at,0,0,TF),o:c.o.slice(0,16),w:w.map(v=>v.slice()),r,fin:de(c.fin,['campeon','eliminado'],''),av:c.av===1?1:0};
+  }
+  const q=l.pm,v4=x=>Array.isArray(x)&&x.length===4&&x.every(y=>typeof y==='number'&&y>=0&&y<=130);
+  if(n.eq&&ob(q)&&typeof q.k==='string'&&/^[a-z0-9]{8}[fr]\d{1,2}$/.test(q.k)&&eq(q.ri)&&v4(q.yo)&&v4(q.r)&&Array.isArray(q.h)&&q.h.length>=1&&q.h.length<=2&&q.h.every(x=>Array.isArray(x)&&FO.includes(x[0])&&PL.includes(x[1]))&&(q.c===1?!!n.copa&&!n.copa.fin:n.res.length<15))
+    n.pm={k:q.k,c:q.c===1?1:0,ri:q.ri,loc:q.loc===true,yo:q.yo.slice(),r:q.r.slice(),ca:num(q.ca,0,0,1),fo:num(q.fo,0,-1,1),fr:num(q.fr,0,-1,1),rf:de(q.rf,FO,'4-4-2'),rp:de(q.rp,PL,'equilibrado'),h:q.h.map(x=>[x[0],x[1],num(x[2],0,-1,1)]),g:ar(q.g,3).filter(x=>JU.includes(x)),min:it(q.min,0,0,120),pen:ar(q.pen,40).filter(x=>x===0||x===1||x===2),...(q.pro===1?{pro:1}:{}),...(q.pt===1?{pt:1}:{})};
+  return n;
+}
+// copas propias, dibujo original: liga (dorada), continental (azul y plata) y del sur (cobre)
+const TROF={liga:['#f2c230','#c98f14','M-9 -30 H9 L7 -16 Q0 -8 -7 -16Z'],continental:['#cfdbe6','#3a6fb0','M-8 -34 Q0 -39 8 -34 Q11 -20 0 -12 Q-11 -20 -8 -34Z'],sur:['#e09a5f','#9a5426','M-10 -28 L0 -36 L10 -28 L5 -12 H-5Z']};
+function trofeoG(t,p){const[a,b,d]=TROF[t],g=svgEl('g',{},p);
+  svgEl('path',{d:'M-8 0 H8 V-5 H-8Z',fill:'#4a352a'},g);svgEl('path',{d:'M-2.5 -5 H2.5 L1.5 -14 H-1.5Z',fill:b},g);
+  if(t==='liga') svgEl('path',{d:'M-8 -28 C-16 -28 -15 -17 -6 -17 M8 -28 C16 -28 15 -17 6 -17',fill:'none',stroke:b,'stroke-width':2.2},g);
+  svgEl('path',{d,fill:a,stroke:b,'stroke-width':1.2,'stroke-linejoin':'round'},g);
+  svgEl('path',{d:t==='continental'?'M-9 -25 Q0 -20 9 -25 M0 -36 V-13':t==='sur'?'M0 -33 l1.8 4 4.2 .4 -3.2 2.8 1 4.2 -3.8 -2.3 -3.8 2.3 1 -4.2 -3.2 -2.8 4.2 -.4Z':'M-4 -27 V-19',fill:t==='sur'?b:'none',stroke:t==='liga'?'#fff':b,'stroke-width':t==='sur'?0:1.6,'stroke-linecap':'round',opacity:t==='liga'?.7:1},g);return g}
 function fixMis(m){
   if(!m||typeof m!=='object'||Array.isArray(m)||typeof m.d!=='string'||!/^\d{4}-\d\d-\d\d$/.test(m.d)||!Array.isArray(m.l)) return null;
   const l=m.l.slice(0,3).filter((x,i,a)=>x&&has(MIS,x.k)&&a.findIndex(y=>y&&y.k===x.k)===i).map(x=>({k:x.k,n:Math.floor(num(x.n,0,0,MIS[x.k].n))}));
@@ -1312,6 +1344,8 @@ function doInter(k,tapped){
 function tapInter(el){
   const k=el.getAttribute('data-int');
   wob(el);
+  if(k==='trofeo'){tapTrofeo();return}
+  if(k==='marcador'){openLiga();return}
   if(k==='lampara'&&G&&C&&!C.gone&&roomOf(C)==='living'&&phase(now())==='night'){lampOff=!lampOff;SND.click();renderClock();msg(lampOff?'Apagaste la lámpara. Buenas noches…':'Prendiste la lámpara.',2500);return}
   if(!C||C.gone||!has(INTER,k)||INTER[k].rm!==roomOf(C)) return;
   if(k==='huerto'){openHuerto();return}
@@ -2183,12 +2217,55 @@ const API={
   traje(c){const K=COATS[c.coat],it=ITEM[c.wear.body],T=it&&TEAM[it.team];return {fur:K.fur,pt:K.pt,bel:K.muz,dog:!!K.dog,ear:K.ear,a:T?T.a:'#e8692b',b:T?T.b:'#fff',s:T?T.s:'solid'}},
   jugado(q,gano){C.energy=clamp(C.energy-12);C.mood=clamp(C.mood+(gano?18:10));C.food=clamp(C.food-4);C.water=clamp(C.water-5);C.xp+=gano?6:3;note(C.name+' jugó Gol de Michi: '+q.goles[0]+' a '+q.goles[1]);mission('play');save();render()},
   codigoGol:(g,gd)=>location.origin+location.pathname+'#reto=GOL1.'+b64e(JSON.stringify({v:1,p:G.pid,n:C.name,c:C.coat,w:C.wear,u:C.num,g,gd})),
+  nombre:cleanName,ahora:()=>ahoraS(),copas:()=>copasUI(true),
+  trofeo(t){const s=svgEl('svg',{viewBox:'-18 -42 36 44',class:'trf','aria-hidden':'true'});trofeoG(t,s);return s},
+  animo(g,t){if(C){C.mood=clamp(C.mood+(g?6:2));C.xp+=g?3:1}note(t);mission('play')},
   async compartir(t,b){const o=b.textContent;try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({text:'¡Supera mi marca en Gol de Michi!',url:t.value});else{await navigator.clipboard.writeText(t.value);b.textContent='¡Copiado!'}}catch(e){if(e.name!=='AbortError'){t.focus();t.select()}}setTimeout(()=>{b.textContent=o},2200)}
 };
 function openGol(f){
   const why=canPlay('gol');if(why){msg(why);closeAll();return}
   endGame(true);endVisit(true);
   Promise.all([import('./gol.js'),premL]).then(([m])=>m.abrir(API,f)).catch(()=>msg('No se pudo abrir el juego. Revisa tu conexión e inténtalo de nuevo.'));
+}
+/* --- La Liga: puerta de entrada, copas en el living y cuenta regresiva --- */
+function openLiga(v){
+  if(!G||!C){openAdopt();return}
+  if(battle||fut||hueso||game||tricks||visit){msg('Termina primero lo que estás haciendo.');return}
+  Promise.all([import('./liga.js'),premL]).then(([m])=>m.abrir(API,v)).catch(()=>msg('No se pudo abrir La Liga. Revisa tu conexión e inténtalo de nuevo.'));
+}
+$('aLiga').onclick=()=>openLiga();
+// hora real: con cuenta manda el reloj del servidor; sin cuenta, el del dispositivo. No le afecta la velocidad x10 o x60
+let srvOff=null;const ahoraS=()=>Date.now()+(gSes&&srvOff!==null?srvOff:0);
+const copaFalta=()=>{const c=G&&G.liga&&G.liga.copa;return c&&!c.fin?c.at-ahoraS():null};
+let copSig='',copAv=0;
+function copasUI(f){
+  if(!G) return;
+  const l=G.liga,q=copaFalta(),mm=q===null?-1:Math.max(0,Math.ceil(q/6e4)),hm=mm>0?String(Math.floor(mm/60)).padStart(2,'0')+':'+String(mm%60).padStart(2,'0'):'';
+  $('ligL').textContent=!l?'Crea a tu futbolista':l.pm?'Partido en curso':!l.eq?'Elige tu equipo':q!==null?(mm>0?'Tu copa empieza en '+hm:'¡Tu copa ya empezó!'):l.res.length>=15?'Temporada '+l.n+' terminada':'Fecha '+(l.res.length+1)+' de 15';
+  const k=(l?l.tro.length+l.tro.slice(-3).map(x=>x.t).join():'')+'|'+mm;
+  if(k!==copSig||f){copSig=k;
+    const b=$('copasG');b.textContent='';
+    if(l&&l.tro.length){
+      const ts=l.tro.slice(-3),w=ts.length*19+6,g=svgEl('g',{'data-int':'trofeo',transform:'translate(4,298) scale(.78)',role:'button',tabindex:0,'aria-label':'Tus copas de fútbol'},b);
+      svgEl('rect',{x:0,y:-8,width:w,height:9,rx:1.5,fill:'#6d4a35'},g);svgEl('rect',{x:0,y:-8,width:w,height:2.5,rx:1,fill:'#8a6146'},g);
+      ts.forEach((x,i)=>trofeoG(x.t,svgEl('g',{transform:'translate('+(12.5+i*19)+',-8)'},g)));
+    }
+    if(mm>=0){const g=svgEl('g',{'data-int':'marcador',transform:'translate(145,112)',role:'button',tabindex:0,'aria-label':mm>0?'Tu copa empieza en '+hm:'Tu copa ya empezó'},b);
+      svgEl('rect',{x:0,y:0,width:38,height:25,rx:3,fill:'#1d2433',stroke:'#6d4a35','stroke-width':2},g);
+      for(const[t,y,s,c] of[['COPA',9,6.5,'#9fb4d8'],[mm>0?hm:'¡YA!',20,10,'#ffd76a']]) svgEl('text',{x:19,y,'text-anchor':'middle','font-size':s,'font-weight':800,'font-family':'system-ui,sans-serif',fill:c},g).textContent=t}
+  }
+  // aviso opcional, solo si la persona tocó «Avísame»
+  clearTimeout(copAv);
+  if(l&&l.copa&&l.copa.av===1&&q>0&&q<864e5) copAv=setTimeout(()=>{if(copaFalta()>1500){copasUI(true);return}const t={body:'Entra cuando quieras: te está esperando.',icon:'icon-192.png',tag:'copa'};copasUI(true);if(G.liga.copa)G.liga.copa.av=0;save();try{if(Notification.permission==='granted')navigator.serviceWorker.ready.then(r=>r.showNotification('¡Tu copa ya empezó!',t)).catch(()=>{})}catch(e){}},q+500);
+}
+function tapTrofeo(){
+  const l=G&&G.liga;if(!l||!l.tro.length) return;
+  const x=l.tro[l.tro.length-1],N={liga:'Campeonato de Liga',continental:'Copa Continental',sur:'Copa del Sur'}[x.t];
+  const m=e=>msg(N+', temporada '+x.n+(e?', con '+e:'')+': '+x.c+'.'+(l.tro.length>1?' Mira tus '+l.tro.length+' copas en la vitrina de La Liga.':''),9000);
+  fetch('equipos.json').then(r=>r.json()).then(E=>{const t=E.liga.find(t=>t.id===x.e);m(t?(l.fic?t.ficticio:t.nombre):'')}).catch(()=>m(''));
+  if(!C||C.gone||asleepNow()||B!=='idle'||roomOf(C)!=='living') return;
+  const d=isDog(C),r=Math.floor(Math.random()*3);
+  moveTo(96,()=>r===0?act('tilt',2400,()=>say('Snif, snif…',1500)):r===1?act('bat',1200,()=>{hearts(2);say(d?'¡Es mía!':'Prrr… huele a victoria',1600);d?SND.bark('corto'):SND.purr(2)}):act('sleep',5200,()=>{say('Zzz… guardando la copa',2200)}));
 }
 /* ================= amigos (códigos para compartir, sin servidor) ================= */
 let visit=null;
@@ -3249,7 +3326,7 @@ function buildStats(){
   for(const[k,l] of STATS){const b=$('s_'+k);b.title=l+': '+STAT_TIPS[k].up.replace(/\{caja\}/g,'el arenero').replace(/\{Caja\}/g,'Arenero');b.onclick=()=>toggleTip(k)}
 }
 function renderClock(){
-  const t=now();$('clk').textContent=fmt(t);
+  const t=now();$('clk').textContent=fmt(t);copasUI();
   const ph=G?phase(t):(hourOf(t)>=22||hourOf(t)<7?'night':'day');
   const w=wxAt(t),sn=seasonOf(t),fe=festOf(t),sc=$('scene');sc.setAttribute('data-wx',w);
   sc.classList.toggle('seeds',seedsOn());
@@ -5207,9 +5284,9 @@ function gLoad(){
   s.onerror=()=>{gLoading=false;s.remove();gFailBtn()};
   document.head.appendChild(s);
 }
-async function gFetch(u,o,ms){
+async function gFetch(u,o,ms){ // la cabecera Date trae la hora del servidor
   const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||20000);
-  try{return await fetch(u,{credentials:'same-origin',cache:'no-store',signal:c.signal,...o})}finally{clearTimeout(t)}
+  try{const r=await fetch(u,{credentials:'same-origin',cache:'no-store',signal:c.signal,...o}),h=Date.parse(r.headers.get('date'));if(h>0)srvOff=h-Date.now();return r}finally{clearTimeout(t)}
 }
 // el comprobante del botón oficial se canjea enseguida por la sesión propia; no se guarda en ninguna parte
 function gGot(r){

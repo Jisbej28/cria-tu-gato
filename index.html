@@ -210,6 +210,7 @@
   <g data-int="cuadro"><rect x="186" y="58" width="66" height="50" rx="2" fill="#6d4a35"/><rect x="191" y="63" width="56" height="40" fill="#f4e6c8"/>
   <path d="M191 103 L208 80 L220 92 L230 78 L247 103Z" fill="#2f6c80"/><circle cx="236" cy="72" r="5" fill="#e8692b"/><g id="obra"></g></g>
   <g id="frames"></g>
+  <g id="copasG"></g>
   <!-- adornos de la estación (los dibuja app.js) -->
   <g id="ssDeco"></g>
   <!-- repisa con radio -->
@@ -792,6 +793,7 @@
 <div class="stats" id="stats"></div>
 <div class="stip" id="statTip" role="status" aria-live="polite"><button type="button" class="x" id="stipX" aria-label="Cerrar ayuda">×</button><b id="stipT"></b><p id="stipUp"></p><p id="stipDn"></p><p id="stipNow"></p></div>
 <div class="acts">
+  <button id="aLiga" class="wide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8l4 3-1.5 4.5h-5L8 11Z M12 3v5 M16 11l4.6-1.6 M14.5 15.5l2.8 3.8 M9.500 15.500l-2.800 3.800 M8 11L3.400 9.400"/></svg><span>La Liga<small id="ligL"></small></span></button>
   <button id="aAdv" class="wide"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h13l-3 4.5 3 4.5H5"/></svg><span>Modo aventura<small id="advL"></small></span></button>
   <button id="aFood"><svg viewBox="0 0 24 24"><path d="M3 12h18l-2 7H5z"/><circle cx="9" cy="9" r="1.5"/><circle cx="13" cy="8" r="1.5"/><circle cx="16" cy="10" r="1.2"/></svg>Comida</button>
   <button id="aWater"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg>Agua</button>
@@ -931,6 +933,9 @@
  </div>
 </div>
 
+<div class="modal" id="mLiga" role="dialog" aria-modal="true" aria-label="La Liga">
+ <div class="sheet"><div id="lgaBox"></div></div>
+</div>
 <div class="modal" id="mGol" role="dialog" aria-modal="true" aria-labelledby="glH">
  <div class="sheet">
   <h2 id="glH">Gol de Michi</h2>

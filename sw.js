@@ -1,7 +1,7 @@
 // Red primero: con internet siempre se ve la última versión; sin internet, la última que se guardó.
 // Nunca toca /auth/ ni /api/: el ingreso y las partidas van siempre directo al servidor.
-const VER='17.0',V='gatoworld-'+VER;
-self.addEventListener('install',e=>e.waitUntil(self.skipWaiting().then(()=>caches.open(V).then(c=>c.addAll(['./','app.js','styles.css','icon.svg','premios.js','gol.js','gol-motor.js'].map(u=>new Request(u,{cache:'reload'})))))));
+const VER='18.0',V='gatoworld-'+VER;
+self.addEventListener('install',e=>e.waitUntil(self.skipWaiting().then(()=>caches.open(V).then(c=>c.addAll(['./','app.js','styles.css','icon.svg','premios.js','gol.js','gol-motor.js','liga.js','liga-motor.js','equipos.json'].map(u=>new Request(u,{cache:'reload'})))))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('gatoworld-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()).then(()=>self.clients.matchAll()).then(l=>l.forEach(c=>c.postMessage({v:VER})))));
 self.addEventListener('fetch',e=>{
   const r=e.request,u=new URL(r.url);
