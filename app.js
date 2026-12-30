@@ -91,7 +91,7 @@ const ILL={
 };
 /* Versiones publicadas (cada una es un release en GitHub). La primera es la más nueva. */
 const RELEASES=[
- {v:'17.0',d:'2026-12-30',t:'Entrar desde el celular',n:['Nuevo botón «Continuar con Google»: se ve siempre, también en el celular y con bloqueadores.','Tu sesión dura 30 días, ya no 1 hora.','Si abres el juego dentro de Instagram, Facebook o TikTok, te avisa cómo abrirlo en tu navegador.','El juego abre sin conexión y avisa cuando hay una versión nueva.']},
+ {v:'17.0',d:'2026-12-30',t:'Entrar desde el celular',n:['Nuevo botón «Continuar con Google»: se ve siempre, también en el celular y con bloqueadores.','Tu sesión dura 30 días, ya no 1 hora.','Si abres el juego dentro de Instagram, Facebook o TikTok, te avisa cómo abrirlo en tu navegador.','El juego abre sin conexión y avisa cuando hay una versión nueva.','Al adoptar ves a tu mascota completa: sentada, caminando o durmiendo, de día o de noche. Cada pelaje muestra su cara.','En la tienda puedes probar la ropa y los disfraces antes de comprar.']},
  {v:'16.0',d:'2026-12-22',t:'Modo aventura: El Sol de Lana',n:['100 niveles de pelea en 10 mundos, con una historia: Grisón, el Emperador Gris, deshizo el Sol de Lana y el mundo pierde el color. Tu mascota tiene que recuperar sus diez hilos.','Cada 10 niveles hay un jefe final con su propio dibujo y un ataque especial que avisa un turno antes.','Cada hilo que recuperas te hace más fuerte en la aventura. Gana hasta 3 estrellas por nivel y repítelos cuando quieras.','Si pierdes en la aventura, tu mascota no queda herida.']},
  {v:'15.1',d:'2026-12-22',t:'Entrar con Google, más fácil',n:['Al abrir el juego aparece un menú para iniciar sesión con Google. También puedes jugar sin cuenta.','Si aún no has entrado, un aviso en la pantalla principal te lleva directo al botón de Google. Puedes ocultarlo.','Si el botón de Google no carga, el juego te avisa y te deja reintentar.']},
  {v:'15.0',d:'2026-12-22',t:'Tu partida en tu cuenta',n:['Entra con Google desde Ajustes para guardar tu partida y seguirla en otro teléfono o computador. Es opcional y funciona en gatoworld.netlify.app.','Si tienes dos partidas distintas, el juego te pregunta cuál seguir. Nunca reemplaza una sin avisar.','No guardamos tu correo ni tu nombre, y puedes borrar la partida de tu cuenta cuando quieras.']},
@@ -1023,6 +1023,7 @@ function sparks(x,y,color){
   }
 }
 function drawJersey(g,id,sleep,num){
+  if(!g) return;
   g.textContent='';const T=TEAM[id];if(!T) return;
   if(sleep){
     svgEl('rect',{x:-16,y:-56,width:52,height:60,fill:T.a},g);
@@ -3497,9 +3498,9 @@ function coatPicker(id,cur,onPick){
   const box=$(id);box.textContent='';
   for(const k in COATS){
     if(isDogCoat(k)!==isDogCoat(cur)) continue;
-    const b=document.createElement('button'),i=document.createElement('i');
-    b.type='button';b.setAttribute('aria-pressed',String(k===cur));i.style.background=swatch(k);
-    b.append(i,document.createTextNode(COATS[k].n));
+    const b=document.createElement('button');
+    b.type='button';b.setAttribute('aria-pressed',String(k===cur));b.setAttribute('data-k',k);
+    b.append(face(k),document.createTextNode(COATS[k].n));
     b.onclick=()=>{Array.from(box.children).forEach(c=>c.setAttribute('aria-pressed',String(c===b)));onPick(k)};
     box.appendChild(b);
   }
@@ -3515,13 +3516,69 @@ function closeHi(){
   $('mHi').classList.remove('on');
   if(!G||!G.cats.length) openAdopt();
 }
+/* --- vista previa: el mismo dibujo de la mascota, dentro de su propio espacio (shadow DOM) para no mezclar identificadores ---
+   Interfaz fija para que la etapa 3D pueda reemplazar solo este bloque: ver(pelaje,ropa,número), postura(p), noche(b), parar() */
+const PV={};
+function preview(id){
+  if(PV[id]) return PV[id];
+  const box=$(id),host=box.querySelector('.pvs'),sh=host.attachShadow({mode:'open'}),lk=document.createElement('link');
+  lk.rel='stylesheet';lk.href='styles.css';
+  const sv=svgEl('svg',{viewBox:'-115 -162 230 182',class:'pvsvg','aria-hidden':'true'});
+  svgEl('rect',{x:-600,y:-400,width:1200,height:396,class:'pvwall'},sv);svgEl('rect',{x:-600,y:-10,width:1200,height:300,class:'pvfloor'},sv);
+  svgEl('ellipse',{cx:0,cy:4,rx:92,ry:11,class:'pvrug'},sv);
+  sv.appendChild($('scene').querySelector('defs').cloneNode(true));
+  const c=$('cat').cloneNode(true);c.removeAttribute('style');c.setAttribute('class','');
+  const b=c.querySelector('#bub');if(b)b.remove();
+  const mv=svgEl('g',{class:'pvmove'},sv);mv.appendChild(c);
+  svgEl('rect',{x:-600,y:-400,width:1200,height:900,class:'pvnight'},sv);
+  sv.style.visibility='hidden';lk.onload=lk.onerror=()=>{sv.style.visibility=''};
+  sh.append(lk,sv);
+  let iv=0;
+  const V=PV[id]={
+    ver(coat,wear,num){dressUp(c,coat,wear,'#',num)},
+    postura(p){c.classList.toggle('walk',p==='walk');c.classList.toggle('sleep',p==='sleep');mv.classList.toggle('va',p==='walk');box.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',String(x.getAttribute('data-p')===p)));V.p=p},
+    noche(n){sv.classList.toggle('noche',n);const x=box.querySelector('[data-n]');x.setAttribute('aria-pressed',String(n));V.n=n},
+    abrir(){V.postura('');V.noche(false);clearInterval(iv);iv=setInterval(()=>{if(!host.getClientRects().length){clearInterval(iv);return}if(V.p!=='sleep'){c.classList.add('blink');setTimeout(()=>c.classList.remove('blink'),140)}},3200)}
+  };
+  box.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>V.postura(x.getAttribute('data-p')));
+  box.querySelector('[data-n]').onclick=()=>V.noche(!V.n);
+  return V;
+}
+// cara de la mascota con un pelaje, para elegir sin adivinar por el color
+let faceT=null;
+function face(k){
+  if(!faceT){faceT=vis.cloneNode(true);faceT.removeAttribute('id');faceT.removeAttribute('style');for(const q of['.v-pshadow','.v-tail','.v-dtail','.v-sleep','.v-paper','.v-sit'])faceT.querySelectorAll(q).forEach(e=>{if(!e.querySelector('.v-head'))e.remove()})}
+  const s=svgEl('svg',{viewBox:'-50 -142 100 100','aria-hidden':'true',class:'face'}),g=faceT.cloneNode(true);
+  g.setAttribute('class','visitor on');s.appendChild(g);dressUp(g,k,emptyWear(),'.v-',10);return s;
+}
+const adName=()=>cleanName($('nm').value)||(isDogCoat(pickCoat)?'Toby':'Michi');
+function adPrev(){const V=preview('pvA');V.ver(pickCoat,emptyWear(),10);$('adopt').textContent='Adoptar a '+adName()}
+$('nm').addEventListener('input',()=>{$('adopt').textContent='Adoptar a '+adName()});
+// probador de la tienda: muestra la prenda puesta sin guardar nada
+let tryX=null;
+const canTry=x=>!!C&&!C.gone&&SLOTS.some(([s])=>s===x.k);
+function openTry(x){
+  tryX=x;const V=preview('pvT'),w={...C.wear,[x.k]:x.id};if(x.k!=='cost')w.cost='';
+  V.ver(C.coat,w,C.num);
+  const own=!!G.own[x.id],off=x.k==='cost'&&!seaOn(x.sea,now());
+  $('tyH').textContent=x.t;$('tyP').textContent='Así se ve '+C.name+'. '+(off?'Se vende en '+SEA_N[x.sea]+'.':'Tienes '+G.coins+' monedas.');
+  $('tyBuy').textContent=own?'Ya es tuya':off?'Fuera de temporada':'Comprar por '+x.p+' monedas';$('tyBuy').disabled=own||off||G.coins<x.p;
+  openSheet('mTry');V.abrir();
+}
+$('tyBuy').onclick=()=>{if(tryX){const x=tryX;tryX=null;openSheet('mShop');buy(x)}};
+$('tyBack').onclick=()=>{tryX=null;renderShop();openSheet('mShop')};
+// el teclado del celular tapa la parte de abajo: las ventanas se ajustan a lo que queda visible
+if(window.visualViewport){
+  const f=()=>{const v=window.visualViewport,r=document.documentElement.style;r.setProperty('--vvh',Math.round(v.height)+'px');r.setProperty('--vvb',Math.max(0,Math.round(innerHeight-v.height-v.offsetTop))+'px')};
+  window.visualViewport.addEventListener('resize',f);window.visualViewport.addEventListener('scroll',f);f();
+}
 let lastCoat={gato:'naranja',perro:'golden'};
 function openAdopt(){
   if(G&&G.cats.length>=MAXCATS){msg('Ya tienes '+MAXCATS+' mascotas: es el máximo.');return}
   if(hiPending()){openHi();return}
   $('nm').value='';
   renderAdopt();
-  openSheet('mAdopt');gUI();gLoad();
+  openSheet('mAdopt');preview('pvA').abrir();gUI();gLoad();
 }
 function renderAdopt(){
   const first=!G||!G.cats.length,dog=isDogCoat(pickCoat),sp=dog?'perro':'gato';
@@ -3530,7 +3587,8 @@ function renderAdopt(){
   $('adP').textContent=first?'Ponle nombre y elige su pelaje. Vive con tu hora real: de noche duerme.':'Cada mascota necesita sus propios platos y cariño. Puedes tener hasta '+MAXCATS+', gatos y perros juntos.';
   $('adClose').style.display=first?'none':'';
   $('nm').placeholder=dog?'Toby':'Michi';
-  coatPicker('coats1',pickCoat,k=>{pickCoat=k;lastCoat[speciesOf(k)]=k;if(!C||C.gone)applyCoatPreview(k)});
+  coatPicker('coats1',pickCoat,k=>{pickCoat=k;lastCoat[speciesOf(k)]=k;adPrev();if(!C||C.gone)applyCoatPreview(k)});
+  adPrev();
   if(!C||C.gone)applyCoatPreview(pickCoat);
 }
 function pickSpecies(sp){
@@ -3577,7 +3635,9 @@ function renderShop(){
     if(owned){bt.textContent='Comprado';bt.classList.add('own');bt.disabled=true}
     else if(x.k==='cost'&&!seaOn(x.sea,now())){bt.textContent='Fuera de temporada';bt.disabled=true}
     else{bt.textContent=x.p+' monedas';bt.disabled=G.coins<x.p;bt.onclick=()=>buy(x)}
-    li.append(gl,tx,bt);ul.appendChild(li);
+    if(!owned&&canTry(x)){const pk=document.createElement('span'),t=document.createElement('button');pk.className='pk';t.type='button';t.className='bt alt';t.textContent='Probar';t.setAttribute('aria-label','Probar '+x.t);t.onclick=()=>openTry(x);pk.append(t,bt);li.append(gl,tx,pk)}
+    else li.append(gl,tx,bt);
+    ul.appendChild(li);
   }
 }
 // ataques para enseñar: cada especie tiene los suyos y se compran por mascota
@@ -3860,7 +3920,7 @@ function readBackup(raw){
 
 /* ================= eventos ================= */
 $('adopt').onclick=()=>{
-  const n=cleanName($('nm').value)||(isDogCoat(pickCoat)?'Toby':'Michi');
+  const n=adName();
   if(!G){G=newGame();G.lastDaily=dayKey(now())}
   if(G.cats.length>=MAXCATS) return;
   const c=newCat(n,pickCoat,G.nextId++);

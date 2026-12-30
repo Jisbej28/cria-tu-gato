@@ -873,3 +873,21 @@ header{padding-top:8px;gap:8px;flex-wrap:wrap}h1{font-size:22px}
 #gTry[hidden],#gTry2[hidden],#gTry3[hidden]{display:none}
 #verBar{display:none;align-items:center;gap:10px;margin:0 16px 8px;padding:4px 4px 4px 16px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700}#verBar.on{display:flex}#verBar span{flex:1}
 #verGo{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:#fff;color:#8a3206;font:800 14px system-ui,sans-serif;cursor:pointer}
+/* ---- vista previa de la mascota ---- */
+.pv{position:sticky;top:-22px;z-index:2;margin:8px -4px 12px;background:var(--panel);padding:4px 4px 8px}
+.pvs{height:min(34vh,300px);height:min(calc(var(--vvh,100dvh)*.34),300px);border-radius:18px;overflow:hidden;background:#e9c4ac}
+.pvsvg{width:100%;height:100%;display:block}.pvwall{fill:#efcdb6}.pvfloor{fill:#b57a4e}.pvrug{fill:#3f7f92}
+.pvnight{fill:#0a0f2e;opacity:0;transition:opacity .4s;pointer-events:none}.pvsvg.noche .pvnight{opacity:.5}
+.pvsvg #cat{cursor:default}.pvmove.va{animation:pvva 5s ease-in-out infinite}
+@keyframes pvva{0%,100%{transform:translateX(-34px)}50%{transform:translateX(34px)}}
+.pvb{display:flex;justify-content:space-between;gap:6px;margin-top:8px}.pvb>div{display:flex;gap:6px}
+.pvb button{min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:700 13px system-ui,"Segoe UI",Roboto,sans-serif;cursor:pointer}.pvb button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.adb{position:sticky;bottom:-22px;z-index:2;margin:0 -4px;padding:8px 4px max(10px,env(safe-area-inset-bottom));background:var(--panel)}.adb .primary{margin-top:0}
+.coats .face{width:44px;height:44px;flex:none;border-radius:50%;background:light-dark(#f3dfd0,#4a3a33);pointer-events:none}.coats button{padding:3px 12px 3px 3px}
+#mAdopt,#mTry{padding-bottom:var(--vvb,0px)}#mAdopt .sheet,#mTry .sheet{max-height:min(96dvh,calc(var(--vvh,100dvh) - 6px))}
+.list .pk .bt{white-space:nowrap}
+@media (max-width:359px){.pvb button{padding:0 7px;font-size:12px}}
+@media (max-height:500px){.pvs{height:min(calc(var(--vvh,100dvh)*.4),170px)}.pvb button{min-height:34px}}
+@media (min-width:600px){#mAdopt,#mTry{padding:16px 16px calc(16px + var(--vvb,0px))}}
+@media (prefers-reduced-motion:reduce){.pvmove.va{animation:none}}
+@media (max-width:400px){h1{font-size:25px}header{gap:8px}}
