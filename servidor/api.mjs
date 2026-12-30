@@ -1,10 +1,10 @@
 // Guarda una partida por persona. Google confirma quién es (ver sesion.mjs) y aquí se revisa esa sesión en cada llamada.
 // Solo se guarda el identificador de Google (sub) y la partida: ni correo, ni nombre, ni foto.
 import {crearSesiones} from './sesion.mjs';
+import {crearTabla} from './tabla.mjs';
 import {crearPremios} from './premios.mjs';
 
 export const MAX_BYTES=400000;
-const ORIGENES=['https://gatoworld.netlify.app'];
 const TABLA=`CREATE TABLE IF NOT EXISTS partidas(
   sub text PRIMARY KEY CHECK (length(sub) BETWEEN 1 AND 255),
   datos jsonb NOT NULL,
@@ -20,12 +20,12 @@ async function leer(req,max=MAX_BYTES){
   return Buffer.concat(partes).toString('utf8');
 }
 
-export function crearApi({db,llaves,clientId,secreto='',pedir=fetch}){
-  let tabla=null;
-  const listo=()=>tabla||(tabla=db.query(TABLA).catch(e=>{tabla=null;throw e}));
+export function crearApi({db,llaves,clientId,secreto='',pedir=(...a)=>fetch(...a),sitio='https://gatoworld.netlify.app',hechas=new Set()}){
+  const ORIGENES=[sitio];
+  const listo=crearTabla(db,hechas,'partidas',TABLA);
 
-  const sesiones=crearSesiones({db,llaves,clientId,secreto,pedir});
-  const premios=crearPremios({db});
+  const sesiones=crearSesiones({db,llaves,clientId,secreto,pedir,sitio,hechas});
+  const premios=crearPremios({db,hechas});
   return async function(req){
     const ruta=new URL(req.url).pathname;
     if(ruta.startsWith('/auth/')) return sesiones.auth(req,ruta);

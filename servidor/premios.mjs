@@ -1,14 +1,14 @@
 // Premios en monedas de quien juega con cuenta: el servidor revisa el valor, el tope del día y que cada uno se cobre una sola vez.
 import {PREMIOS} from '../premios.js';
+import {crearTabla} from './tabla.mjs';
 
 const TABLA=`CREATE TABLE IF NOT EXISTS premios(
   sub text NOT NULL CHECK (length(sub) BETWEEN 1 AND 255),
   clave text NOT NULL CHECK (length(clave) BETWEEN 1 AND 60),
   tipo text NOT NULL, monedas integer NOT NULL, dia date NOT NULL DEFAULT CURRENT_DATE,
   PRIMARY KEY(sub,clave))`;
-export function crearPremios({db}){
-  let tabla=null;
-  const listo=()=>tabla||(tabla=db.query(TABLA).catch(e=>{tabla=null;throw e}));
+export function crearPremios({db,hechas}){
+  const listo=crearTabla(db,hechas,'premios',TABLA);
   return {
     // devuelve las monedas otorgadas; 0 si ya se cobró o si se llegó al tope de hoy
     async cobrar(sub,c){

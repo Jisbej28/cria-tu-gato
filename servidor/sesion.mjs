@@ -2,9 +2,8 @@
 // De Google se pide solo "openid": llega el identificador (sub) y nada más. En la base va el hash de la sesión, nunca la sesión.
 import {createHash,randomBytes,timingSafeEqual} from 'node:crypto';
 import {jwtVerify} from 'jose';
+import {crearTabla} from './tabla.mjs';
 
-export const SITIO='https://gatoworld.netlify.app';
-export const VUELTA=SITIO+'/auth/google/callback';
 const S='__Host-gw_s',O='__Host-gw_o',DIAS=30,SEG=DIAS*86400;
 const EMISORES=['https://accounts.google.com','accounts.google.com'];
 const TABLA=`CREATE TABLE IF NOT EXISTS sesiones(
@@ -17,9 +16,9 @@ const galleta=(n,v,seg)=>`${n}=${v}; Path=/; Max-Age=${seg}; HttpOnly; Secure; S
 const lee=(req,n)=>{for(const c of (req.headers.get('cookie')||'').slice(0,8000).split(';')){const i=c.indexOf('=');if(c.slice(0,i).trim()===n)return c.slice(i+1).trim()}return ''};
 const igual=(a,b)=>{const x=Buffer.from(String(a)),y=Buffer.from(String(b));return x.length>0&&x.length===y.length&&timingSafeEqual(x,y)};
 
-export function crearSesiones({db,llaves,clientId,secreto,pedir}){
-  let tabla=null;
-  const listo=()=>tabla||(tabla=db.query(TABLA).catch(e=>{tabla=null;throw e}));
+export function crearSesiones({db,llaves,clientId,secreto,pedir,sitio:SITIO,hechas}){
+  const VUELTA=SITIO+'/auth/google/callback';
+  const listo=crearTabla(db,hechas,'sesiones',TABLA);
   const CERRAR=galleta(S,'',0);
 
   async function verificar(t,nonce){

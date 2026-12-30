@@ -91,6 +91,7 @@ const ILL={
 };
 /* Versiones publicadas (cada una es un release en GitHub). La primera es la más nueva. */
 const RELEASES=[
+ {v:'17.0',d:'2026-12-30',t:'Entrar desde el celular',n:['Nuevo botón «Continuar con Google»: se ve siempre, también en el celular y con bloqueadores.','Tu sesión dura 30 días, ya no 1 hora.','Si abres el juego dentro de Instagram, Facebook o TikTok, te avisa cómo abrirlo en tu navegador.','El juego abre sin conexión y avisa cuando hay una versión nueva.']},
  {v:'16.0',d:'2026-12-22',t:'Modo aventura: El Sol de Lana',n:['100 niveles de pelea en 10 mundos, con una historia: Grisón, el Emperador Gris, deshizo el Sol de Lana y el mundo pierde el color. Tu mascota tiene que recuperar sus diez hilos.','Cada 10 niveles hay un jefe final con su propio dibujo y un ataque especial que avisa un turno antes.','Cada hilo que recuperas te hace más fuerte en la aventura. Gana hasta 3 estrellas por nivel y repítelos cuando quieras.','Si pierdes en la aventura, tu mascota no queda herida.']},
  {v:'15.1',d:'2026-12-22',t:'Entrar con Google, más fácil',n:['Al abrir el juego aparece un menú para iniciar sesión con Google. También puedes jugar sin cuenta.','Si aún no has entrado, un aviso en la pantalla principal te lleva directo al botón de Google. Puedes ocultarlo.','Si el botón de Google no carga, el juego te avisa y te deja reintentar.']},
  {v:'15.0',d:'2026-12-22',t:'Tu partida en tu cuenta',n:['Entra con Google desde Ajustes para guardar tu partida y seguirla en otro teléfono o computador. Es opcional y funciona en gatoworld.netlify.app.','Si tienes dos partidas distintas, el juego te pregunta cuál seguir. Nunca reemplaza una sin avisar.','No guardamos tu correo ni tu nombre, y puedes borrar la partida de tu cuenta cuando quieras.']},
@@ -4971,48 +4972,67 @@ $('shReto').onclick=()=>shareText('retoTxt','¡Te reto a una batalla en Gatoworl
   document.addEventListener('fullscreenchange',lab);document.addEventListener('webkitfullscreenchange',lab);
 }
 /* --- cuenta de Google ---
-   Google solo confirma quién eres; la partida se guarda en la base de datos del juego (ver servidor/api.mjs).
-   El ID de cliente es público, no es un secreto. Sin ID, el ingreso no aparece y no se carga nada de Google.
-   El comprobante de Google (dura 1 hora) vive solo en memoria. */
+   El botón propio lleva a /auth/google/start (servidor/sesion.mjs) y vuelve con una sesión en una cookie que este código no puede leer.
+   No depende del script de Google: se ve siempre. Si el servidor aún no tiene ese flujo configurado, se usa el botón oficial de Google.
+   El ID de cliente es público, no es un secreto. */
 const GOOGLE_ID='841234034229-pefpa5ivridd98699rd75qdj5sq30mo8.apps.googleusercontent.com';
 // solo en el sitio principal: el servidor vive ahí y no se aceptan otros orígenes
-const G_ON=!!GOOGLE_ID&&/^(gatoworld\.netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname);
-const G_API='/api/partida',G_MARK='criaGato.g',G_MAX=400000,G_EACH=300000;
-let gReady=false,gLoading=false,gTok='',gExp=0,gRev=0,gSync=false,gBusy=false,gPend=null,gDelAt=0,gLast='';
+const G_ON=!!GOOGLE_ID&&/^(gatoworld\.netlify\.app|gatoworld\.pages\.dev|localhost|127\.0\.0\.1)$/.test(location.hostname);
+// Google no permite entrar desde el navegador interno de otras apps
+const G_INAPP=/FBAN|FBAV|FB_IAB|Instagram|BytedanceWebview|musical_ly|TikTok|Snapchat|\bLine\//i.test(navigator.userAgent);
+const G_API='/api/partida',G_SES='/api/sesion',G_MARK='criaGato.g',G_HINT='criaGato.ses',G_MAX=400000,G_EACH=300000,G_PL=['','2','3'];
+let gReady=false,gLoading=false,gSes=false,gFlow=null,gRev=0,gSync=false,gBusy=false,gPend=null,gDelAt=0,gLast='';
+const gLS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';if(v)localStorage.setItem(k,String(v));else localStorage.removeItem(k)}catch(e){}return ''};
 // marca: última versión que este dispositivo guardó o cargó
-const gMark=v=>{try{if(v===undefined)return Math.floor(num(+localStorage.getItem(G_MARK),0,0,2e9));if(v)localStorage.setItem(G_MARK,String(v));else localStorage.removeItem(G_MARK)}catch(e){}return 0};
-const gAlive=()=>!!gTok&&Date.now()<gExp;
-function gSay(t){$('gMsg').textContent=t;$('gMsg2').textContent=t;$('gMsg3').textContent=t}
+const gMark=v=>{if(v===undefined)return Math.floor(num(+gLS(G_MARK),0,0,2e9));gLS(G_MARK,v||'');return 0};
+const gAlive=()=>gSes;
+function gSay(t){for(const p of G_PL)$('gMsg'+(p||'')).textContent=t}
 // aviso en la pantalla principal para quien aún no entra; «ahora no» lo oculta 7 días
 const G_NO='criaGato.gno';
 let gShown=false,gBad=false,gChk=0;
 function gBar(){
-  let t=0;try{t=+localStorage.getItem(G_NO)||0}catch(e){}
-  $('gBar').classList.toggle('on',!!(G&&G.cats.length)&&!gAlive()&&!(t>Date.now()-6048e5&&t<=Date.now()));
+  const t=+gLS(G_NO)||0;
+  $('gBar').classList.toggle('on',!!(G&&G.cats.length)&&!gAlive()&&!gLS(G_HINT)&&!(t>Date.now()-6048e5&&t<=Date.now()));
   $('gBarT').textContent=!G_ON?'Guarda tu partida con Google en el sitio principal':gMark()?'Vuelve a entrar con Google para seguir guardando':'Entra con Google y guarda tu partida';
 }
 $('gGo').onclick=()=>{openSet();$('gBox').scrollIntoView({block:'center'})};
-$('gNo').onclick=()=>{try{localStorage.setItem(G_NO,String(Date.now()))}catch(e){}gBar()};
-// dibuja el botón oficial en la ventana abierta; si en 8 segundos no se ve, ofrece reintentar
-const gSee=()=>['gBtn','gBtn2','gBtn3'].some(i=>[...$(i).querySelectorAll('iframe,button')].some(e=>e.offsetHeight>20));
+$('gNo').onclick=()=>{gLS(G_NO,Date.now());gBar()};
+/* botón propio */
+for(const p of G_PL){
+  $('gOwn'+p).onclick=e=>{
+    if(gBusy){e.preventDefault();return}
+    if(navigator.onLine===false){e.preventDefault();gSay('No tienes conexión. Tu partida sigue guardada en este dispositivo; vuelve a intentarlo cuando tengas internet.');return}
+    if(G&&G.cats.length) save(); // la partida queda guardada aquí antes de salir a Google
+    gSay('Abriendo Google…');
+  };
+  $('gCop'+p).onclick=()=>{
+    const t=location.origin+'/',b=$('gCop'+p),ok=()=>{b.textContent='¡Copiado!';setTimeout(()=>{b.textContent='Copiar enlace'},2500)},no=()=>gSay('Copia esta dirección: '+location.host);
+    try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}
+  };
+}
+/* botón oficial de Google: solo mientras el servidor no tenga el ingreso por redirección. Si en 4 segundos no se ve, ofrece reintentar */
+const gSee=()=>G_PL.some(p=>[...$('gBtn'+p).querySelectorAll('iframe,button')].some(e=>e.offsetHeight>20));
 function gDraw(){
-  if(!G_ON||gAlive()) return;
+  if(gFlow!==false||gAlive()) return;
   gShown=false;gBad=false;gUI();
-  if(gReady) for(const i of['gBtn','gBtn2','gBtn3']) if($(i).offsetParent) window.google.accounts.id.renderButton($(i),{type:'standard',theme:'outline',size:'large',text:'signin_with',shape:'pill',locale:'es-419',width:240});
+  if(gReady) for(const p of G_PL){const e=$('gBtn'+p);if(e.offsetParent) window.google.accounts.id.renderButton(e,{type:'standard',theme:'outline',size:'large',text:'continue_with',shape:'pill',locale:'es-419',width:Math.max(200,Math.min(300,Math.floor(e.clientWidth)||240))})}
   const t0=Date.now();clearInterval(gChk);
   gChk=setInterval(()=>{
     if(gAlive()){clearInterval(gChk);return}
     if(gSee()){clearInterval(gChk);gShown=true;gUI()}
-    else if(Date.now()-t0>8000) gFailBtn();
-  },250);
+    else if(Date.now()-t0>4000) gFailBtn();
+  },200);
 }
 function gFailBtn(){clearInterval(gChk);gBad=true;gUI();gSay('No pudimos mostrar el botón de Google. Revisa tu conexión o si un bloqueador lo impide para este sitio.')}
-for(const i of['gTry','gTry2','gTry3']) $(i).onclick=()=>{gSay('');gLoad()};
+for(const p of G_PL) $('gTry'+p).onclick=()=>{gSay('');gLoad()};
 function gUI(){
-  const a=gAlive();
+  const a=gAlive(),v=G_ON&&!a,of=v&&!G_INAPP&&gFlow===false;
   $('gBox').classList.add('on');$('gBox2').classList.toggle('on',G_ON);$('gAlt').hidden=G_ON;$('gP').hidden=!G_ON;
-  const w=G_ON&&!a&&!gShown&&!gBad;
-  for(const i of['','2','3']){$('gBtn'+i).hidden=!G_ON||a||gBad;$('gWait'+i).hidden=!w;$('gTry'+i).hidden=!G_ON||a||!gBad}
+  for(const p of G_PL){
+    $('gApp'+p).hidden=!(v&&G_INAPP);
+    $('gOwn'+p).hidden=!v||G_INAPP||gFlow===false;
+    $('gBtn'+p).hidden=!of||gBad;$('gWait'+p).hidden=!of||gShown||gBad;$('gTry'+p).hidden=!of||!gBad;
+  }
   gBar();
   $('gIn').hidden=!a||!!gPend;$('gIn').disabled=gBusy;
   $('gOn').classList.toggle('on',a);$('gAsk').classList.toggle('on',!!gPend);
@@ -5020,9 +5040,9 @@ function gUI(){
 // menú para iniciar sesión al abrir el juego; «jugar sin cuenta» lo oculta 7 días, salvo a quien ya guardaba en su cuenta
 const G_SKIP='criaGato.gmenu',logOn=()=>$('mLogin').classList.contains('on');
 function logWant(){
-  if(!G_ON||gAlive()||(G&&G.cats.length&&(/^#(amigo|regalo|reto)=/.test(location.hash)||getPending()))) return false;
+  if(!G_ON||gAlive()||gLS(G_HINT)||(G&&G.cats.length&&(/^#(amigo|regalo|reto)=/.test(location.hash)||getPending()))) return false;
   if(gMark()) return true;
-  let t=0;try{t=+localStorage.getItem(G_SKIP)||0}catch(e){}
+  const t=+gLS(G_SKIP)||0;
   return !(t>Date.now()-6048e5&&t<=Date.now());
 }
 function openLogin(){
@@ -5033,12 +5053,12 @@ function openLogin(){
 }
 // lo que toca después del menú: adoptar, la dedicatoria o jugar
 function logNext(){if(!G||!G.cats.length)openAdopt();else if(hiPending())openHi();else closeAll()}
-function logSkip(){try{localStorage.setItem(G_SKIP,String(Date.now()))}catch(e){}logNext()}
+function logSkip(){gLS(G_SKIP,Date.now());logNext()}
 function logDone(){if(gPend&&G&&G.cats.length){openSet();$('gBox').scrollIntoView({block:'center'})}else{logNext();if(!gPend&&G&&G.cats.length)msg('¡Listo! Tu partida se guarda en tu cuenta.')}}
 $('lgNo').onclick=logSkip;
-// la biblioteca oficial de Google se carga recién al mostrar un botón para entrar
+// la biblioteca de Google se carga solo si hace falta su botón
 function gLoad(){
-  if(!G_ON||gAlive()) return;
+  if(!G_ON||G_INAPP||gAlive()||gFlow!==false) return;
   gDraw();
   if(gReady||gLoading) return;
   gLoading=true;
@@ -5054,26 +5074,53 @@ function gLoad(){
   s.onerror=()=>{gLoading=false;s.remove();gFailBtn()};
   document.head.appendChild(s);
 }
+async function gFetch(u,o,ms){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||20000);
+  try{return await fetch(u,{credentials:'same-origin',cache:'no-store',signal:c.signal,...o})}finally{clearTimeout(t)}
+}
+// el comprobante del botón oficial se canjea enseguida por la sesión propia; no se guarda en ninguna parte
 function gGot(r){
   const t=r&&r.credential;
   if(typeof t!=='string'||t.length>4096||!/^[\w-]+\.[\w-]+\.[\w-]+$/.test(t)){gSay('No se completó el ingreso con Google.');return}
-  // aquí solo se lee cuándo vence; quien comprueba que es válido es el servidor
-  let e=0;try{e=JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).exp*1000}catch(x){}
-  gTok=t;gExp=num(e,Date.now()+3e6,0,Date.now()+36e5)-60000;gSync=false;gRun(gCompare);
+  gSay('Entrando…');
+  gRun(async()=>{
+    const q=await gFetch(G_SES,{method:'POST',headers:{Authorization:'Bearer '+t}});
+    if(!q.ok) throw new Error(String(q.status));
+    gOpen();await gCompare();
+  });
 }
-async function gApi(m,body){
-  const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
-  try{
-    const h={Authorization:'Bearer '+gTok};if(body)h['Content-Type']='application/json';
-    const r=await fetch(G_API,{method:m,body,headers:h,credentials:'omit',cache:'no-store',signal:c.signal,keepalive:!!body&&body.length<20000});
-    if(r.status===401) gTok='';
-    if(!r.ok) throw new Error(String(r.status));
-    return r.status===204?null:await r.json();
-  }finally{clearTimeout(t)}
+function gOpen(){gSes=true;gSync=false;gLS(G_HINT,'1')}
+// al abrir el juego: ¿hay sesión? Si la hay, trae o compara la partida
+const G_ING={cancelado:'Cancelaste el ingreso con Google. Puedes intentarlo de nuevo cuando quieras.',vencido:'El ingreso tardó demasiado o se abrió en otra ventana. Inténtalo de nuevo.',error:'Google no pudo confirmar tu ingreso. Inténtalo de nuevo en un momento.',config:''};
+async function gBoot(){
+  if(!G_ON) return;
+  const k=new URLSearchParams(location.search).get('ingreso');
+  if(k!==null) try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+  let r=null;
+  try{const q=await gFetch(G_SES,{method:'GET'},9000);if(q.ok)r=await q.json()}catch(e){}
+  if(r) gFlow=r.flujo===true;
+  if(r&&r.dentro===true){
+    gOpen();await gRun(gCompare);
+    if(gPend&&G&&G.cats.length&&!logOn()&&!$('mSet').classList.contains('on')){openSet();$('gBox').scrollIntoView({block:'center'})}
+    else if(k==='ok'&&!gPend&&gSync&&G&&G.cats.length) msg('¡Listo! Entraste y tu partida se guarda en tu cuenta.');
+    return;
+  }
+  if(r&&gLS(G_HINT)) gLS(G_HINT,''); // la sesión terminó
+  gUI();
+  if(k&&k!=='ok'||r&&!document.querySelector('.modal.on')&&logWant()) openLogin();else gLoad();
+  if(k==='ok') gSay('Tu navegador no guardó la sesión. Revisa que permita cookies para este sitio.');
+  else if(k&&has(G_ING,k)&&G_ING[k]) gSay(G_ING[k]);
+  else if(!r&&navigator.onLine===false) gSay('Sin conexión. Puedes seguir jugando: tu partida se guarda en este dispositivo.');
+}
+async function gApi(m,body,u){
+  const r=await gFetch(u||G_API,{method:m,body,headers:body?{'Content-Type':'application/json'}:{},keepalive:!!body&&body.length<20000});
+  if(r.status===401){gSes=false;gLS(G_HINT,'')}
+  if(!r.ok) throw new Error(String(r.status));
+  return r.status===204?null:await r.json();
 }
 function gFail(e){
   const k=e&&e.message;
-  gSay(k==='401'?'Tu ingreso venció. Vuelve a entrar con Google para seguir guardando.':k==='413'?'Tu partida es demasiado grande para guardarla en tu cuenta. Sigue guardada en este dispositivo.':'No se pudo guardar en tu cuenta. Tu partida sigue guardada en este dispositivo.');
+  gSay(k==='401'?'Tu sesión terminó. Vuelve a entrar con Google para seguir guardando.':k==='413'?'Tu partida es demasiado grande para guardarla en tu cuenta. Sigue guardada en este dispositivo.':'No se pudo guardar en tu cuenta. Tu partida sigue guardada en este dispositivo.');
 }
 async function gRun(fn){if(gBusy)return;gBusy=true;gUI();try{await fn()}catch(e){gFail(e)}finally{gBusy=false;gUI();if(!gAlive()&&($('gBox').offsetParent||logOn())&&!gBad){const m=$('gMsg').textContent;gLoad();gSay(m)}if(logOn()&&gAlive()&&gSync)logDone()}}
 const gRevOf=o=>o&&Number.isInteger(o.rev)&&o.rev>=0&&o.rev<=2e9?o.rev:-1;
@@ -5120,18 +5167,15 @@ $('gUse').onclick=()=>{if(gPend&&gPend.g&&!gBusy){gApply(gPend.g);gUI()}};
 $('gKeep').onclick=()=>{if(gPend&&!gBusy)gRun(async()=>{try{await gSend();gPend=null}catch(e){if(e.message!=='409')throw e;gMark(0);await gCompare()}})};
 function gLeave(t){
   try{window.google.accounts.id.disableAutoSelect()}catch(e){}
-  gTok='';gPend=null;gSync=false;gRev=0;gLast='';gMark(0);gUI();gLoad();gSay(t);
+  gSes=false;gLS(G_HINT,'');gPend=null;gSync=false;gRev=0;gLast='';gMark(0);gUI();gLoad();gSay(t);
 }
-$('gOut').onclick=()=>{if(!gBusy)gLeave('Cerraste la sesión. Tu partida sigue en este dispositivo.')};
+$('gOut').onclick=()=>gRun(async()=>{try{await gApi('DELETE','',G_SES)}catch(e){if(e.message!=='401'){gSay('No se pudo cerrar la sesión: revisa tu conexión e inténtalo de nuevo.');return}}gLeave('Cerraste la sesión. Tu partida sigue en este dispositivo.')});
 $('gDel').onclick=()=>{
   if(gBusy) return;
   if(Date.now()-gDelAt>6000){gDelAt=Date.now();gSay('Toca otra vez para borrar la partida de tu cuenta. No se puede deshacer; la de este dispositivo queda igual.');return}
   gDelAt=0;gRun(async()=>{await gApi('DELETE');gLeave('Borramos la partida de tu cuenta. La de este dispositivo sigue aquí.')});
 };
-const gAuto=()=>{
-  if(gAlive()){if(gSync&&!gPend&&!gBusy&&G&&JSON.stringify(G)!==gLast)gPush()}
-  else if(gTok){gTok='';gSay('Tu ingreso venció. Vuelve a entrar con Google para seguir guardando.');gUI()}
-};
+const gAuto=()=>{if(gAlive()&&gSync&&!gPend&&!gBusy&&G&&JSON.stringify(G)!==gLast)gPush()};
 setInterval(()=>{if(!document.hidden)gAuto()},G_EACH);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)gAuto()});
 
@@ -5174,6 +5218,16 @@ function start(){
   setInterval(()=>{if(!document.hidden)fetchNews(false)},15*60*1000);
   setInterval(tick,1000);
   setTimeout(blink,2000);setTimeout(earTwitch,5000);
+  gUI();gBoot();swStart();
 }
+/* --- service worker: deja abrir el juego sin conexión y avisa cuando hay una versión nueva --- */
+function swStart(){
+  if(!('serviceWorker' in navigator)||location.protocol!=='https:') return;
+  navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&typeof e.data.v==='string'&&e.data.v!==APP_VERSION)$('verBar').classList.add('on')});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{
+    let t=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-t>36e5){t=Date.now();r.update().catch(()=>{})}});
+  }).catch(()=>{});
+}
+$('verGo').onclick=()=>{save();location.reload()};
 start();
 }
