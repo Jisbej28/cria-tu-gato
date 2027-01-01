@@ -1,79 +1,88 @@
 {
  "v": 1,
- "date": "2026-12-31",
- "updated": "2026-12-31T11:43:29+00:00",
+ "date": "2027-01-01",
+ "updated": "2027-01-01T11:41:37+00:00",
  "items": [
   {
    "c": "eco",
-   "t": "Estados Unidos impone aranceles del 15% al cobre y sacude el mercado mundial del metal",
-   "s": "El País",
-   "u": "https://elpais.com/economia/2026-12-31/trump-impone-aranceles-del-15-al-cobre-y-sacude-el-mercado-mundial-del-metal.html",
-   "d": "2026-12-31T11:09:22+00:00",
-   "x": "El gravamen se duplicará en 2028 y amenaza con encarecer los costes de la industria norteamericana. Chile, Canadá y Perú figuran entre los países más afectados",
-   "i": "https://imagenes.elpais.com/resizer/v2/P56Q3ZIQGRJX5IYILK26AXZ42U.jpg?auth=dae05500934246fec62aed0407e05009d27bf4a06fb7f24ebb53d2dd76536e29"
-  },
-  {
-   "c": "eco",
-   "t": "Trump cierra el mercado estadounidense a los coches chinos al menos hasta 2042",
-   "s": "El País",
-   "u": "https://elpais.com/economia/2026-12-31/trump-cierra-el-mercado-estadounidense-a-los-coches-chinos-al-menos-hasta-2042.html",
-   "d": "2026-12-31T08:47:18+00:00",
-   "x": "La prohibición, que podrá prorrogarse indefinidamente, eleva la tensión comercial con Pekín y busca proteger a los fabricantes estadounidenses",
-   "i": "https://imagenes.elpais.com/resizer/v2/5ELYHVD6AVAY7O7SYSF56ICOJ4.jpg?auth=cc1deed0f2a44fef30d0aea2ee4361e744d405ecd2afc231bf4a7a8c029af0c7"
-  },
-  {
-   "c": "eco",
-   "t": "Por qué Corea del Sur pasó de ser un país \"exportador de bebés\" a cerrar el año sin autorizar ninguna adopción internacional",
-   "s": "BBC Mundo",
-   "u": "https://www.bbc.com/mundo/articles/cx4gg2l635zvo?at_medium=RSS&at_campaign=rss",
-   "d": "2026-12-31T04:58:00+00:00",
-   "x": "La revelación de una serie de irregularidades ocurridas en los últimos años ha llevado a las autoridades del país asiático a cerrar las puertas a la adopción de niños por parte de familias extranjeras.",
-   "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/f3e1/live/c7873d80-045f-11f2-bf77-69cfcc2b6d8b.jpg"
-  },
-  {
-   "c": "eco",
-   "t": "CAF aprueba financiación de hasta 2.400 millones para Venezuela",
+   "t": "Pekín: habrá contramedidas por ley de EE.UU. que prohíbe autos chinos",
    "s": "DW",
-   "u": "https://www.dw.com/es/caf-aprueba-financiación-de-hasta-2-400-millones-para-venezuela/a-80323497?maca=spa-rss-sp-eco-1009-xml-mrss",
-   "d": "2026-12-30T22:28:00+00:00",
-   "x": "El país había anunciado previamente que había saldado su deuda con el banco de desarrollo gracias a un préstamo de Qatar y que estaba lista para recibir de nuevo financiamiento.",
+   "u": "https://www.dw.com/es/pekín-habrá-contramedidas-por-ley-de-ee-uu-que-prohíbe-autos-chinos/a-80329979?maca=spa-rss-sp-eco-1009-xml-mrss",
+   "d": "2027-01-01T07:59:00+00:00",
+   "x": "China acusó a Washington de adoptar una “típica medida unilateral y proteccionista” y advirtió que defenderá a su industria para “resguardar los intereses nacionales de soberanía, seguridad y desarrollo”.",
    "i": ""
   },
   {
    "c": "eco",
-   "t": "Un ejecutivo de la empresa propietaria de Gucci se disculpa por decir que \"ordeñan\" como vacas a sus ricos clientes",
-   "s": "BBC Mundo",
-   "u": "https://www.bbc.com/mundo/articles/cw244q57l40vo?at_medium=RSS&at_campaign=rss",
-   "d": "2026-12-30T20:11:28+00:00",
-   "x": "La empresa Kering señaló en los medios de comunicación que los comentarios de De Meo \"no reflejan el fondo ni el espíritu del debate\".",
-   "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/615d/live/fb9542c0-0473-11f2-922a-7dfd0ce134df.jpg"
-  },
-  {
-   "c": "tec",
-   "t": "El código de Windows 3.1 aparece en internet 34 años después. Estaba escondido en un disco de IBM",
-   "s": "Xataka",
-   "u": "https://www.xataka.com/aplicaciones/codigo-windows-3-1-aparece-internet-34-anos-despues-estaba-escondido-disco-ibm",
-   "d": "2026-12-31T10:00:52+00:00",
-   "x": "En abril de 1992, Microsoft lanzaba Windows 3.1 , un sistema operativo que evidentemente hoy, con Windows 11 como última versión, está obsoleto (aunque haya gente que haya sido capaz de meterle ChatGPT ) pero que en su…",
-   "i": "https://i.blogs.es/441023/living_computer_museum_img_0029_-9636214849-/1024_2000.jpeg"
-  },
-  {
-   "c": "tec",
-   "t": "SpaceX entrenó a Grok con respuestas de Claude hasta que le pillaron. Elon Musk responde: \"No nos cortaron ellos, los corté yo\"",
-   "s": "Xataka",
-   "u": "https://www.xataka.com/robotica-e-ia/spacex-entreno-a-grok-respuestas-claude-que-le-pillaron-elon-musk-responde-no-nos-cortaron-ellos-corte-yo",
-   "d": "2026-12-31T08:29:00+00:00",
-   "x": "El equipo de ingeniería de SpaceX usó de tapadillo los modelos de Anthropic para entrenar a Grok, según The New York Times . Esta práctica de usar a Claude como profesor se prolongó durante más de un año y en ese…",
-   "i": "https://i.blogs.es/d16764/elon/1024_2000.jpeg"
-  },
-  {
-   "c": "tec",
-   "t": "Así se convirtió la perrita Maya en un meme global: “Vivimos algo único”",
+   "t": "España culmina tres lustros después la reforma que retrasa la edad legal de jubilación a los 67 años",
    "s": "El País",
-   "u": "https://elpais.com/tecnologia/2026-12-31/asi-se-convirtio-la-perrita-maya-en-un-meme-global-vivimos-algo-unico.html",
-   "d": "2026-12-31T04:30:00+00:00",
-   "x": "De un banco de imágenes a viral en Brasil y acompañante de un cantante global: una fotógrafa que vive en Barcelona recuerda la imprevisible trayectoria de su mascota tras su muerte",
-   "i": "https://imagenes.elpais.com/resizer/v2/2GMAJEIPZ5EM5NR3N53RR4L24U.jpg?auth=173b8f5c908ea7dc685baa4e46bfc12972ddfa80476b52aa2d1721c10113d36d"
+   "u": "https://elpais.com/economia/2027-01-01/espana-culmina-tres-lustros-despues-la-reforma-que-retrasa-la-edad-legal-de-jubilacion-a-los-67-anos.html",
+   "d": "2027-01-01T04:45:01+00:00",
+   "x": "El ministro de Trabajo que acordó la reforma, Valeriano Gómez, subraya que ahora se cumple “el último hito” del pacto alcanzado en 2011. La edad efectiva de retiro ya es en promedio de 65,4 años",
+   "i": "https://imagenes.elpais.com/resizer/v2/DWODDDTT4RBH3IZ73JWGJBFUQI.jpg?auth=653c0eef14ff476cc70b9fc4f0e6fc09cad78057737ca3c3aa4e8361e2f9b025"
+  },
+  {
+   "c": "eco",
+   "t": "Los repartidores a domicilio vuelven a la huelga en Año Nuevo para reclamar mejores condiciones laborales",
+   "s": "El País",
+   "u": "https://elpais.com/economia/2027-01-01/los-repartidores-a-domicilio-vuelven-a-la-huelga-en-ano-nuevo-para-reclamar-mejores-condiciones-laborales.html",
+   "d": "2027-01-01T04:45:01+00:00",
+   "x": "CC OO llama a parar a unos 27.000 trabajadores de las plataformas y denuncia que la precariedad persiste pese a la regularización del sector",
+   "i": "https://imagenes.elpais.com/resizer/v2/7A4SSSCXZNO65KSZH4RBTKMBGE.jpg?auth=8cd5f4be28bab2fe2fd4fcf47cd0e49774f933182b9a09c5c9d3458ea558997a"
+  },
+  {
+   "c": "eco",
+   "t": "EE.UU. subirá a 35% aranceles adicionales a automóviles de Canadá",
+   "s": "DW",
+   "u": "https://www.dw.com/es/ee-uu-subirá-a-35-aranceles-adicionales-a-automóviles-de-canadá/a-80328728?maca=spa-rss-sp-eco-1009-xml-mrss",
+   "d": "2026-12-31T23:45:00+00:00",
+   "x": "La nueva tasa entrará en efecto una semana después de que la orden se publique en el diario oficial, mientras que Canadá afirmó que adoptará represalias.",
+   "i": ""
+  },
+  {
+   "c": "eco",
+   "t": "Por qué Trump prohibió la venta de autos chinos en EE.UU. hasta 2042",
+   "s": "BBC Mundo",
+   "u": "https://www.bbc.com/mundo/articles/c6wyyql0yl4ro?at_medium=RSS&at_campaign=rss",
+   "d": "2026-12-31T21:27:31+00:00",
+   "x": "La nueva ley cierra hasta 2042 el mercado estadounidense a los fabricantes chinos de automóviles, cuya expansión mundial preocupa cada vez más a sus competidores occidentales.",
+   "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/2663/live/16824510-052d-11f2-99bc-6bc8f8b395ce.jpg"
+  },
+  {
+   "c": "tec",
+   "t": "China ya tiene sobre la mesa su gran ley de IA: 81 artículos para controlar una tecnología estratégica",
+   "s": "Xataka",
+   "u": "https://www.xataka.com/robotica-e-ia/china-tiene-mesa-su-gran-ley-ia-81-articulos-para-controlar-tecnologia-estrategica",
+   "d": "2027-01-01T11:00:48+00:00",
+   "x": "La inteligencia artificial es la gran tecnología de los últimos años sin lugar a dudas y, según a quién le preguntes, también el mayor peligro . Dicho esto, grandes personajes de la tecnología como Bill Gates ya han…",
+   "i": "https://i.blogs.es/9dfad4/iaaa/1024_2000.jpeg"
+  },
+  {
+   "c": "tec",
+   "t": "Google decide qué apps ves en Android Auto: este proyecto open source permite instalar y usar cualquiera",
+   "s": "Xataka",
+   "u": "https://www.xataka.com/aplicaciones/google-decide-que-apps-ves-android-auto-este-proyecto-open-source-permite-instalar-usar",
+   "d": "2027-01-01T09:00:47+00:00",
+   "x": "Aunque Google ha ido amplianco poco a poco el tipo de apps permitidas en el coche, como el vídeo o los juegos , el catálogo de Android Auto sigue bajo un estricto control. Fuera de las apps aprobadas, la pantalla que…",
+   "i": "https://i.blogs.es/ecb358/aplicaciones-en-android-auto/1024_2000.jpeg"
+  },
+  {
+   "c": "tec",
+   "t": "De un increíble eclipse solar a un robot atleta que se desploma: 15 de las imágenes más impactantes de 2026",
+   "s": "BBC Mundo",
+   "u": "https://www.bbc.com/mundo/articles/cm700zjyz64wo?at_medium=RSS&at_campaign=rss",
+   "d": "2026-12-31T14:38:28+00:00",
+   "x": "Te ofrecemos una guía de un historiador del arte sobre algunas de las fotografías más llamativas del año y cómo evocan obras maestras del pasado.",
+   "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/523b/live/4b5df480-fef4-11f1-b2da-2b3f653cd9b4.jpg"
+  },
+  {
+   "c": "tec",
+   "t": "Anthropic frena una tentativa de ciberataque apenas días después del robo de código que sufrió la IA de Google",
+   "s": "El País",
+   "u": "https://elpais.com/tecnologia/2026-12-31/anthropic-frena-una-tentativa-de-ciberataque-apenas-dias-despues-del-robo-de-codigo-que-sufrio-la-ia-de-google.html",
+   "d": "2026-12-31T12:00:56+00:00",
+   "x": "Amodei, director ejecutivo de la compañía, confirma el ataque informático a su empresa e insta a reforzar la seguridad del sistema",
+   "i": "https://imagenes.elpais.com/resizer/v2/YNRWKYLMDNEGZIROWN6YNMW6SU.JPG?auth=f557bda15eb9469f616aaaf3ad4fbcc51216f80251b833b7479b9c40975cec75"
   },
   {
    "c": "tec",
@@ -83,15 +92,6 @@
    "d": "2026-12-30T08:47:36+00:00",
    "x": "Los equipos de seguridad de Google bloquearon el acceso del hacker al entorno de pruebas Leer",
    "i": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2026/12/30/17986203141005.jpg"
-  },
-  {
-   "c": "tec",
-   "t": "\"Desaté una oleada de furia en internet por el simple hecho de admitir que disfruto aplaudiendo cuando aterriza el avión\"",
-   "s": "BBC Mundo",
-   "u": "https://www.bbc.com/mundo/articles/cw8dv1yqq029o?at_medium=RSS&at_campaign=rss",
-   "d": "2026-12-27T17:17:13+00:00",
-   "x": "¿Por qué unos pocos segundos de aplausos cuando aterriza un avión pueden provocar reacciones sorprendentemente fuertes? ¿Qué dicen los psicólogos?",
-   "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/1f7d/live/aafc0280-e831-11f1-917e-35f1674fb52c.jpg"
   }
  ]
 }
