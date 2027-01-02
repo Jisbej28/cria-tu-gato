@@ -1,42 +1,42 @@
 {
  "v": 1,
- "date": "2027-01-01",
- "updated": "2027-01-01T11:41:37+00:00",
+ "date": "2027-01-02",
+ "updated": "2027-01-02T11:30:05+00:00",
  "items": [
   {
    "c": "eco",
-   "t": "Pekín: habrá contramedidas por ley de EE.UU. que prohíbe autos chinos",
+   "t": "Los ataques sobre Irán amenazan con una nueva escalada del precio del petróleo",
+   "s": "El País",
+   "u": "https://elpais.com/economia/2027-01-02/los-ataques-sobre-iran-amenazan-con-una-nueva-escalada-del-precio-del-petroleo.html",
+   "d": "2027-01-02T11:17:11+00:00",
+   "x": "Teherán prohibirá a los barcos petroleros las operaciones de carga en el golfo Pérsico y en el de Omán, mientras Washington recomienda no transitar por el estrecho de Ormuz",
+   "i": "https://imagenes.elpais.com/resizer/v2/OYCOERYP7FANRGSLSF7C3PTDLE.jpg?auth=b4401b2a2994f9fce4639da65e9058ddc947f57b070929434c952538a497ba71"
+  },
+  {
+   "c": "eco",
+   "t": "El relevo en la cúpula del cava no da tregua a las tensiones: fugas y acusaciones de “insolidaridad”",
+   "s": "El País",
+   "u": "https://elpais.com/espana/catalunya/2027-01-02/el-relevo-en-la-cupula-del-cava-no-da-tregua-a-las-tensiones-fugas-y-acusaciones-de-insolidaridad.html",
+   "d": "2027-01-02T04:45:01+00:00",
+   "x": "Los viticultores atacan a las bodegas que están optando por abandonar la DO Cava",
+   "i": "https://imagenes.elpais.com/resizer/v2/W2RNA32FMFBVXNMTFR2XQSQZIU.jpg?auth=af2b03720777b1800f6093ef59305bfdf3cf345ab3ddd82ff59800c84dae3ebc"
+  },
+  {
+   "c": "eco",
+   "t": "Chile anuncia probable negociación con EE.UU. sobre arancel al cobre",
    "s": "DW",
-   "u": "https://www.dw.com/es/pekín-habrá-contramedidas-por-ley-de-ee-uu-que-prohíbe-autos-chinos/a-80329979?maca=spa-rss-sp-eco-1009-xml-mrss",
-   "d": "2027-01-01T07:59:00+00:00",
-   "x": "China acusó a Washington de adoptar una “típica medida unilateral y proteccionista” y advirtió que defenderá a su industria para “resguardar los intereses nacionales de soberanía, seguridad y desarrollo”.",
+   "u": "https://www.dw.com/es/chile-anuncia-probable-negociación-con-ee-uu-sobre-arancel-al-cobre/a-80334281?maca=spa-rss-sp-eco-1009-xml-mrss",
+   "d": "2027-01-02T01:55:00+00:00",
+   "x": "El ministro chileno de Minería, Daniel Mas, llamó a la \"calma\" ante la medida impuesta por Washington y que comenzó a regir este viernes.",
    "i": ""
   },
   {
    "c": "eco",
-   "t": "España culmina tres lustros después la reforma que retrasa la edad legal de jubilación a los 67 años",
-   "s": "El País",
-   "u": "https://elpais.com/economia/2027-01-01/espana-culmina-tres-lustros-despues-la-reforma-que-retrasa-la-edad-legal-de-jubilacion-a-los-67-anos.html",
-   "d": "2027-01-01T04:45:01+00:00",
-   "x": "El ministro de Trabajo que acordó la reforma, Valeriano Gómez, subraya que ahora se cumple “el último hito” del pacto alcanzado en 2011. La edad efectiva de retiro ya es en promedio de 65,4 años",
-   "i": "https://imagenes.elpais.com/resizer/v2/DWODDDTT4RBH3IZ73JWGJBFUQI.jpg?auth=653c0eef14ff476cc70b9fc4f0e6fc09cad78057737ca3c3aa4e8361e2f9b025"
-  },
-  {
-   "c": "eco",
-   "t": "Los repartidores a domicilio vuelven a la huelga en Año Nuevo para reclamar mejores condiciones laborales",
-   "s": "El País",
-   "u": "https://elpais.com/economia/2027-01-01/los-repartidores-a-domicilio-vuelven-a-la-huelga-en-ano-nuevo-para-reclamar-mejores-condiciones-laborales.html",
-   "d": "2027-01-01T04:45:01+00:00",
-   "x": "CC OO llama a parar a unos 27.000 trabajadores de las plataformas y denuncia que la precariedad persiste pese a la regularización del sector",
-   "i": "https://imagenes.elpais.com/resizer/v2/7A4SSSCXZNO65KSZH4RBTKMBGE.jpg?auth=8cd5f4be28bab2fe2fd4fcf47cd0e49774f933182b9a09c5c9d3458ea558997a"
-  },
-  {
-   "c": "eco",
-   "t": "EE.UU. subirá a 35% aranceles adicionales a automóviles de Canadá",
+   "t": "Milei asegura que será reelegido en octubre sin \"plan platita\"",
    "s": "DW",
-   "u": "https://www.dw.com/es/ee-uu-subirá-a-35-aranceles-adicionales-a-automóviles-de-canadá/a-80328728?maca=spa-rss-sp-eco-1009-xml-mrss",
-   "d": "2026-12-31T23:45:00+00:00",
-   "x": "La nueva tasa entrará en efecto una semana después de que la orden se publique en el diario oficial, mientras que Canadá afirmó que adoptará represalias.",
+   "u": "https://www.dw.com/es/milei-asegura-que-será-reelegido-en-octubre-sin-plan-platita/a-80333179?maca=spa-rss-sp-eco-1009-xml-mrss",
+   "d": "2027-01-01T21:57:00+00:00",
+   "x": "El mandatario argentino descartó medidas para estimular el consumo antes de los comicios y apostó a la baja de la inflación para recuperar los salarios, pese a que la economía del país entró en recesión.",
    "i": ""
   },
   {
@@ -50,48 +50,48 @@
   },
   {
    "c": "tec",
-   "t": "China ya tiene sobre la mesa su gran ley de IA: 81 artículos para controlar una tecnología estratégica",
+   "t": "Cómo puedes maximizar tu protección ante ataques de IA: las passkeys como solución",
    "s": "Xataka",
-   "u": "https://www.xataka.com/robotica-e-ia/china-tiene-mesa-su-gran-ley-ia-81-articulos-para-controlar-tecnologia-estrategica",
-   "d": "2027-01-01T11:00:48+00:00",
-   "x": "La inteligencia artificial es la gran tecnología de los últimos años sin lugar a dudas y, según a quién le preguntes, también el mayor peligro . Dicho esto, grandes personajes de la tecnología como Bill Gates ya han…",
-   "i": "https://i.blogs.es/9dfad4/iaaa/1024_2000.jpeg"
+   "u": "https://www.xataka.com/seguridad/como-puedes-maximizar-tu-proteccion-ataques-ia-passkeys-como-solucion",
+   "d": "2027-01-02T10:00:51+00:00",
+   "x": "El phishing no nos suena ya a un correo con faltas de ortografía y una traducción de dudosa calidad: la IA permite redactar mensajes con contexto creíble, clonar páginas de inicio de sesión y lanzar campañas a gran…",
+   "i": "https://i.blogs.es/9bf1e4/passkeys-portada/1024_2000.jpeg"
   },
   {
    "c": "tec",
-   "t": "Google decide qué apps ves en Android Auto: este proyecto open source permite instalar y usar cualquiera",
+   "t": "Ni Google Maps ni el Catastro clásico: ya puedes ver tu casa y otros 13 millones de edificios de España en 3D",
    "s": "Xataka",
-   "u": "https://www.xataka.com/aplicaciones/google-decide-que-apps-ves-android-auto-este-proyecto-open-source-permite-instalar-usar",
-   "d": "2027-01-01T09:00:47+00:00",
-   "x": "Aunque Google ha ido amplianco poco a poco el tipo de apps permitidas en el coche, como el vídeo o los juegos , el catálogo de Android Auto sigue bajo un estricto control. Fuera de las apps aprobadas, la pantalla que…",
-   "i": "https://i.blogs.es/ecb358/aplicaciones-en-android-auto/1024_2000.jpeg"
+   "u": "https://www.xataka.com/servicios/google-maps-catastro-clasico-puedes-ver-tu-casa-otros-13-millones-edificios-espana-3d",
+   "d": "2027-01-02T09:00:48+00:00",
+   "x": "Si entras en la Sede Electrónica del Catastro puedes consultar datos de un inmueble, como su superficie construida o su uso, e incluso ver muchos edificios en 3D. Pero si hablamos de la tridimensionalidad, este proyecto…",
+   "i": "https://i.blogs.es/b5f672/vista-aerea-3d-de-ciudad-verde/1024_2000.jpeg"
   },
   {
    "c": "tec",
-   "t": "De un increíble eclipse solar a un robot atleta que se desploma: 15 de las imágenes más impactantes de 2026",
-   "s": "BBC Mundo",
-   "u": "https://www.bbc.com/mundo/articles/cm700zjyz64wo?at_medium=RSS&at_campaign=rss",
-   "d": "2026-12-31T14:38:28+00:00",
-   "x": "Te ofrecemos una guía de un historiador del arte sobre algunas de las fotografías más llamativas del año y cómo evocan obras maestras del pasado.",
-   "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/523b/live/4b5df480-fef4-11f1-b2da-2b3f653cd9b4.jpg"
-  },
-  {
-   "c": "tec",
-   "t": "Anthropic frena una tentativa de ciberataque apenas días después del robo de código que sufrió la IA de Google",
+   "t": "Lo más leído en Tecnología en 2026 y qué desastres podría traer el 2027",
    "s": "El País",
-   "u": "https://elpais.com/tecnologia/2026-12-31/anthropic-frena-una-tentativa-de-ciberataque-apenas-dias-despues-del-robo-de-codigo-que-sufrio-la-ia-de-google.html",
-   "d": "2026-12-31T12:00:56+00:00",
-   "x": "Amodei, director ejecutivo de la compañía, confirma el ataque informático a su empresa e insta a reforzar la seguridad del sistema",
-   "i": "https://imagenes.elpais.com/resizer/v2/YNRWKYLMDNEGZIROWN6YNMW6SU.JPG?auth=f557bda15eb9469f616aaaf3ad4fbcc51216f80251b833b7479b9c40975cec75"
+   "u": "https://elpais.com/tecnologia/2027-01-02/lo-mas-leido-en-tecnologia-en-2026-y-que-desastres-podria-traer-el-2027.html",
+   "d": "2027-01-02T04:30:01+00:00",
+   "x": "La lista está ampliamente dominada por todo lo relacionado con la inteligencia artificial",
+   "i": "https://imagenes.elpais.com/resizer/v2/QO5QKV6N3JJRDH67UOPQFTNYPI.jpg?auth=f77d92bee32c38178ec47be0164f2fb9908a25f0342c9308c071e9a5ae11fd77"
   },
   {
    "c": "tec",
-   "t": "Google reporta un robo de código de su IA Gemini 4 en Nochebuena y el día de Navidad",
+   "t": "El español que ha dejado de actualizar el manual de Linux porque no salen las cuentas",
    "s": "El Mundo",
-   "u": "https://www.elmundo.es/tecnologia/2026/12/30/6b34c525e4d4d8b4328b4592.html",
-   "d": "2026-12-30T08:47:36+00:00",
-   "x": "Los equipos de seguridad de Google bloquearon el acceso del hacker al entorno de pruebas Leer",
-   "i": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2026/12/30/17986203141005.jpg"
+   "u": "https://www.elmundo.es/tecnologia/innovacion/2027/01/02/6b384d0efdddff20178b456e.html",
+   "d": "2027-01-02T01:07:27+00:00",
+   "x": "Alejandro Colomar revisa en solitario desde 2021 las instrucciones que consultan los programadores de empresas como Google, Amazon o Facebook. Dos de las cinco compañías que financiaban su trabajo han dejado de hacerlo…",
+   "i": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2027/01/02/17988518184811.png"
+  },
+  {
+   "c": "tec",
+   "t": "Por qué los científicos están cambiando nuestra forma de medir el tiempo (y qué implicaciones tiene para la vida cotidiana)",
+   "s": "BBC Mundo",
+   "u": "https://www.bbc.com/mundo/articles/cv8e05nj2e57o?at_medium=RSS&at_campaign=rss",
+   "d": "2027-01-01T14:16:33+00:00",
+   "x": "Los expertos, en su mayoría físicos, acordaron poner fin al uso de los segundos intercalares debido a los desafíos que suponían para las infraestructuras digitales y al avance de relojes más precisos.",
+   "i": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/fe96/live/74d0a900-e8c1-11f1-ac76-db9e97f93d67.jpg"
   }
  ]
 }
